@@ -1,0 +1,81 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "b4sm/b4sm-display-images",
+  "version": "0.1.0",
+  "title": "Image grid of Sermon Series or Preachers",
+  "category": "sermon-manager-shortcodes",
+  "icon": "megaphone",
+  "description": "Display an Image grid of Sermon Series or Preachers",
+  "supports": {
+    "html": false,
+    "multiple": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true,
+      "link": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true
+    }
+  },
+  "attributes": {
+    "display": {
+      "type": "string",
+      "default": "series"
+    },
+    "order": {
+      "type": "string",
+      "default": "ASC"
+    },
+    "orderby": {
+      "type": "string",
+      "default": "name"
+    },
+    "size": {
+      "type": "string",
+      "default": "medium"
+    },
+    "hide_title": {
+      "type": "boolean",
+      "default": false
+    },
+    "show_description": {
+      "type": "boolean",
+      "default": true
+    },
+    "show_empty": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "example": {
+    "attributes": {
+      "display": "series: ",
+      "order": "ASC",
+      "orderby": "name",
+      "size": "medium",
+      "hide_title": "false",
+      "show_description": "true",
+      "show_empty": "false"
+    }
+  },
+  "usesContext": [
+    "postType",
+    "postId"
+  ],
+  "textdomain": "b4sm",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "script": [],
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

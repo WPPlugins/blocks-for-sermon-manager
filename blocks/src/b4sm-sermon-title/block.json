@@ -1,0 +1,54 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "b4sm/b4sm-sermon-title",
+	"version": "0.1.0",
+	"title": "Sermon title field for Sermon Manager",
+	"category": "sermon-manager-template-parts",
+	"icon": "megaphone",
+	"description": "The title of the sermon",
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"color": {
+			"text": true,
+			"background": true,
+			"gradients": true,
+			"heading": true,
+			"link" : true
+		},
+		"spacing": {
+			"padding": true,
+			"margin" : true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true
+		}
+	},
+   "attributes": {
+		"prefix": {
+    		"type": "string",
+    		"default": "Title: "
+    	},
+		"suffix": {
+    		"type": "string",
+    		"default": ""
+    	}
+   	},
+   	"example": {
+		"attributes": {
+			"prefix": "Title: ",
+			"suffix": ""
+		}
+   	},
+	"usesContext": [ "postType", "postId" ],
+	"textdomain": "b4sm",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"script": [],
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

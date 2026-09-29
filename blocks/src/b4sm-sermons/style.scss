@@ -1,0 +1,215 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use "../css/style";
+
+/* Make the Sermon Series display in rows by default */
+.b4sm #wpfc-sermons-shortcode #wpfc-sermons-container {
+	display: flex;
+	flex-flow: wrap;
+	flex-direction: col;
+	justify-content: space-around;
+	column-gap: 2rem;
+	row-gap: 2rem;
+}
+
+/* Make the Sermon Series display into tiles  for grid layout */
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-grid #wpfc-sermons-container {
+	flex-direction: row;
+}
+
+/* The default layout uses the whole width */
+.b4sm #wpfc-sermons-shortcode div#wpfc-sermons-container .wpfc-sermon {
+	width: 100%;
+	margin: 0;
+}
+
+/* The grid layout is a tile of 350px width and has a drop shadow to create a tile effect */
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-grid #wpfc-sermons-container .wpfc-sermon {
+	width: 350px;
+	box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
+}
+
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-grid #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-image {
+	width: 350px;
+	height: 197px;
+	flex: none;
+}
+
+/* Disable a strange bit of formatting from Sermon Manager */
+@media (max-width: 800px) {
+	.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-grid  #wpfc-sermons-container.wpfc-sermon .wpfc-sermon-image img.wpfc-sermon-image-img {
+		padding-top: 0;
+	}
+}
+
+@media (min-width: 801px) {
+	.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-grid  #wpfc-sermons-container.wpfc-sermon .wpfc-sermon-image img.wpfc-sermon-image-img {
+		width: 100%;
+		height: auto;
+		object-fit: cover;
+	}
+}
+/* End of modification of Sermon Manager css */
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-image img.wpfc-sermon-image-img {
+	width: 350px;
+  	height: 100%;
+	object-fit: cover;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-inner .wpfc-sermon-main {
+	display: block;
+	margin: 1rem 1rem;
+	padding: 0 0;
+	font-size: 1rem;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main h3 {
+	font-size: 1.2rem;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-prefix {
+	font-weight: bold;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-description {
+	margin: 1rem 0;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-description .sermon-description-content {
+	font-size: 0.9rem;
+	border-left: 2px solid #f5f5f5;
+	padding-left: 0.5rem;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer {
+	overflow: hidden;
+	background-color: #f5f5f5;
+	border: none; /* Remove predefined top border */
+	border-radius: 5px;
+	padding: 1rem 1rem;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer .wpfc-sermon-meta-item,
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer .wpfc-sermon-meta-item .wpfc-sermon-meta-prefix,
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer .wpfc-sermon-meta-item .wpfc-sermon-meta-text {
+	font-size: 0.9rem;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer .wpfc-sermon-meta-item .wpfc-sermon-meta-prefix {
+	font-weight: bold;
+}
+
+
+
+/* Reset some unwanted formatting */
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-header-main h3.wpfc-sermon-title {
+	margin: 0.5rem 0;
+}
+
+
+/* Sermon Filter styling */
+.b4sm div#wpfc_sermon_sorting {
+	/* Let the surrounding block be where the padding and margins are set */
+	padding: 0 0;
+	margin: 0 0;
+	/* Let the block control the font size of the buttons */
+	font-size: inherit;
+	/* Let the block control the background colour of the inner block */
+	background-color: inherit;
+	/* Let the block control the colour of the button text */
+	color: inherit;
+
+	/* Ensure the filters are displayed in an appropriate flex box row */
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	column-gap: 1rem;
+	row-gap: 1rem;
+}
+
+.b4sm div#wpfc_sermon_sorting > div {
+	/* Let the block control the font size of the buttons */
+	font-size: inherit;
+	/* Let the block control the colour of the select text */
+	color: inherit;
+	/* The padding is controlled from the text */
+	padding: 0 0;
+	margin: 0 0;
+	/* The height is set by the block control */
+	height: inherit;
+
+	flex-basis: 8rem;
+	flex-grow: 1;
+	flex-shrink: 0;
+	overflow: hidden;
+	min-width: 100px;
+	max-width: 150px;
+}	
+
+.b4sm div#wpfc_sermon_sorting > div select {
+	/* Let the block control the font size of the buttons */
+	font-size: inherit;
+	/* Let the block control the colour of the select text */
+	color: inherit;
+
+	width: 100%;
+	/* Ensure space around the text of the button */
+	padding: 0.5rem 0.5rem;
+	border: 0;
+	border-radius: 5px;
+}
+
+
+/* Sermon Pagination styling */
+.b4sm #wpfc-sermons-shortcode-navigation {
+	margin-top: 3rem;
+	margin-bottom: 2rem;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+}
+
+.b4sm #wpfc-sermons-shortcode-navigation a.page-numbers,
+.b4sm #wpfc-sermons-shortcode-navigation span.page-numbers,
+.b4sm #wpfc-sermons-shortcode-navigation a.previous,
+.b4sm #wpfc-sermons-shortcode-navigation a.next {
+	padding: 0.5rem 1rem;
+	border: 1px solid transparent;
+	border-radius: 5px;
+}
+
+.b4sm #wpfc-sermons-shortcode-navigation a.page-numbers:hover {
+	background-color: #f5f5f5;
+	border: 1px solid #303030;
+	box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
+}
+
+.b4sm #wpfc-sermons-shortcode-navigation a.prev,
+.b4sm #wpfc-sermons-shortcode-navigation a.next {
+	background-color: lightgrey;
+	color: white;
+}
+
+.b4sm #wpfc-sermons-shortcode-navigation a.prev:hover,
+.b4sm #wpfc-sermons-shortcode-navigation a.next:hover {
+	background-color: grey;
+	box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
+}
+
+.b4sm #wpfc-sermons-shortcode-navigation span.page-numbers.current {
+	background-color: #f5f5f5;
+	border: 1px solid #303030;
+}
+
+.b4sm #wpfc-sermons-shortcode-navigation span.page-numbers.dots {
+	background-color: transparent;
+	border: none;
+}

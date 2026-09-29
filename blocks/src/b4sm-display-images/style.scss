@@ -1,0 +1,41 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use "../css/style";
+
+.b4sm ul#wpfc_images_grid {
+	list-style: none;
+	padding: 0;
+	margin-left: 0;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	justify-content: space-around;
+}
+
+.b4sm ul#wpfc_images_grid h3 {
+	text-align: center;
+}
+
+.b4sm ul#wpfc_images_grid li.wpfc_grid_image {
+	width: 356px;
+	height: 300px;
+	margin-bottom: 1.5rem;
+}
+
+.b4sm ul#wpfc_images_grid li.wpfc_grid_image img {
+    height: auto;
+	width: 356px;
+	height: 200px;
+	object-fit: cover;
+    margin-bottom: 0.5rem;
+}
+
+.b4sm ul#wpfc_images_grid div.taxonomy-description {
+	margin-top: 1rem;
+	font-size: 0.9rem;
+}

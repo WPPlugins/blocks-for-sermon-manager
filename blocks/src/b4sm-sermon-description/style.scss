@@ -1,0 +1,13 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use "../css/style";
+
+/* Hide empty description blocks */
+div.wp-block-b4sm-b4sm-sermon-description:not(:has(.wpfc-sermon-description)) {
+	display: none;
+}

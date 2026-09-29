@@ -1,0 +1,62 @@
+{
+	"name": "blocks-for-sermon-manager",
+	"version": "1.0.0",
+	"description": "Gutenberg blocks to display Data for Sermons in Sermon Manager",
+	"author": "dramb <ab_email@post.com>",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://github.com/AlwynBarry/blocks4cs",
+	"main": "build/index.js",
+	"scripts": {
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"start": "wp-scripts start --webpack-src-dir=blocks/src/ --output-path=blocks/build/ --webpack-copy-php --blocks-manifest",
+		"build": "wp-scripts build --webpack-src-dir=blocks/src/ --output-path=blocks/build/ --webpack-copy-php --blocks-manifest",
+		"start:b4sm-sermon-bible-books": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-sermon-bible-books --output-path=blocks/build/b4sm-sermon-bible-books",
+		"build:b4sm-sermon-bible-books": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-sermon-bible-books --output-path=blocks/build/b4sm-sermon-bible-books",
+		"start:b4sm-sermon-date": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-sermon-date --output-path=blocks/build/b4sm-sermon-date",
+		"build:b4sm-sermon-date": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-sermon-date --output-path=blocks/build/b4sm-sermon-date",
+		"start:b4sm-sermon-description": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-sermon-description --output-path=blocks/build/b4sm-sermon-description",
+		"build:b4sm-sermon-description": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-sermon-description --output-path=blocks/build/b4sm-sermon-description",
+		"start:b4sm-service-type": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-service-type --output-path=blocks/build/b4sm-service-type",
+		"build:b4sm-service-type": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-service-type --output-path=blocks/build/b4sm-service-type",
+		"start:b4sm-sermon-grid": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-sermon-grid --output-path=blocks/build/b4sm-sermon-grid",
+		"build:b4sm-sermon-grid": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-sermon-grid --output-path=blocks/build/b4sm-sermon-grid",
+		"start:b4sm-sermon-passage": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-sermon-passage --output-path=blocks/build/b4sm-sermon-passage",
+		"build:b4sm-sermon-passage": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-sermon-passage --output-path=blocks/build/b4sm-sermon-passage",
+		"start:b4sm-sermon-preacher": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-sermon-preacher --output-path=blocks/build/b4sm-sermon-preacher",
+		"build:b4sm-sermon-preacher": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-sermon-preacher --output-path=blocks/build/b4sm-sermon-preacher",
+		"start:b4sm-sermon-series": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-sermon-series --output-path=blocks/build/b4sm-sermon-series",
+		"build:b4sm-sermon-series": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-sermon-series --output-path=blocks/build/b4sm-sermon-series",
+		"start:b4sm-sermon-title": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-sermon-title --output-path=blocks/build/b4sm-sermon-title",
+		"build:b4sm-sermon-title": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-sermon-title --output-path=blocks/build/b4sm-sermon-title",
+		"start:b4sm-sermon-topics": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-sermon-topics --output-path=blocks/build/b4sm-sermon-topics",
+		"build:b4sm-sermon-topics": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-sermon-topics --output-path=blocks/build/b4sm-sermon-topics",
+		"start:b4sm-single-sermon": "wp-scripts start --webpack-src-dir=blocks/src/b4sm-single-sermon --output-path=blocks/build/b4sm-single-sermon",
+		"build:b4sm-single-sermon": "wp-scripts build --webpack-src-dir=blocks/src/b4sm-single-sermon --output-path=blocks/build/b4sm-single-sermon",
+		"build:makepot": "npx makepot"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^32.6.0",
+		"webpack": "^5.108.4"
+	},
+	"dependencies": {
+		"@parcel/watcher": "^2.5.6",
+		"@wordpress/env": "^11.10.0",
+		"@wordpress/server-side-render": "^6.9.0",
+		"@wp-blocks/make-pot": "^1.6.6",
+		"core-js": "^3.49.0",
+		"css-minify": "^2.1.0",
+		"dayjs": "^1.11.21",
+		"tree-sitter": "^0.21.1",
+		"wp-env": "^1.0.1",
+		"wp-scripts": "^0.0.1-security"
+	},
+	"allowScripts": {
+		"core-js@3.49.0": true,
+		"@wp-blocks/make-pot@1.6.6": true,
+		"tree-sitter@0.21.1": true
+	}
+}

@@ -1,0 +1,154 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use "../css/style";
+
+/* Make the Sermon Series display into tiles */
+.b4sm #wpfc-sermons-container {
+	display: flex;
+	flex-flow: wrap;
+	flex-direction: row;
+	justify-content: space-around;
+	column-gap: 2rem;
+	row-gap: 2rem;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon {
+	width: 350px;
+	margin: 0;
+	box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-inner .wpfc-sermon-image {
+	width: 350px;
+	height: 197px;
+	flex: none;
+}	
+
+/* Disable a strange bit of formatting from Sermon Manager */
+@media (max-width: 800px) {
+	.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-inner .wpfc-sermon-image img.wpfc-sermon-image-img {
+		padding-top: 0;
+	}
+}
+
+@media (min-width: 801px) {
+	.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-inner .wpfc-sermon-image img.wpfc-sermon-image-img {
+		width: 100%;
+		height: auto;
+		object-fit: cover;
+	}
+}
+/* End of modification of Sermon Manager css */
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-inner .wpfc-sermon-image img.wpfc-sermon-image-img {
+	width: 350px;
+  	height: 100%;
+	object-fit: cover;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-inner .wpfc-sermon-main {
+	display: block;
+	margin: 1rem 1rem;
+	padding: 0 0;
+	font-size: 1rem;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main h3 {
+	font-size: 1.2rem;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-prefix {
+	font-weight: bold;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-description .wpfc-sermon-description-text {
+	font-size: 0.9rem;
+	border-left: 2px solid #f5f5f5;
+	padding-left: 0.5rem;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer {
+	overflow: hidden;
+	background-color: #f5f5f5;
+	border: none; /* Remove predefined top border */
+	border-radius: 5px;
+	padding: 1rem 1rem;
+}
+
+.b4sm div#wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer ul.wpfc-sermon-meta-items {
+	padding: 0 0;
+	margin: 0 0;
+}
+
+.b4sm div#wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer ul.wpfc-sermon-meta-items li {
+	list-style-type: none;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer ul.wpfc-sermon-meta-items li,
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer ul.wpfc-sermon-meta-items li .wpfc-sermon-meta-prefix,
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer ul.wpfc-sermon-meta-items li .wpfc-sermon-meta-text {
+	font-size: 0.9rem;
+}
+
+
+
+/* Reset some unwanted formatting */
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-header-main h3.wpfc-sermon-title {
+	margin: 0.5rem 0;
+} 
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer ul.wpfc-sermon-meta-items li .wpfc-sermon-meta-series,
+.b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-footer ul.wpfc-sermon-meta-items li .wpfc-sermon-meta-date {
+	margin: 0 0;
+}
+
+
+/* Pagination styling */
+.b4sm .wpfc-pagination {
+	margin-top: 3rem;
+	margin-bottom: 2rem;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+}
+
+.b4sm .pagination a.page-numbers,
+.b4sm .pagination span.page-numbers,
+.b4sm .pagination a.previous,
+.b4sm .pagination a.next {
+	padding: 0.5rem 1rem;
+	border: 1px solid transparent;
+	border-radius: 5px;
+}
+
+.b4sm .pagination a.page-numbers:hover {
+	background-color: #f5f5f5;
+	border: 1px solid #303030;
+	box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
+}
+
+.b4sm .pagination a.prev,
+.b4sm .pagination a.next {
+	background-color: lightgrey;
+	color: white;
+}
+
+.b4sm .pagination a.prev:hover,
+.b4sm .pagination a.next:hover {
+	background-color: grey;
+	box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
+}
+
+.b4sm .pagination span.page-numbers.current {
+	background-color: #f5f5f5;
+	border: 1px solid #303030;
+}
+
+.b4sm .pagination span.page-numbers.dots {
+	background-color: transparent;
+	border: none;
+}

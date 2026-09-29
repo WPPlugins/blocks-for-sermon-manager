@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "b4sm/b4sm-sermon-bible-books",
+  "version": "0.1.0",
+  "title": "Sermon Bible Books field for Sermon Manager",
+  "category": "sermon-manager-template-parts",
+  "icon": "megaphone",
+  "description": "The sermon Bible Book(s) related to a sermon",
+  "supports": {
+    "html": false,
+    "multiple": false,
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true,
+      "link": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true
+    }
+  },
+  "attributes": {
+    "prefix": {
+      "type": "string",
+      "default": "Bible Books: "
+    },
+    "suffix": {
+      "type": "string",
+      "default": ""
+    },
+    "show_empty": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "example": {
+    "attributes": {
+      "prefix": "Bible Books: ",
+      "suffix": "",
+      "show_empty": true
+    }
+  },
+  "usesContext": [
+    "postType",
+    "postId"
+  ],
+  "textdomain": "b4sm",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "script": [],
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

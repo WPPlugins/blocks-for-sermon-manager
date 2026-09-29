@@ -1,0 +1,153 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "b4sm/b4sm-sermons",
+	"version": "0.0.4",
+	"title": "Display Sermons",
+	"category": "sermon-manager-shortcodes",
+	"icon": "megaphone",
+	"description": "Display Sermons in a list or grid",
+	"supports": {
+		"html": false,
+		"multiple": true,
+		"color": {
+			"text": true,
+			"background": true,
+			"gradients": true,
+			"link" : true
+		},
+		"spacing": {
+			"padding": true,
+			"margin" : true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true
+		}
+	},	
+   "attributes": {
+		"layout": {
+			"type": "string",
+			"default": ""
+		},
+		"order": {
+			"type": "string",
+			"default": "DESC"
+		},
+		"orderby": {
+			"type": "string",
+			"default": "date"
+		},
+		"group_by_month": {
+			"type": "boolean",
+			"default": false
+		},
+		"image_size": {
+			"type": "string",
+			"default": "thumbnail"
+		},
+		"per_page": {
+			"type": "integer",
+			"default": 10
+		},
+    	"hide_filters": {
+    		"type": "boolean",
+    		"default": false
+    	},
+		"hide_topics": {
+			"type": "boolean",
+			"default": false
+		},
+		"hide_series": {
+			"type": "boolean",
+			"default": false
+		},
+		"hide_preachers": {
+			"type": "boolean",
+			"default": false
+		},
+		"hide_books": {
+			"type": "boolean",
+			"default": false
+		},
+		"hide_dates": {
+			"type": "boolean",
+			"default": false
+		},
+		"hide_service_types": {
+			"type": "boolean",
+			"default": false
+		},
+		"disable_pagination": {
+			"type": "boolean",
+			"default": false
+		},
+		"include": {
+			"type": "string",
+			"default": ""
+		},
+		"exclude":{
+			"type": "string",
+			"default": ""
+		},
+		"year": {
+			"type": "string",
+			"default": ""
+		},
+		"month": {
+			"type": "string",
+			"default": ""
+		},
+		"after": {
+			"type": "string",
+			"default": ""
+		},
+		"before": {
+			"type": "string",
+			"default": ""
+		},
+		"filter_by": {
+			"type": "string",
+			"default": ""
+		},
+		"filter_value": {
+			"type": "string",
+			"default": ""
+		}
+   	},
+   	"example": {
+		"attributes": {
+			"layout": "",
+			"order": "DESC",
+			"orderby": "date",
+			"group_by_month": false,
+			"image_size": "thumbnail",
+			"per_page": 10,
+			"hide_filters": true,
+			"hide_topics": false,
+			"hide_series": false,
+			"hide_preachers": false,
+			"hide_books": false,
+			"hide_dates": false,
+			"hide_service_types": false,
+			"disable_pagination": false,
+			"include": "",
+			"exclude": "",
+			"year": "",
+			"month": "",
+			"after": "",
+			"before": "",
+			"filter_by": "",
+			"filter_value": ""
+		}
+	},
+	"usesContext": [ "postType", "postId" ],
+	"textdomain": "b4sm",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"script": [],
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

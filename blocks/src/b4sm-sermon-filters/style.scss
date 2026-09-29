@@ -1,0 +1,62 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use "../css/style";
+
+.b4sm div#wpfc_sermon_sorting {
+	/* Let the surrounding blcok be where the padding and margins are set */
+	padding: 0 0;
+	margin: 0 0;
+	/* Let the block control the font size of the buttons */
+	font-size: inherit;
+	/* Let the block control the background colour of the inner block */
+	background-color: inherit;
+	/* Let the block control the colour of the button text */
+	color: inherit;
+
+	/* Ensure the filters are displayed in an appropriate flex box row */
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	column-gap: 1rem;
+	row-gap: 1rem;
+}
+
+.b4sm div#wpfc_sermon_sorting > div {
+	/* Let the block control the font size of the buttons */
+	font-size: inherit;
+	/* Let the block control the colour of the select text */
+	color: inherit;
+	/* The padding is controlled from the text */
+	padding: 0 0;
+	margin: 0 0;
+	/* The height is set by the block control */
+	height: inherit;
+
+	flex-basis: 8rem;
+	flex-grow: 1;
+	flex-shrink: 0;
+	overflow: hidden;
+	min-width: 100px;
+	max-width: 150px;
+}	
+
+.b4sm div#wpfc_sermon_sorting > div select {
+	/* Let the block control the font size of the buttons */
+	font-size: inherit;
+	/* Let the block control the colour of the select text */
+	color: inherit;
+
+	width: 100%;
+	/* Ensure space around the text of the button */
+	padding: 0.5rem 0.5rem;
+	border: 0;
+	border-radius: 5px;
+}
+

@@ -1,0 +1,58 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "b4sm/b4sm-sermon-list",
+	"version": "0.1.0",
+	"title": "List Sermon terms from Series, Preachers, Topics or Books",
+	"category": "sermon-manager-shortcodes",
+	"icon": "megaphone",
+	"description": "Display an unordered list of terms from Series, Preachers, Topics or Books.",
+	"supports": {
+		"html": false,
+		"multiple": true,
+		"color": {
+			"text": true,
+			"background": true,
+			"gradients": true,
+			"link" : true
+		},
+		"spacing": {
+			"padding": true,
+			"margin" : true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true
+		}
+	},
+   "attributes": {
+		"display": {
+			"type": "string",
+			"default": "series"
+		},
+		"order": {
+			"type": "string",
+			"default": "ASC"
+		},
+		"orderby": {
+			"type": "string",
+			"default": "name"
+		}
+   	},
+   	"example": {
+		"attributes": {
+			"display": "series: ",
+			"order": "ASC",
+			"orderby": "name"
+		}
+	},
+	"usesContext": [ "postType", "postId" ],
+	"textdomain": "b4sm",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"script": [],
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

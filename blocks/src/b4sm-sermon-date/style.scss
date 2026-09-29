@@ -1,0 +1,18 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use "../css/style";
+
+/* Reset the margin standard set by the Sermon Manager plugin */
+.b4sm .wpfc-sermon-meta-date {
+	margin-top: 0px;
+}
+
+/* Hide empty date blocks */
+div.wp-block-b4sm-b4sm-sermon-date:not(:has(.wpfc-sermon-meta-date)) {
+	display: none;
+}
