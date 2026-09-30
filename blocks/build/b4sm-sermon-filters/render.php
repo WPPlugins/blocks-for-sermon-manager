@@ -34,7 +34,7 @@ $b4sm_wrapper_attributes = get_block_wrapper_attributes();
 		<div class="b4sm">
 			<?php
 			$b4sm_filter_output = render_wpfc_sorting( $b4sm_shortcode_attributes );
-			echo( wp_kses( $b4sm_filter_output, ambdev\b4sm\b4sm_views_allowed_html() ) );
+			echo( wp_kses( $b4sm_filter_output, b4sm_views_allowed_html() ) );
 			?>
 		</div>
 		<?php

@@ -3,7 +3,7 @@
 * Tags: Sermons, Sermon Manager, Blocks
 * Requires at least: 6.7
 * Tested up to: 7.1
-* Stable tag: 1.0.0
+* Stable tag: 1.0.1
 * License: GPLv2 or later
 
 Blocks For Sermon Manager displays sermons and sermon lists/grids from
@@ -18,48 +18,59 @@ your website without resorting to using the normal shortcodes.
 
 This plugin provides three kinds of Blocks:
 
-* Blocks that bring the existing shortcodes to the Block editor, with
-  attributes you can edit in the block editor to see the effect, and
-  which then call through to the existing shortcode in the background.
-  With these you can replace the existing shortcodes with blocks and see
+* Blocks that bring the existing shortcodes to the Block editor
+
+  These blocks bring the shortcode attributes to the block so that you
+  can edit the attributes in the block editor and see the effect immediately.
+  The block will call through to the existing shortcode code in the background
+  when the page or post it is included in is displayed.  With these blocks
+  you can replace the existing shortcodes with blocks and see
   the same output as before.  We provide blocks for the following
   Sermon Manager shortcodes:
 
 	* **sermons** ... to display a list or grid of sermons, with many
 	  filters to focus in on a specific set of sermons if needed. This is
 	  in the block called "Display Sermons" 
+
 	* **sermon_images** ... to display the images of each series, (not
 	  sermons, despite the name) optionally with the series title and/or
 	  description extract. This is in the block called "Sermon Images"
 	  despite the obvious misnomer of the original short-code. 
-	* **sermon-_sort_fields** ... to display the filter bar that allows
+
+	* **sermon_sort_fields** ... to display the filter bar that allows
 	  the user to 'drill down' the list of sermons displayed.  This is
 	  in the block called "Display Filters" because that makes more sense!
-	* **List-Sermons** ... to display a simple text list of series,
+
+	* **list_sermons** ... to display a simple text list of series,
 	  preachers, service types, bible books or topics from the sermon
 	  taxonomies. This is in the block called "List Sermons", again
 	  despite the obvious misnomer of the original shortcode.
  
 * Blocks that provide sermon grids and lists without dependence on the
-  existing shortcodes.  These have less configuration and give a predefined
+  existing shortcodes.
+  
+  These have less configuration and give a predefined
   output that should be suitable for most uses. Currently we provide:
 
 	* **Sermon grid** ... where each sermon is displayed in a 'card'
 	  with the sermon image and details and a link to the fuller single
 	  sermon page.
+
 	* **Single sermon** ... to display one sermon with the sermon image,
 	  all its details and a media player.
 
   These blocks can also be put into Block Theme templates for Sermon
   Manager Sermons / Series / Book / Author / Service Type template pages
 
-* Field blocks that allow each field of Sermon Manager data to be included
+* Field blocks
+
+  These blocks allow each field of Sermon Manager data to be included
   within a bespoke 'Query Loop' block so that you can create your own
   lists of sermons with bespoke look and feel from within the block
   editor without having to do any coding.
   
-The plugin also provides some example Query Loop patterns that use these
-fields to output Sermon Grids, Sermon Lists and Single Sermons.
+  The plugin also provides some example Query Loop patterns that use these
+  fields to output Sermon Grids, Sermon Lists and Single Sermons.
 
    
 == Support ==
@@ -72,16 +83,16 @@ author using the 'Support' tab.
 
 These blocks are currently in use on the www.cambray.org church website.
 
-On the Latest Sermons page: https://www.cambray.org/resources/latest-sermons/
+- On the Latest Sermons page: https://www.cambray.org/resources/latest-sermons/
 
-	The shortcode block **Display Sermons** is used for the Recent Sermons
-	at the top of the page, and the **Sermon Images** block is used for the
-	image grid of the past sermon series.
+  The shortcode block **Display Sermons** is used for the Recent Sermons
+  at the top of the page, and the **Sermon Images** block is used for the
+  image grid of the past sermon series.
 
-On the All Sermons page: https://www.cambray.org/sermons
+- On the All Sermons page: https://www.cambray.org/sermons
 
-	The **Sermon Grid** block, preceded by the **Sermon Filter**
-	block are used to display the list of all sermons. 
+  The **Sermon Grid** block, preceded by the **Sermon Filter**
+  block are used to display the list of all sermons. 
 
 
 == Contributions ==
@@ -216,48 +227,48 @@ comment within the `blocks4sm.php` file.
 
 = I want to change how the output looks: =
 
-	Some of the look and feel can be changed via editable block attributes
-	... try these to see what effect they have.  We'll be adding more
-	configuration options in the future.
+  Some of the look and feel can be changed via editable block attributes
+  ... try these to see what effect they have.  We'll be adding more
+  configuration options in the future.
 	
-	You can also use CSS to style all blocks - we seek to use all the 
-	Sermon Manager css classes and, by adding `.b4sm` as a preceding
-	class in your style sheets you can create styles for each part of
-	the output of each block using the Sermon Manager classes but without
-	impacting other non-block Sermon Manager output.
+  You can also use CSS to style all blocks - we seek to use all the 
+  Sermon Manager css classes and, by adding `.b4sm` as a preceding
+  class in your style sheets you can create styles for each part of
+  the output of each block using the Sermon Manager classes but without
+  impacting other non-block Sermon Manager output.
 	
 = I have a Block Theme and there are no default templates for Sermon Manager =
 
-	Block themes don't look for Template files in the plugin.  You need
-	to create your own Templates in the Full Site Editor for each
-	Template needed.
+  Block themes don't look for Template files in the plugin.  You need
+  to create your own Templates in the Full Site Editor for each
+  Template needed.
 	
-	So, in the Full Site Editor, move to the Templates page, and add a 
-	new template - the names should be (for each template kind):
+  So, in the Full Site Editor, move to the Templates page, and add a 
+  new template - the names should be (for each template kind):
 
-		- `archive-wpfc-sermon` - the default sermons listing page
-		- `single-wpfc-sermon` - the page for display of single sermons
-		- `taxonomy-wpfc-bible-book` - the page to display all sermons with the passage from a given bible book
-		- `taxonomy-wpfc-preacher` - the page to display all sermons by a selected preacher
-		- `taxonomy-wpfc-series` - the page to display all sermons within a particular series
-		- `taxonomy-wpfc-sermon-topics` - the page to display all sermons tagged with a selected topic
-		- `taxonomy-wpfc-service-type` - the page to display all sermons preached within a given type of service
+  - `archive-wpfc-sermon` - the default sermons listing page
+  - `single-wpfc-sermon` - the page for display of single sermons
+  - `taxonomy-wpfc-bible-book` - the page to display all sermons with the passage from a given bible book
+  - `taxonomy-wpfc-preacher` - the page to display all sermons by a selected preacher
+  - `taxonomy-wpfc-series` - the page to display all sermons within a particular series
+  - `taxonomy-wpfc-sermon-topics` - the page to display all sermons tagged with a selected topic
+  - `taxonomy-wpfc-service-type` - the page to display all sermons preached within a given type of service
 
-	Within these you can use the blocks supplied.
+  Within these you can use the blocks supplied.
 	
-	So, for example, you could use (for example) the Sermon Grid
-	block preceded by the Sermon Filters block for all but the Single
-	Sermon template.  But in the Single Sermon Template you could use
-	the Single Sermon Block.
+  So, for example, you could use (for example) the Sermon Grid
+  block preceded by the Sermon Filters block for all but the Single
+  Sermon template.  But in the Single Sermon Template you could use
+  the Single Sermon Block.
 	
-	Equally, you could use the sermon field blocks to create custom output
-	- for the query loop block just don't choose to use a custom query
-	so that the query that causes that template to be chosen will be
-	used for the output.
+  Equally, you could use the sermon field blocks to create custom output
+  - for the query loop block just don't choose to use a custom query
+  so that the query that causes that template to be chosen will be
+  used for the output.
 	
-	Using the shortcode blocks is possible, but don't use any of the
-	custom query attributes - they need to simply show the query data
-	that is intended to be output by the template.
+  Using the shortcode blocks is possible, but don't use any of the
+  custom query attributes - they need to simply show the query data
+  that is intended to be output by the template.
 	
 
 == Screenshots ==
@@ -266,6 +277,12 @@ comment within the `blocks4sm.php` file.
 
 
 == Changelog ==
+
+= 1.0.1 =
+**2026-09-30**
+* Fixed error thrown by double name-spacing the filter used to sanitize the
+  output on the sermon-filters block.
+  Bump to 1.0.1 to be sure all users get the error fix. 
 
 = 1.0.0 =
 
