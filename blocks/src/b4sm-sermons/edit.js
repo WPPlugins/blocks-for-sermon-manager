@@ -20,10 +20,15 @@ import {
 	ToggleControl,
 	SelectControl,
 	PanelBody,
-	PanelRow
+	PanelRow,
+	Button,
+	Popover,
+	DatePicker,
 } from '@wordpress/components';
 
 import { __experimentalNumberControl as NumberControl } from '@wordpress/components';
+
+import { useState } from 'react';
 
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
@@ -43,6 +48,18 @@ import './editor.scss';
  * @return {Element} Element to render.
  */
 export default function Edit( { attributes, setAttributes } ) {
+    
+    const thisYear = (new Date()).getFullYear();
+	const years = Array.from( new Array(30), ( val, index ) => thisYear - index );
+	let yearOptions = [];
+	yearOptions.push( { value: '', label: '--' } )
+	years.forEach( ( year ) => {
+		yearOptions.push( { label: year, value: year } )
+	})
+
+	const [openBeforePopup, setOpenBeforePopup] = useState( false );
+	const [openAfterPopup, setOpenAfterPopup] = useState( false );
+
 	return (
 		<>
 			<InspectorControls>
@@ -139,11 +156,180 @@ export default function Edit( { attributes, setAttributes } ) {
 				</PanelBody>
 
 				<PanelBody
-					title={ __("Filter Bar Configuration", "b4sm" ) }
+					title={ __("Advanced Query settings", "b4sm" ) }
+					initialOpen={false}
+				>				
+
+					<PanelRow>
+						<SelectControl
+							label={ __( "Year", "b4sm" ) }
+							options={ yearOptions }
+							onChange={ ( new_year ) => setAttributes( { year : new_year } ) }
+							value={ attributes.year }
+							help={ __( "Limit sermon list to sermons in this month", "b4sm" ) }
+						/>
+					</PanelRow>
+					
+					<PanelRow>
+						<SelectControl
+							label={ __( "Month", "b4sm" ) }
+							options={ [
+										{ label:  __( "--", "b4sm" ), value: "" },
+										{ label:  __( "January", "b4sm" ), value: "1" },
+										{ label:  __( "February", "b4sm" ), value: "2" },
+										{ label:  __( "March", "b4sm" ), value: "3" },
+										{ label:  __( "April", "b4sm" ), value: "4" },
+										{ label:  __( "May", "b4sm" ), value: "5" },
+										{ label:  __( "June", "b4sm" ), value: "6" },
+										{ label:  __( "July", "b4sm" ), value: "7" },
+										{ label:  __( "August", "b4sm" ), value: "8" },
+										{ label:  __( "September", "b4sm" ), value: "9" },
+										{ label:  __( "October", "b4sm" ), value: "10" },
+										{ label:  __( "November", "b4sm" ), value: "11" },
+										{ label:  __( "December", "b4sm" ), value: "12" }
+									] }
+							onChange={ ( new_month ) => setAttributes( { month : new_month } ) }
+							value={ attributes.month }
+							help={ __( "Limit sermon list to sermons in this month", "b4sm" ) }
+						/>
+					</PanelRow>
+					
+					<fieldset>
+						<h2 className="blocks-base-control__label">{ __( "DATE BEFORE", "b4sm" ) }</h2>
+						<PanelRow>
+							<Button
+								isLink={true}
+								onClick={ () => setOpenBeforePopup( ! openBeforePopup ) }
+								variant="primary" >
+								{ __( "Set date", "b4sm" ) }
+							</Button>
+							&nbsp;
+							<TextControl
+								value={ attributes.before }
+							/>
+						</PanelRow>
+						{ openBeforePopup && (
+							<Popover onClose={ setOpenBeforePopup.bind( null, false )}>
+								<PanelRow>
+									<DatePicker
+										currentDate={ attributes.before }
+										onChange={ ( new_before ) => setAttributes( { before : moment( new_before ).format( 'YYYY-MM-DD' ) } ) }
+										is12Hour={ true }
+										help={ __( "Limit sermon list to sermons before this date", "b4sm" ) }
+									/> 
+								</PanelRow>
+								<PanelRow>
+									<Button
+										isLink={true}
+										onClick={ () => setOpenBeforePopup( ! openBeforePopup ) }
+										variant="primary">
+										{ __( "Close", "b4sm" ) }
+									</Button>
+
+									<Button
+										isLink={true}
+										onClick={ () => setAttributes( { before : '' } ) }
+										variant="primary">
+										{ __( "Clear Before date", "b4sm" ) }
+									</Button>
+								</PanelRow>
+							</Popover>
+						) }
+					</fieldset>
+
+					<fieldset>
+						<h2 className="blocks-base-control__label">{ __( "DATE AFTER", "b4sm" ) }</h2>
+						<PanelRow>
+							<Button
+								isLink={true}
+								onClick={ () => setOpenAfterPopup( ! openAfterPopup ) }
+								variant="primary">
+								{ __( "Set date", "b4sm" ) }
+							</Button>
+							&nbsp;
+							<TextControl
+								value={ attributes.after }
+							/>
+						</PanelRow>
+						{ openAfterPopup && (
+							<Popover onClose={ setOpenAfterPopup.bind( null, false )}>
+								<PanelRow>
+									<DatePicker
+										currentDate={ attributes.after }
+										onChange={ ( new_after ) => setAttributes( { after : moment( new_after ).format( 'YYYY-MM-DD' ) } ) }
+										is12Hour={ true }
+										help={ __( "Limit sermon list to sermons after this date", "b4sm" ) }
+									/> 
+								</PanelRow>
+								<PanelRow>
+									<Button
+										isLink={true}
+										onClick={ () => setOpenAfterPopup( ! openAfterPopup ) }
+										variant="primary">
+										{ __( "Close", "b4sm" ) }
+									</Button>
+
+									<Button
+										isLink={true}
+										onClick={ () => setAttributes( { after : '' } ) }
+										variant="primary">
+										{ __( "Clear After date", "b4sm" ) }
+									</Button>
+								</PanelRow>
+							</Popover>
+						) }
+					</fieldset>
+				
+					<PanelRow>
+						<SelectControl
+							label={ __( "Filter By", "b4sm" ) }
+							options={ [
+										{ label:  __( "--", "b4sm" ), value: "" },
+										{ label:  __( "Series", "b4sm" ), value: "series" },
+										{ label:  __( "Preacher", "b4sm" ), value: "preacher" },
+										{ label:  __( "Topic", "b4sm" ), value: "topic" },
+										{ label:  __( "Book", "b4sm" ), value: "book" },
+										{ label:  __( "Service Type", "b4sm" ), value: "service_type" }
+									] }
+							onChange={ ( new_filter_by ) => setAttributes( { filter_by : new_filter_by } ) }
+							value={ attributes.filter_by }
+							help={ __( "Limit sermons to sermons by series, by preacher, by Topic, by Book, or by Service Type", "b4sm" ) }
+						/>
+					</PanelRow>
+
+					<PanelRow>
+						<TextControl
+							label={ __( "Filter IDs", "b4sm" ) }
+							help={ __( "Comma separated Id(s) of Series/Preacher/Topic/Book/Service Type to filter by", "b4sm" ) }
+							onChange={ ( new_filter_value ) => setAttributes( { filter_value : new_filter_value } ) }
+						/>
+					</PanelRow>
+
+					<PanelRow>
+						<TextControl
+							label={ __( "Include", "b4sm" ) }
+							help={ __( "Comma separated Sermon Id(s) of sermons to include", "b4sm" ) }
+							onChange={ ( new_include ) => setAttributes( { include : new_include } ) }
+						/>
+					</PanelRow>
+
+					<PanelRow>
+						<TextControl
+							label={ __( "Exclude", "b4sm" ) }
+							help={ __( "Comma separated Sermon Id(s) of sermons to exclude", "b4sm" ) }
+							onChange={ ( new_exclude ) => setAttributes( { exclude : new_exclude } ) }
+						/>
+					</PanelRow>
+
+				</PanelBody>
+
+
+				<PanelBody
+					title={ __( "Filter Bar Configuration", "b4sm" ) }
 					initialOpen={false}
 				>
 				
-				<PanelRow>
+					<PanelRow>
 						<ToggleControl
 							label={ __( "Hide Filter Bar?", "b4sm" ) }
 							checked={ attributes.hide_filters }
@@ -215,6 +401,7 @@ export default function Edit( { attributes, setAttributes } ) {
 
 				</PanelBody>
 
+
 				<PanelBody
 					title={ __("Additional settings", "b4sm" ) }
 					initialOpen={false}
@@ -231,6 +418,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					</PanelRow>
 
 				</PanelBody>
+
 
 			</InspectorControls>
 

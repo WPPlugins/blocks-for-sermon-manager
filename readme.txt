@@ -3,7 +3,7 @@
 * Tags: Sermons, Sermon Manager, Blocks
 * Requires at least: 6.7
 * Tested up to: 7.1
-* Stable tag: 1.0.1
+* Stable tag: 1.0.2
 * License: GPLv2 or later
 
 Blocks For Sermon Manager displays sermons and sermon lists/grids from
@@ -277,6 +277,13 @@ comment within the `blocks4sm.php` file.
 
 
 == Changelog ==
+
+= 1.0.2 =
+**2026-10-19**
+* Added all the advanced query filtering to the sermons block that calls
+  the [sermons] shortcode.  All the parameters for the original shortcode
+  are now provided for.
+  Bump to 1.0.2 so that the changes are pushed out to all users.
 
 = 1.0.1 =
 **2026-09-30**
