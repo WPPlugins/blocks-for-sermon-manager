@@ -3,7 +3,7 @@
 * Tags: Sermons, Sermon Manager, Blocks
 * Requires at least: 6.7
 * Tested up to: 7.1
-* Stable tag: 1.0.2
+* Stable tag: 1.0.3
 * License: GPLv2 or later
 
 Blocks For Sermon Manager displays sermons and sermon lists/grids from
@@ -46,6 +46,12 @@ This plugin provides three kinds of Blocks:
 	  taxonomies. This is in the block called "List Sermons", again
 	  despite the obvious misnomer of the original shortcode.
  
+	* **list_podcasts** ... to display a clickable list of podcast sources
+	  for the site's sermons, as set up in the Sermon Manager / Mattytap Sermons
+	  settings. This is in the block called "List Sermon Podcasts", which
+	  despite the name only lists the podcast sources, not the actual
+	  podcasts of the sermons.
+
 * Blocks that provide sermon grids and lists without dependence on the
   existing shortcodes.
   
@@ -111,11 +117,11 @@ does not replace or change any of the functionality of these plugins.
   button on the plugin to install it, and once installed use the
   'activate' link to activate the plugin.
 
-* If you want to install from github:
+* If you want to install from gitlab:
 
 	- Download from 'releases'
-	- Rename the zip file downloaded 'blocks4cs.zip' (i.e. remove any
-	  version info in the filename)
+	- Rename the zip file downloaded 'blocks-for-sermon-manager.zip'
+	  (i.e. remove any version info in the filename)
 	- In Wordpress use the Install New Plugin page to upload the zip
 	  file, or alternatively, unpack and upload the blocks4sm directory
 	  to your '/wp-content/plugins/' directory.
@@ -277,6 +283,16 @@ comment within the `blocks4sm.php` file.
 
 
 == Changelog ==
+
+= 1.0.3 =
+**2026-10-20**
+* Added the List Sermon Podcasts block to call through to the [list_podcasts]
+  shortcode. The parameters for the original shortcode are provided for.
+  Corrected a layout problem with the b4sm_sermons_grid sermon inner so
+  that the border now appear on the .wpfc-sermon (outer) div rather than
+  the .wpfc-sermon-inner div which was picked up from the sermon manager
+  default styles. 
+  Bump to 1.0.3 so that the changes are pushed out to all users.
 
 = 1.0.2 =
 **2026-10-19**

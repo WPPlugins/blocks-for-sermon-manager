@@ -21,6 +21,12 @@
 	width: 350px;
 	margin: 0;
 	box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
+	border: 1px solid #ddd;
+}
+
+.b4sm #wpfc-sermons-container .wpfc-sermon > .wpfc-sermon-inner {
+	background: none;
+	border: none;
 }
 
 .b4sm #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-inner .wpfc-sermon-image {

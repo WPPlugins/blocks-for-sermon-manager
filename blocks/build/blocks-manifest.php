@@ -84,6 +84,64 @@ return array(
 		'render' => 'file:./render.php',
 		'viewScript' => 'file:./view.js'
 	),
+	'b4sm-list-sermon-podcasts' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'b4sm/b4sm-list-sermon-podcasts',
+		'version' => '1.0.0',
+		'title' => 'List Sermon Podcast sources',
+		'category' => 'sermon-manager-shortcodes',
+		'icon' => 'megaphone',
+		'description' => 'Display a list of Podcast sources',
+		'supports' => array(
+			'html' => false,
+			'multiple' => true,
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'gradients' => true,
+				'link' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true
+			)
+		),
+		'attributes' => array(
+			'include' => array(
+				'type' => 'string',
+				'default' => 'itunes, android, overcast'
+			),
+			'exclude' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'example' => array(
+			'attributes' => array(
+				'include' => 'itunes, android, overcast',
+				'exclude' => ''
+			)
+		),
+		'usesContext' => array(
+			'postType',
+			'postId'
+		),
+		'textdomain' => 'b4sm',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'script' => array(
+			
+		),
+		'render' => 'file:./render.php',
+		'viewScript' => 'file:./view.js'
+	),
 	'b4sm-sermon-bible-books' => array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
