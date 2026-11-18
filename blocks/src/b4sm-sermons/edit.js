@@ -166,7 +166,7 @@ export default function Edit( { attributes, setAttributes } ) {
 							options={ yearOptions }
 							onChange={ ( new_year ) => setAttributes( { year : new_year } ) }
 							value={ attributes.year }
-							help={ __( "Limit sermon list to sermons in this month", "b4sm" ) }
+							help={ __( "Limit sermon list to sermons in this year", "b4sm" ) }
 						/>
 					</PanelRow>
 					

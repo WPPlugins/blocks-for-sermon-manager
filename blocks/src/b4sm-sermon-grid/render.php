@@ -7,6 +7,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 require_once plugin_dir_path( __FILE__ ) . '../inc/common.php';
 
+require_once plugin_dir_path( __FILE__ ) . '../inc/class-sermon-query-args.php';
+use amb_dev\b4sm\Sermon_Query_Args as Sermon_Query_Args;
+
 
 /**
  * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
@@ -23,38 +26,46 @@ if ( ! b4sm_not_found_warning() ) {
 	
 	/* Sanitize the attributes from $attributes which we are going to be using */
 	$b4sm_true_values = array( 'true', 'yes', '1', 'on' );
-	$b4sm_wpfc_taxonomy_map = array(
-			'sermons' => 'wpfc_sermon',
-			'series' => 'wpfc_sermon_series',
-			'preachers' => 'wpfc_preacher',
-			'topics' => 'wpfc_sermon_topics',
-			'books' => 'wpfc_bible_book',
-			'service_type' => 'wpfc_service_type',
-		);
-	$b4sm_taxonomy = isset( $attributes['taxonomy'] ) ? strtolower( preg_replace( "/[^a-zA-Z\-\_]+/", "", $attributes['taxonomy'] ) ) : 'sermons';
-	$b4sm_taxonomy_real_name = array_key_exists( $b4sm_taxonomy, $b4sm_wpfc_taxonomy_map ) ? $b4sm_wpfc_taxonomy_map[ $b4sm_taxonomy ] : '';
 	$b4sm_display_preacher = isset( $attributes[ 'display_preacher' ] ) ? in_array( trim( strtolower( $attributes[ 'display_preacher' ] ) ), $b4sm_true_values ) : false;
 	$b4sm_display_description = isset( $attributes[ 'display_description' ] ) ? in_array( trim( strtolower( $attributes[ 'display_description' ] ) ), $b4sm_true_values ) : false;
 	$b4sm_display_files = isset( $attributes[ 'display_files' ] ) ? in_array( trim( strtolower( $attributes[ 'display_files' ] ) ), $b4sm_true_values ) : false;
 	$b4sm_display_media = isset( $attributes[ 'display_media' ] ) ? in_array( trim( strtolower( $attributes[ 'display_media' ] ) ), $b4sm_true_values ) : false;
 	$b4sm_display_details = isset( $attributes[ 'display_details' ] ) ? in_array( trim( strtolower( $attributes[ 'display_details' ] ) ), $b4sm_true_values ) : false;
+	
+	/* Allow for custom queries */
+	if ( isset( $attributes['query_type'] ) && ( $attributes['query_type'] === 'custom' ) ) {
+		
+		/* Get the base sermon custom query arguments */
+		$b4sm_query_args = new Sermon_Query_Args();
+		/* Add the filters we need from the attributes */
+		$b4sm_query_args->add_filters_from_attributes( $attributes );
+		/* Add the filters from the Sermon Manager Filter bar - overrides other filters */
+		$b4sm_query_args->add_user_filters( retain_filters: false );
+		
+		/* Create the new query using the query arguments set above */
+		$b4sm_sermons_query = new \WP_Query( $b4sm_query_args->get_query_args() );
+
+		// DEBUG: echo '<pre>'; print_r( $b4sm_query_args->get_query_args() ); echo '</pre>';
+
+	} else {
+		/* Pick up the normal query from the page */
+		global $wp_query;
+		$b4sm_sermons_query = clone $wp_query;
+	}
 
 	/* Output the post data for the sermons in the post loop for the current page */
 ?>
 	<!-- /* BEGIN: Sermon Manager Content */ -->
+	
+	<section class="b4sm" >
 
-	<section class="b4sm b4sm-sermon-<?php echo( esc_attr( $b4sm_taxonomy ) ); ?>" >
-		
-		<div id="wpfc-sermons-container" class="<?php echo( esc_attr( $b4sm_taxonomy_real_name ) ); ?>-content">
+		<div id="wpfc-sermons-container" class="wpfc-sermons-content">
 
 		<?php
-		global $post;
-
-		$b4sm_have_posts = have_posts();
-
-		if ( $b4sm_have_posts ) {
-			while ( have_posts() ) {
-				the_post();
+		
+		if ( $b4sm_sermons_query->have_posts() ) {
+			while ( $b4sm_sermons_query->have_posts() ) {
+				$b4sm_sermons_query->the_post();
 		?>
 
 				<div class="wpfc-sermon">
@@ -132,10 +143,7 @@ if ( ! b4sm_not_found_warning() ) {
 				</div>
 
 		<?php
-			} /* end while */
-			
-			/* Allow post data to be re-used by another block or piece of code */
-			wp_reset_postdata();
+			} /* end while */		
 
 		} else { 
 		?>
@@ -155,21 +163,36 @@ if ( ! b4sm_not_found_warning() ) {
 
 		</div>
 
-		<?php
-		if ( $b4sm_have_posts ) {
-		?>
+
 		<section class="wpfc-pagination">
-			<?php sm_pagination(); ?>
+			<div class="pagination">
+			<?php
+				/* Set up custom pagination to cope with the custom query */
+				$b4sm_max_pages = $b4sm_sermons_query->max_num_pages ?: 1;
+				if ( $b4sm_max_pages > 1 ) {
+					$b4sm_paged = ( get_query_var( 'paged' ) ? get_query_var( 'paged' ) : ( get_query_var( 'page' ) ? get_query_var( 'page') : 1 ) );
+					$b4sm_big = 999999999; // need an unlikely integer
+					echo wp_kses_post( paginate_links( array(
+										'total' => $b4sm_max_pages,
+										'base' => str_replace( $b4sm_big, '%#%', esc_url( get_pagenum_link( $b4sm_big) ) ),
+										'format' => '?paged=%#%',
+										'current' => max( 1, $b4sm_paged ),
+					) ) );
+				}
+			?>
+			</div>
 		</section>
-		<?php
-		} /* end if */
-		?>
+
 
 	</section>
 
 	<!-- /* END: Sermon Manager Content */ -->
 
 <?php
+
+	/* Allow post data to be re-used by another block or piece of code */
+	wp_reset_postdata();
+
 }
 ?>
 </div>

@@ -43,7 +43,7 @@
       "type": "boolean",
       "default": false
     },
-    "hide_service_type": {
+    "hide_service_types": {
       "type": "boolean",
       "default": false
     },

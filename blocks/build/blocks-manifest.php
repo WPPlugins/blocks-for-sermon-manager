@@ -376,7 +376,7 @@ return array(
 				'type' => 'boolean',
 				'default' => false
 			),
-			'hide_service_type' => array(
+			'hide_service_types' => array(
 				'type' => 'boolean',
 				'default' => false
 			),
@@ -458,6 +458,58 @@ return array(
 			'display_details' => array(
 				'type' => 'boolean',
 				'default' => true
+			),
+			'query_type' => array(
+				'type' => 'string',
+				'default' => 'default'
+			),
+			'order_by' => array(
+				'type' => 'string',
+				'default' => 'date'
+			),
+			'order_direction' => array(
+				'type' => 'string',
+				'default' => 'DESC'
+			),
+			'sermons_per_page' => array(
+				'type' => 'integer',
+				'default' => '15'
+			),
+			'series_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'preacher_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'topic_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bible_book_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'service_type_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'year' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'month' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'after' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'before' => array(
+				'type' => 'string',
+				'default' => ''
 			)
 		),
 		'textdomain' => 'b4sm',

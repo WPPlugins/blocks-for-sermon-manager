@@ -3,7 +3,7 @@
 * Tags: Sermons, Sermon Manager, Blocks
 * Requires at least: 6.7
 * Tested up to: 7.1
-* Stable tag: 1.0.3
+* Stable tag: 1.0.4
 * License: GPLv2 or later
 
 Blocks For Sermon Manager displays sermons and sermon lists/grids from
@@ -55,12 +55,13 @@ This plugin provides three kinds of Blocks:
 * Blocks that provide sermon grids and lists without dependence on the
   existing shortcodes.
   
-  These have less configuration and give a predefined
-  output that should be suitable for most uses. Currently we provide:
+  These have give a predefined output that should be suitable for most uses.
+  Currently we provide:
 
 	* **Sermon grid** ... where each sermon is displayed in a 'card'
 	  with the sermon image and details and a link to the fuller single
-	  sermon page.
+	  sermon page.  It can be used with the sermon query returned within
+	  a page/post, or can be configured with a custorm sermon query.
 
 	* **Single sermon** ... to display one sermon with the sermon image,
 	  all its details and a media player.
@@ -164,6 +165,9 @@ does not replace or change any of the functionality of these plugins.
   the Template is rendered on the front end.
 * Use the attributes to choose what to display of the available sermon
   meta data.
+* If you want to instead show a customised set of sermons, use the
+  custom query option, which will reveal many query options to 'drill down'
+  to the set of sermons you want to show.
 * The block output on the front-end can be styled using css style sheets.
   The blocks use the same css classes as Sermon Manager for the various
   elements of each Sermon. If you want to only change the appearance for
@@ -283,6 +287,14 @@ comment within the `blocks4sm.php` file.
 
 
 == Changelog ==
+
+= 1.0.4 =
+**2026-11-06**
+* Added the abiity to do a custom query in the `sermon_grid` block. The
+  custom attributes you can configure reflect the custom attributes
+  which would be available in a block `query loop`, but tailored to the
+  sermon custom post type.
+  
 
 = 1.0.3 =
 **2026-10-20**

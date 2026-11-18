@@ -21,7 +21,7 @@ $b4sm_wrapper_attributes = get_block_wrapper_attributes();
 	if ( ! b4sm_not_found_warning() ) {
 
 		/* Transform the attributes into those required by the shortcode */
-		$b4sm_valid_attributes = array( 'hide_topics', 'hide_series', 'hide_preachers', 'hide_books', 'hide_service_type', 'hide_dates' );
+		$b4sm_valid_attributes = array( 'hide_topics', 'hide_series', 'hide_preachers', 'hide_books', 'hide_service_types', 'hide_dates' );
 		$b4sm_shortcode_attributes = array();
 		foreach ( $b4sm_valid_attributes as $b4sm_key => $b4sm_value ) {
 			if ( isset( $attributes[ $b4sm_value ] ) ) {

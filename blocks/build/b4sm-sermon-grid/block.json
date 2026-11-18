@@ -55,6 +55,58 @@
     "display_details": {
       "type": "boolean",
       "default": true
+    },
+    "query_type": {
+      "type": "string",
+      "default": "default"
+    },
+    "order_by": {
+      "type": "string",
+      "default": "date"
+    },
+    "order_direction": {
+      "type": "string",
+      "default": "DESC"
+    },
+    "sermons_per_page": {
+      "type": "integer",
+      "default": "15"
+    },
+    "series_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "preacher_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "topic_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "bible_book_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "service_type_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "default": ""
+    },
+    "month": {
+      "type": "string",
+      "default": ""
+    },
+    "after": {
+      "type": "string",
+      "default": ""
+    },
+    "before": {
+      "type": "string",
+      "default": ""
     }
   },
   "textdomain": "b4sm",

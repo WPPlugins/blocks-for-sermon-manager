@@ -96,7 +96,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 					</PanelRow>
 					<PanelRow>
 						<ToggleControl
-							label={ __( "Hide service type filter", "blocks-for-sermon-manager" ) }
+							label={ __( "Hide service types filter", "blocks-for-sermon-manager" ) }
 							checked={ attributes.hide_service_types }
 							onChange={ ( new_hide_service_types ) => setAttributes( { hide_service_types : new_hide_service_types } ) }
 							value={ attributes.hide_service_types }
