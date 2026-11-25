@@ -8,6 +8,6 @@
 @use "../css/style";
 
 /* Hide empty description blocks */
-div.wp-block-b4sm-b4sm-sermon-description:not(:has(.wpfc-sermon-description)) {
+div.wp-block-b4sm-b4sm-sermon-description:not(:has(.b4sm-sermon-description)) {
 	display: none;
 }

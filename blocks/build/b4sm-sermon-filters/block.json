@@ -27,7 +27,7 @@
     }
   },
   "attributes": {
-    "hide_topics": {
+    "hide_preachers": {
       "type": "boolean",
       "default": false
     },
@@ -35,7 +35,7 @@
       "type": "boolean",
       "default": false
     },
-    "hide_preachers": {
+    "hide_topics": {
       "type": "boolean",
       "default": false
     },
@@ -56,7 +56,7 @@
     "postType",
     "postId"
   ],
-  "textdomain": "b4sm",
+  "textdomain": "blocks-for-sermon-manager",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",

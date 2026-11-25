@@ -51,6 +51,10 @@
 			"type": "integer",
 			"default": 10
 		},
+		"disable_pagination": {
+			"type": "boolean",
+			"default": false
+		},
     	"hide_filters": {
     		"type": "boolean",
     		"default": false
@@ -76,10 +80,6 @@
 			"default": false
 		},
 		"hide_service_types": {
-			"type": "boolean",
-			"default": false
-		},
-		"disable_pagination": {
 			"type": "boolean",
 			"default": false
 		},
@@ -143,7 +143,7 @@
 		}
 	},
 	"usesContext": [ "postType", "postId" ],
-	"textdomain": "b4sm",
+	"textdomain": "blocks-for-sermon-manager",
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",

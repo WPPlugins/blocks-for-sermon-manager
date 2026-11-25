@@ -8,6 +8,6 @@
 @use "../css/style";
 
 /* Hide empty preacher blocks */
-div.wp-block-b4sm-b4sm-sermon-preacher:not(:has(.wpfc-sermon-meta-preacher)) {
+div.wp-block-b4sm-b4sm-sermon-preacher:not(:has(.b4sm-sermon-meta-preacher)) {
 	display: none;
 }

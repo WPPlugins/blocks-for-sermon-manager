@@ -11,7 +11,10 @@ import { __ } from '@wordpress/i18n';
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/packages/packages-block-editor/#useblockprops
  */
-import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
+import {
+	useBlockProps,
+	InspectorControls,
+	PanelColorSettings } from '@wordpress/block-editor';
 
 import ServerSideRender from '@wordpress/server-side-render';
 
@@ -104,7 +107,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		[]
 	);
 
-   const thisYear = (new Date()).getFullYear();
+	const thisYear = (new Date()).getFullYear();
 	const years = Array.from( new Array(30), ( val, index ) => thisYear - index );
 	let yearOptions = [];
 	yearOptions.push( { value: '', label: '--' } )
@@ -134,73 +137,112 @@ export default function Edit( { attributes, setAttributes } ) {
 
 	return (
 		<>
+			<InspectorControls group="styles">
+				<PanelColorSettings
+					__experimentalIsRenderedInSidebar
+					title={__("Sermon Panel Colors", "blocks-for-sermon-manager")}
+					colorSettings={ [
+						{
+							label: __( "Sermon background colour", "blocks-for-sermon-manager" ),
+							value: attributes.sermon_background_color,
+							onChange: ( new_sermon_background_color ) => setAttributes( { sermon_background_color : new_sermon_background_color } )
+						},
+						{
+							label: __( "Sermon text colour", "blocks-for-sermon-manager" ),
+							value: attributes.sermon_text_color,
+							onChange: ( new_sermon_text_color ) => setAttributes( { sermon_text_color : new_sermon_text_color } )
+						},
+						{
+							label: __( "Meta background colour", "blocks-for-sermon-manager" ),
+							value: attributes.meta_background_color,
+							onChange: ( new_meta_background_color ) => setAttributes( { meta_background_color : new_meta_background_color } )
+						},
+						{
+							label: __( "Meta text colour", "blocks-for-sermon-manager" ),
+							value: attributes.meta_text_color,
+							onChange: ( new_meta_text_color ) => setAttributes( { meta_text_color : new_meta_text_color } )
+						}
+					] }
+					enableAlpha
+				/>
+			</InspectorControls>
+			
 			<InspectorControls>
 
 				<PanelBody
-					title={ __( "Sermon Grid Block Configuration", "b4sm" ) }
+					title={ __( "Sermon Grid Block Configuration", "blocks-for-sermon-manager" ) }
 					initialOpen={true}
 				>
 					<PanelRow>
 						<ToggleControl
-							label={ __( "Display Preacher?", "b4sm" ) }
+							label={ __( "Display Preacher?", "blocks-for-sermon-manager" ) }
 							checked={ attributes.display_preacher }
 							onChange={ ( new_display_preacher ) => setAttributes( { display_preacher : new_display_preacher } ) }
 							value={ attributes.display_preacher }
-							help={ attributes.display_preacher ? __( "Display preacher and series", "b4sm" ) : __( "Don't display preacher or series", "b4sm" ) }
+							help={ attributes.display_preacher ? __( "Display preacher and series", "blocks-for-sermon-manager" ) : __( "Don't display preacher or series", "blocks-for-sermon-manager" ) }
 						/>
 					</PanelRow>
 					<PanelRow>
 						<ToggleControl
-							label={ __( "Display Description?", "b4sm" ) }
+							label={ __( "Display Description?", "blocks-for-sermon-manager" ) }
 							checked={ attributes.display_description }
 							onChange={ ( new_display_description ) => setAttributes( { display_description : new_display_description } ) }
 							value={ attributes.display_description }
-							help={ attributes.display_description ? __( "Display description (if any)", "b4sm" ) : __( "Don't display description", "b4sm" ) }
+							help={ attributes.display_description ? __( "Display description (if any)", "blocks-for-sermon-manager" ) : __( "Don't display description", "blocks-for-sermon-manager" ) }
 						/>
 					</PanelRow>
 					<PanelRow>
 						<ToggleControl
-							label={ __( "Display Files?", "b4sm" ) }
+							label={ __( "Display Files?", "blocks-for-sermon-manager" ) }
 							checked={ attributes.display_files }
 							onChange={ ( new_display_files ) => setAttributes( { display_files : new_display_files } ) }
 							value={ attributes.display_files }
-							help={ attributes.display_files ? __( "Display attached files (if any)", "b4sm" ) : __( "Don't display attached files", "b4sm" ) }
+							help={ attributes.display_files ? __( "Display attached files (if any)", "blocks-for-sermon-manager" ) : __( "Don't display attached files", "blocks-for-sermon-manager" ) }
 						/>
 					</PanelRow>
 					<PanelRow>
 						<ToggleControl
-							label={ __( "Display Media?", "b4sm" ) }
+							label={ __( "Display Media?", "blocks-for-sermon-manager" ) }
 							checked={ attributes.display_media }
 							onChange={ ( new_display_media ) => setAttributes( { display_media : new_display_media } ) }
 							value={ attributes.display_media }
-							help={ attributes.display_media ? __( "Display Video or Audio player", "b4sm" ) : __( "Don't display media player", "b4sm" ) }
+							help={ attributes.display_media ? __( "Display Video or Audio player", "blocks-for-sermon-manager" ) : __( "Don't display media player", "blocks-for-sermon-manager" ) }
 						/>
 					</PanelRow>
 					<PanelRow>
 						<ToggleControl
-							label={ __( "Display Details?", "b4sm" ) }
-							checked={ attributes.display_details }
-							onChange={ ( new_display_details ) => setAttributes( { display_details : new_display_details } ) }
-							value={ attributes.display_details }
-							help={ attributes.display_details ? __( "Display sermon meta data (date, service type, passage) ", "b4sm" ) : __( "Don't sermon meta data", "b4sm" ) }
+							label={ __( "Display Meta?", "blocks-for-sermon-manager" ) }
+							checked={ attributes.display_meta }
+							onChange={ ( new_display_meta ) => setAttributes( { display_meta : new_display_meta } ) }
+							value={ attributes.display_meta }
+							help={ attributes.display_meta ? __( "Display sermon meta data (date, service type, passage) ", "blocks-for-sermon-manager" ) : __( "Don't sermon meta data", "blocks-for-sermon-manager" ) }
+						/>
+					</PanelRow>
+					<PanelRow>
+						<ToggleControl
+							label={ __( "Display Pagination?", "blocks-for-sermon-manager" ) }
+							checked={ ! attributes.disable_pagination }
+							onChange={ ( new_disable_pagination ) => setAttributes( { disable_pagination : ! new_disable_pagination } ) }
+							value={ ! attributes.disable_pagination }
+							help={ attributes.disable_pagination ? __( "Don't display sermon pagination", "blocks-for-sermon-manager" ) : __( "Display sermon pagination", "blocks-for-sermon-manager" ) }
 						/>
 					</PanelRow>
 				</PanelBody>
 
 				<PanelBody
-					title={ __( "Sermon Grid Query Settings", "b4sm" ) }
+					title={ __( "Sermon Grid Query Settings", "blocks-for-sermon-manager" ) }
 					initialOpen={true}
 				>
 					<PanelRow>
 						<SelectControl
-							label={ __( "Query Type", "b4sm" ) }
+							label={ __( "Query Type", "blocks-for-sermon-manager" ) }
 							options={ [
-										{ label:  __( "Default", "b4sm" ), value: "default" },
-										{ label:  __( "Custom", "b4sm" ), value: "custom" }
+										{ label:  __( "Default", "blocks-for-sermon-manager" ), value: "default" },
+										{ label:  __( "Custom", "blocks-for-sermon-manager" ), value: "custom" }
 									  ] }
 							onChange={ ( new_query_type ) => setAttributes( { query_type : new_query_type } ) }
 							value={ attributes.query_type }
-							help={ attributes.query_type === "default" ? __( "Use the default page/post query", "b4sm" ) : __( "Use a custom sermon query", "b4sm" ) }
+							help={ attributes.query_type === "default" ? __( "Use the default page/post query", "blocks-for-sermon-manager" ) : __( "Use a custom sermon query", "blocks-for-sermon-manager" ) }
 						/>
 					</PanelRow>
 
@@ -208,134 +250,134 @@ export default function Edit( { attributes, setAttributes } ) {
 					<div>
 						<PanelRow>
 							<SelectControl
-								label={ __( "Order By", "b4sm" ) }
+								label={ __( "Order By", "blocks-for-sermon-manager" ) }
 								options={ [
-											{ label:  __( "Date Preached", "b4sm" ), value: "date_preached" },
-											{ label:  __( "Date Published", "b4sm" ), value: "date_published" },
-											{ label:  __( "ID", "b4sm" ), value: "id" },
-											{ label:  __( "Random", "b4sm" ), value: "random" },
-											{ label:  __( "Sermon title", "b4sm" ), value: "title" }
+											{ label:  __( "Date Preached", "blocks-for-sermon-manager" ), value: "date_preached" },
+											{ label:  __( "Date Published", "blocks-for-sermon-manager" ), value: "date_published" },
+											{ label:  __( "ID", "blocks-for-sermon-manager" ), value: "id" },
+											{ label:  __( "Random", "blocks-for-sermon-manager" ), value: "random" },
+											{ label:  __( "Sermon title", "blocks-for-sermon-manager" ), value: "title" }
 										  ] }
 								onChange={ ( new_order_by ) => setAttributes( { order_by : new_order_by } ) }
 								value={ attributes.order_by }
-								help={ __( "Choose what to use to order the sermons", "b4sm" ) }
+								help={ __( "Choose what to use to order the sermons", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 						<PanelRow>
 							<SelectControl
-								label={ __( "Order Direction", "b4sm" ) }
+								label={ __( "Order Direction", "blocks-for-sermon-manager" ) }
 								options={ [
-											{ label:  __( "Ascending", "b4sm" ), value: "ASC" },
-											{ label:  __( "Descending", "b4sm" ), value: "DESC" }
+											{ label:  __( "Ascending", "blocks-for-sermon-manager" ), value: "ASC" },
+											{ label:  __( "Descending", "blocks-for-sermon-manager" ), value: "DESC" }
 										  ] }
 								onChange={ ( new_order_direction ) => setAttributes( { order_direction : new_order_direction } ) }
 								value={ attributes.order_direction }
-								help={ __( "Choose the direction of the order of the sermons", "b4sm" ) }
+								help={ __( "Choose the direction of the order of the sermons", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 						<PanelRow>
 							<NumberControl
-								label={ __( "Sermons per page", "b4sm" ) }
+								label={ __( "Sermons per page", "blocks-for-sermon-manager" ) }
 								min={ 0 }
 								max={ 120 }
 								onChange={ ( new_sermons_per_page ) => setAttributes( { sermons_per_page : isNaN( parseInt( new_sermons_per_page ) ) ? 0 : ( parseInt( new_sermons_per_page ) > 0 ? parseInt( new_sermons_per_page ) : 0 ) } ) }
 								value={ attributes.sermons_per_page }
-								help={ __( "Sermons to display per page (0 - use the global per page setting)", "b4sm" ) }
+								help={ __( "Sermons to display per page (0 - use the global per page setting)", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 
 						<PanelRow>
 							<SelectControl
-								label={ __( "Series Filter", "b4sm" ) }
+								label={ __( "Series Filter", "blocks-for-sermon-manager" ) }
 								options={ labelArray( seriesTaxonomy ) }
 								onChange={ ( new_series_filter ) => setAttributes( { series_filter : new_series_filter } ) }
 								value={ attributes.series_filter }
-								help={ __( "Limit sermon list to sermons in this series", "b4sm" ) }
+								help={ __( "Limit sermon list to sermons in this series", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 					
 						<PanelRow>
 							<SelectControl
-								label={ __( "Preacher Filter", "b4sm" ) }
+								label={ __( "Preacher Filter", "blocks-for-sermon-manager" ) }
 								options={ labelArray( preacherTaxonomy ) }
 								onChange={ ( new_preacher_filter ) => setAttributes( { preacher_filter : new_preacher_filter } ) }
 								value={ attributes.preacher_filter }
-								help={ __( "Limit sermon list to sermons by this preacher", "b4sm" ) }
+								help={ __( "Limit sermon list to sermons by this preacher", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 						
 						<PanelRow>
 							<SelectControl
-								label={ __( "Topic Filter", "b4sm" ) }
+								label={ __( "Topic Filter", "blocks-for-sermon-manager" ) }
 								options={ labelArray( topicTaxonomy ) }
 								onChange={ ( new_topic_filter ) => setAttributes( { topic_filter : new_topic_filter } ) }
 								value={ attributes.topic_filter }
-								help={ __( "Limit sermon list to sermons by this sermon topic", "b4sm" ) }
+								help={ __( "Limit sermon list to sermons by this sermon topic", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 
 						<PanelRow>
 							<SelectControl
-								label={ __( "Bible Book Filter", "b4sm" ) }
+								label={ __( "Bible Book Filter", "blocks-for-sermon-manager" ) }
 								options={ labelArray( bibleBookTaxonomy ) }
 								onChange={ ( new_bible_book_filter ) => setAttributes( { bible_book_filter : new_bible_book_filter } ) }
 								value={ attributes.bible_book_filter }
-								help={ __( "Limit sermon list to sermons by this Bible book", "b4sm" ) }
+								help={ __( "Limit sermon list to sermons by this Bible book", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 						
 						<PanelRow>
 							<SelectControl
-								label={ __( "Service Type Filter", "b4sm" ) }
+								label={ __( "Service Type Filter", "blocks-for-sermon-manager" ) }
 								options={ labelArray( serviceTypeTaxonomy ) }
 								onChange={ ( new_service_type_filter ) => setAttributes( { service_type_filter : new_service_type_filter } ) }
 								value={ attributes.service_type_filter }
-								help={ __( "Limit sermon list to sermons by this service type", "b4sm" ) }
+								help={ __( "Limit sermon list to sermons by this service type", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 
 						<PanelRow>
 							<SelectControl
-								label={ __( "Year", "b4sm" ) }
+								label={ __( "Year", "blocks-for-sermon-manager" ) }
 								options={ yearOptions }
 								onChange={ ( new_year ) => setAttributes( { year : new_year } ) }
 								value={ attributes.year }
-								help={ __( "Limit sermon list to sermons in this year", "b4sm" ) }
+								help={ __( "Limit sermon list to sermons in this year", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 						
 						<PanelRow>
 							<SelectControl
-								label={ __( "Month", "b4sm" ) }
+								label={ __( "Month", "blocks-for-sermon-manager" ) }
 								options={ [
-											{ label:  __( "--", "b4sm" ), value: "" },
-											{ label:  __( "January", "b4sm" ), value: "1" },
-											{ label:  __( "February", "b4sm" ), value: "2" },
-											{ label:  __( "March", "b4sm" ), value: "3" },
-											{ label:  __( "April", "b4sm" ), value: "4" },
-											{ label:  __( "May", "b4sm" ), value: "5" },
-											{ label:  __( "June", "b4sm" ), value: "6" },
-											{ label:  __( "July", "b4sm" ), value: "7" },
-											{ label:  __( "August", "b4sm" ), value: "8" },
-											{ label:  __( "September", "b4sm" ), value: "9" },
-											{ label:  __( "October", "b4sm" ), value: "10" },
-											{ label:  __( "November", "b4sm" ), value: "11" },
-											{ label:  __( "December", "b4sm" ), value: "12" }
+											{ label:  __( "--", "blocks-for-sermon-manager" ), value: "" },
+											{ label:  __( "January", "blocks-for-sermon-manager" ), value: "1" },
+											{ label:  __( "February", "blocks-for-sermon-manager" ), value: "2" },
+											{ label:  __( "March", "blocks-for-sermon-manager" ), value: "3" },
+											{ label:  __( "April", "blocks-for-sermon-manager" ), value: "4" },
+											{ label:  __( "May", "blocks-for-sermon-manager" ), value: "5" },
+											{ label:  __( "June", "blocks-for-sermon-manager" ), value: "6" },
+											{ label:  __( "July", "blocks-for-sermon-manager" ), value: "7" },
+											{ label:  __( "August", "blocks-for-sermon-manager" ), value: "8" },
+											{ label:  __( "September", "blocks-for-sermon-manager" ), value: "9" },
+											{ label:  __( "October", "blocks-for-sermon-manager" ), value: "10" },
+											{ label:  __( "November", "blocks-for-sermon-manager" ), value: "11" },
+											{ label:  __( "December", "blocks-for-sermon-manager" ), value: "12" }
 										] }
 								onChange={ ( new_month ) => setAttributes( { month : new_month } ) }
 								value={ attributes.month }
-								help={ __( "Limit sermon list to sermons in this month", "b4sm" ) }
+								help={ __( "Limit sermon list to sermons in this month", "blocks-for-sermon-manager" ) }
 							/>
 						</PanelRow>
 
 						<fieldset>
-							<h2 className="blocks-base-control__label">{ __( "DATE AFTER", "b4sm" ) }</h2>
+							<h2 className="blocks-base-control__label">{ __( "DATE AFTER", "blocks-for-sermon-manager" ) }</h2>
 							<PanelRow>
 								<Button
 									isLink={true}
 									onClick={ () => setOpenAfterPopup( ! openAfterPopup ) }
 									variant="primary">
-									{ __( "Set date", "b4sm" ) }
+									{ __( "Set date", "blocks-for-sermon-manager" ) }
 								</Button>
 								&nbsp;
 								<TextControl
@@ -349,7 +391,7 @@ export default function Edit( { attributes, setAttributes } ) {
 											currentDate={ attributes.after }
 											onChange={ ( new_after ) => setAttributes( { after : moment( new_after ).format( 'YYYY-MM-DD' ) } ) }
 											is12Hour={ true }
-											help={ __( "Limit sermon list to sermons after this date", "b4sm" ) }
+											help={ __( "Limit sermon list to sermons after this date", "blocks-for-sermon-manager" ) }
 										/> 
 									</PanelRow>
 									<PanelRow>
@@ -357,14 +399,14 @@ export default function Edit( { attributes, setAttributes } ) {
 											isLink={true}
 											onClick={ () => setOpenAfterPopup( ! openAfterPopup ) }
 											variant="primary">
-											{ __( "Close", "b4sm" ) }
+											{ __( "Close", "blocks-for-sermon-manager" ) }
 										</Button>
 
 										<Button
 											isLink={true}
 											onClick={ () => setAttributes( { after : '' } ) }
 											variant="primary">
-											{ __( "Clear After date", "b4sm" ) }
+											{ __( "Clear After date", "blocks-for-sermon-manager" ) }
 										</Button>
 									</PanelRow>
 								</Popover>
@@ -372,13 +414,13 @@ export default function Edit( { attributes, setAttributes } ) {
 						</fieldset>
 
 						<fieldset>
-							<h2 className="blocks-base-control__label">{ __( "DATE BEFORE", "b4sm" ) }</h2>
+							<h2 className="blocks-base-control__label">{ __( "DATE BEFORE", "blocks-for-sermon-manager" ) }</h2>
 							<PanelRow>
 								<Button
 									isLink={true}
 									onClick={ () => setOpenBeforePopup( ! openBeforePopup ) }
 									variant="primary" >
-									{ __( "Set date", "b4sm" ) }
+									{ __( "Set date", "blocks-for-sermon-manager" ) }
 								</Button>
 								&nbsp;
 								<TextControl
@@ -392,7 +434,7 @@ export default function Edit( { attributes, setAttributes } ) {
 											currentDate={ attributes.before }
 											onChange={ ( new_before ) => setAttributes( { before : moment( new_before ).format( 'YYYY-MM-DD' ) } ) }
 											is12Hour={ true }
-											help={ __( "Limit sermon list to sermons before this date", "b4sm" ) }
+											help={ __( "Limit sermon list to sermons before this date", "blocks-for-sermon-manager" ) }
 										/> 
 									</PanelRow>
 									<PanelRow>
@@ -400,14 +442,14 @@ export default function Edit( { attributes, setAttributes } ) {
 											isLink={true}
 											onClick={ () => setOpenBeforePopup( ! openBeforePopup ) }
 											variant="primary">
-											{ __( "Close", "b4sm" ) }
+											{ __( "Close", "blocks-for-sermon-manager" ) }
 										</Button>
 
 										<Button
 											isLink={true}
 											onClick={ () => setAttributes( { before : '' } ) }
 											variant="primary">
-											{ __( "Clear Before date", "b4sm" ) }
+											{ __( "Clear Before date", "blocks-for-sermon-manager" ) }
 										</Button>
 									</PanelRow>
 								</Popover>

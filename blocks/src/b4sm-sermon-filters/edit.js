@@ -60,11 +60,11 @@ export default function Edit( { attributes, setAttributes, context } ) {
 
 					<PanelRow>
 						<ToggleControl
-							label={ __( "Hide topics filter", "blocks-for-sermon-manager" ) }
-							checked={ attributes.hide_topics }
-							onChange={ ( new_hide_topics ) => setAttributes( { hide_topics : new_hide_topics } ) }
-							value={ attributes.hide_topics }
-							help={ attributes.hide_topics ? __( "Hide topics filter", "blocks-for-sermon-manager" ) : __( "Show topics filter", "blocks-for-sermon-manager" ) }
+							label={ __( "Hide preachers filter", "blocks-for-sermon-manager" ) }
+							checked={ attributes.hide_preachers }
+							onChange={ ( new_hide_preachers ) => setAttributes( { hide_preachers : new_hide_preachers } ) }
+							value={ attributes.hide_preachers }
+							help={ attributes.hide_preachers ? __( "Hide preachers filter", "blocks-for-sermon-manager" ) : __( "Show preachers filter", "blocks-for-sermon-manager" ) }
 						/>
 					</PanelRow>
 					<PanelRow>
@@ -78,11 +78,11 @@ export default function Edit( { attributes, setAttributes, context } ) {
 					</PanelRow>
 					<PanelRow>
 						<ToggleControl
-							label={ __( "Hide preachers filter", "blocks-for-sermon-manager" ) }
-							checked={ attributes.hide_preachers }
-							onChange={ ( new_hide_preachers ) => setAttributes( { hide_preachers : new_hide_preachers } ) }
-							value={ attributes.hide_preachers }
-							help={ attributes.hide_preachers ? __( "Hide preachers filter", "blocks-for-sermon-manager" ) : __( "Show preachers filter", "blocks-for-sermon-manager" ) }
+							label={ __( "Hide topics filter", "blocks-for-sermon-manager" ) }
+							checked={ attributes.hide_topics }
+							onChange={ ( new_hide_topics ) => setAttributes( { hide_topics : new_hide_topics } ) }
+							value={ attributes.hide_topics }
+							help={ attributes.hide_topics ? __( "Hide topics filter", "blocks-for-sermon-manager" ) : __( "Show topics filter", "blocks-for-sermon-manager" ) }
 						/>
 					</PanelRow>
 					<PanelRow>

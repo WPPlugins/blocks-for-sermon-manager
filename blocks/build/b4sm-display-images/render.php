@@ -5,78 +5,46 @@ namespace amb_dev\b4sm;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-require_once plugin_dir_path( __FILE__ ) . '../inc/common.php';
+require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-shortcode-view.php';
+require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-shortcode-renderer.php';
+
+use amb_dev\b4sm\B4SM_Shortcode_View as View;
+use amb_dev\b4sm\B4SM_Shortcode_Renderer as Renderer;
 
 
 /**
- * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
- * 
- * Fetch the block wrapper attributes for display at the start of the block
+ * Render the series or preacher images using the sermon_images shortcode
+ * with configuration taken from the block attributes.
+ *
+ * @link       https://gitlab.com/AlwynBarry
+ * @since      0.0.4
+ *
+ * @package    b4sm
+ * @subpackage b4sm/inc
+ * @author     Alwyn Barry <alwyn_barry@yahoo.co.uk>
  */
-$b4sm_wrapper_attributes = get_block_wrapper_attributes();
-?>
-<div <?php echo( wp_kses_data( $b4sm_wrapper_attributes ) ); ?> >
 
-<?php
-	/* Check if the plugin is active and issue a warning if not */
-	if ( ! b4sm_not_found_warning() ) {
 
-		/* Create the shortcode from the shortcode name and the attributes */
-		$b4sm_valid_attributes = array(
-			'display'          => 'series',
-			'order'            => 'ASC',
-			'orderby'          => 'name',
-			'size'             => 'sermon_medium',
-			'hide_title'       => false,
-			'show_description' => false,
-			'show_empty'       => false,
-		);
-	
-		$b4sm_shortcode = '[sermon_images';
-		foreach ( $b4sm_valid_attributes as $b4sm_key => $b4sm_value ) {
-			if ( isset( $attributes[ $b4sm_key ] ) ) {
-				/* Remove attributes with empty value ("") or whose value is the default,
-				 * and change bools or ints to strings where needed */
-				$b4sm_valid_value = '';
-				/* Don't pass on any attribute that is set to the default value */
-				if ( $attributes[ $b4sm_key ] !== $b4sm_valid_attributes[ $b4sm_key ] ) {
-					/* If the attribute is a string, only pass on non empty strings
-					 * because in the shortcode empty strings indicate to ignore that attribute) */
-					if ( is_string( $attributes[ $b4sm_key ] )
-							&& ( strlen( trim( $attributes[ $b4sm_key ] ) ) > 0 )
-							&& ( $attributes[ $b4sm_key ] !== '""' ) ) {
-						$b4sm_valid_value = trim( $attributes[ $b4sm_key ] );
-					} else {
-						/* If the value is a boolean, change that to a string 'yes' / 'no' */
-						if ( is_bool( $attributes[ $b4sm_key ] ) ) {
-							$b4sm_valid_value = ( $attributes[ $b4sm_key ] ? 'yes' : 'no' );
-						} else {
-							/* If the value is an int, change that to a string */
-							if ( is_int( $attributes[ $b4sm_key ] ) ) {
-								$b4sm_valid_value = strval( $attributes[ $b4sm_key ] );
-							}
-						}
-					}
-				}
-				// Add valid non-empty, non-default attributes to the shortcode, with attribute values in quotes
-				if ( strlen( $b4sm_valid_value ) > 0 ) {
-					$b4sm_shortcode .= ' ' . $b4sm_key . '=' . '"' . $b4sm_valid_value . '"';
-				}
-			}
-		}
-		$b4sm_shortcode .= ']';
-		
-		/* Call the shortcode render function with the attributes */
-		?>
-		<div class="b4sm">
-			<?php
-			/* Don't need to run wp_kses on output, since the shortcode does that */
-			echo do_shortcode( $b4sm_shortcode );
-			?>
-		</div>
-		<?php
-	}
-
-?>
-
-</div>
+/*
+ * Create the renderer with the view, so that the surrounding block containers
+ * are output around the output of the Sermon Images shortcode.
+ * 
+ * We could do all this in a single statement:
+ *   ( ( new Renderer( $attributes )->render( new View( $attributes ) );
+ * but breaking it down makes it all clearer and allows for testing.
+ */
+$b4sm_renderer = new Renderer( $attributes );
+$b4sm_view = new View( $attributes, 
+					   block_class_id: 'wpfc-sermon-images',
+					   shortcode_name: 'sermon_images',
+					   valid_attributes: array(
+							'display'          => 'series',
+							'order'            => 'ASC',
+							'orderby'          => 'name',
+							'size'             => 'sermon_medium',
+							'hide_title'       => false,
+							'show_description' => false,
+							'show_empty'       => false,
+						)
+					 );
+$b4sm_renderer->render( $b4sm_view );

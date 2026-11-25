@@ -1,6 +1,6 @@
 {
 	"name": "blocks-for-sermon-manager",
-	"version": "1.0.4",
+	"version": "1.0.5",
 	"description": "Gutenberg blocks to display Data for Sermons in Sermon Manager",
 	"author": "dramb <ab_email@post.com>",
 	"license": "GPL-2.0-or-later",
@@ -40,6 +40,7 @@
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^32.6.0",
+		"classnames": "^2.5.1",
 		"webpack": "^5.108.4"
 	},
 	"dependencies": {

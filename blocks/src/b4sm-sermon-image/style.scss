@@ -8,8 +8,8 @@
 @use "../css/style";
 
 
-.b4sm img.wpfc-sermon-image-img {
-  width: 100%;
-  background-size: cover;
-  background-position: center;
+#b4sm-sermon-image-field img.b4sm-sermon-image-img {
+	width: 100%;
+	background-position: center;
+	object-fit: cover;
 }

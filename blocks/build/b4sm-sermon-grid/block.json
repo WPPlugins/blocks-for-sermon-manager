@@ -32,9 +32,21 @@
     }
   },
   "attributes": {
-    "taxonomy": {
+    "sermon_background_color": {
       "type": "string",
-      "default": "series"
+      "default": "transparent"
+    },
+    "sermon_text_color": {
+      "type": "string",
+      "default": "#303030"
+    },
+    "meta_background_color": {
+      "type": "string",
+      "default": "transparent"
+    },
+    "meta_text_color": {
+      "type": "string",
+      "default": "#303030"
     },
     "display_preacher": {
       "type": "boolean",
@@ -52,9 +64,13 @@
       "type": "boolean",
       "default": false
     },
-    "display_details": {
+    "display_meta": {
       "type": "boolean",
       "default": true
+    },
+    "disable_pagination": {
+      "type": "boolean",
+      "default": false
     },
     "query_type": {
       "type": "string",
@@ -62,11 +78,15 @@
     },
     "order_by": {
       "type": "string",
-      "default": "date"
+      "default": "date_preached"
     },
     "order_direction": {
       "type": "string",
       "default": "DESC"
+    },
+    "no_paging": {
+      "type": "boolean",
+      "default": false
     },
     "sermons_per_page": {
       "type": "integer",
@@ -109,7 +129,7 @@
       "default": ""
     }
   },
-  "textdomain": "b4sm",
+  "textdomain": "blocks-for-sermon-manager",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",

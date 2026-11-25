@@ -7,7 +7,7 @@
 
 @use "../css/style";
 
-/* Hide empty description blocks */
-div.wp-block-b4sm-b4sm-sermon-bible-books:not(:has(.wpfc-sermon-meta-books)) {
+/* Hide empty bible book blocks */
+div.wp-block-b4sm-b4sm-sermon-bible-books:not(:has(.b4sm-sermon-meta-books)) {
 	display: none;
 }

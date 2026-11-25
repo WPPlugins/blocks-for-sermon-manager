@@ -7,7 +7,7 @@
 
 @use "../css/style";
 
-/* Hide empty description blocks */
-div.wp-block-b4sm-b4sm-sermon-series:not(:has(.wpfc-sermon-meta-series)) {
+/* Hide empty series blocks */
+div.wp-block-b4sm-b4sm-sermon-series:not(:has(.b4sm-sermon-meta-series)) {
 	display: none;
 }

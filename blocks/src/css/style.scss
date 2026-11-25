@@ -8,16 +8,21 @@
 /* Reset the explicit font-size setting of the sermon-meta-item
  * so that any block font size override works correctly.
  */
-.b4sm.wpfc-sermon-meta-item, .b4sm .wpfc-sermon-meta-item,
-.b4sm.wpfc-sermon-description, .b4sm .wpfc-sermon-description,
-.b4sm.wpfc-sermon-title, .b4sm .wpfc-sermon-title {
-	font-size: inherit;
+.b4sm {
+
+	.b4sm-sermon-meta-item, .wpfc-sermon-meta-item,
+	.b4sm-sermon-description, .wpfc-sermon-description,
+	.b4sm-sermon-title, .wpfc-sermon-title {
+		font-size: inherit;
+	}
+
 }
 
 /* Put a comma between list item spans */
-.b4sm span.wpfc-sermon-meta-text span:not(:last-child):after {
+span.b4sm-sermon-meta-text span:not(:last-child):after {
   content: ", ";
 }
+
 
 nav.b4sm .wp-block-query-pagination-numbers a.page-numbers,
 nav.b4sm .wp-block-query-pagination-numbers span.page-numbers,

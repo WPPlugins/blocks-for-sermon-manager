@@ -8,6 +8,7 @@
 @use "../css/style";
 
 /* Hide empty passage blocks */
-div.wp-block-b4sm-b4sm-sermon-passage:not(:has(.wpfc-sermon-meta-passage)) {
+div.wp-block-b4sm-b4sm-sermon-passage:not(:has(.b4sm-sermon-meta-passage)) {
 	display: none;
 }
+

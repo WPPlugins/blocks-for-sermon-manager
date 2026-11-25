@@ -7,7 +7,7 @@
 
 @use "../css/style";
 
-/* Hide empty description blocks */
-div.wp-block-b4sm-b4sm-service-type:not(:has(.wpfc-sermon-meta-service)) {
+/* Hide empty service type blocks */
+div.wp-block-b4sm-b4sm-service-type:not(:has(.b4sm-sermon-meta-service)) {
 	display: none;
 }

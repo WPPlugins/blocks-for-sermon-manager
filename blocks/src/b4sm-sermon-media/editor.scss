@@ -4,3 +4,7 @@
  * Replace them with your own styles or remove the file completely.
  */
 
+/* Don't hide empty media blocks in the editor */
+div.wp-block-b4sm-b4sm-sermon-media:not(:has( :is(.b4sm-sermon-video, .b4sm-sermon-audio))) {
+	display: inherit;
+}

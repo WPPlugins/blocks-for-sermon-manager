@@ -132,7 +132,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -195,7 +195,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -258,7 +258,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -321,7 +321,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -360,7 +360,7 @@ return array(
 			)
 		),
 		'attributes' => array(
-			'hide_topics' => array(
+			'hide_preachers' => array(
 				'type' => 'boolean',
 				'default' => false
 			),
@@ -368,7 +368,7 @@ return array(
 				'type' => 'boolean',
 				'default' => false
 			),
-			'hide_preachers' => array(
+			'hide_topics' => array(
 				'type' => 'boolean',
 				'default' => false
 			),
@@ -389,7 +389,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -435,9 +435,21 @@ return array(
 			)
 		),
 		'attributes' => array(
-			'taxonomy' => array(
+			'sermon_background_color' => array(
 				'type' => 'string',
-				'default' => 'series'
+				'default' => 'transparent'
+			),
+			'sermon_text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
+			),
+			'meta_background_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'meta_text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
 			),
 			'display_preacher' => array(
 				'type' => 'boolean',
@@ -455,9 +467,13 @@ return array(
 				'type' => 'boolean',
 				'default' => false
 			),
-			'display_details' => array(
+			'display_meta' => array(
 				'type' => 'boolean',
 				'default' => true
+			),
+			'disable_pagination' => array(
+				'type' => 'boolean',
+				'default' => false
 			),
 			'query_type' => array(
 				'type' => 'string',
@@ -465,11 +481,15 @@ return array(
 			),
 			'order_by' => array(
 				'type' => 'string',
-				'default' => 'date'
+				'default' => 'date_preached'
 			),
 			'order_direction' => array(
 				'type' => 'string',
 				'default' => 'DESC'
+			),
+			'no_paging' => array(
+				'type' => 'boolean',
+				'default' => false
 			),
 			'sermons_per_page' => array(
 				'type' => 'integer',
@@ -512,7 +532,7 @@ return array(
 				'default' => ''
 			)
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -557,7 +577,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -620,7 +640,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -665,7 +685,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -728,7 +748,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -791,7 +811,138 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'script' => array(
+			
+		),
+		'render' => 'file:./render.php',
+		'viewScript' => 'file:./view.js'
+	),
+	'b4sm-sermon-rows' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'b4sm/b4sm-sermon-rows',
+		'version' => '0.1.0',
+		'title' => 'Sermons Rows for Sermon Manager',
+		'category' => 'sermon-manager-new-blocks',
+		'icon' => 'megaphone',
+		'description' => 'Display a single column of Sermons, each in landscape form',
+		'example' => array(
+			
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'center',
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'gradients' => true,
+				'link' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true
+			)
+		),
+		'attributes' => array(
+			'background_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
+			),
+			'display_preacher' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_description' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_files' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'display_media' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'display_meta' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'disable_pagination' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'query_type' => array(
+				'type' => 'string',
+				'default' => 'default'
+			),
+			'order_by' => array(
+				'type' => 'string',
+				'default' => 'date'
+			),
+			'order_direction' => array(
+				'type' => 'string',
+				'default' => 'DESC'
+			),
+			'sermons_per_page' => array(
+				'type' => 'integer',
+				'default' => '15'
+			),
+			'series_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'preacher_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'topic_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bible_book_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'service_type_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'year' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'month' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'after' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'before' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -854,7 +1005,154 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'script' => array(
+			
+		),
+		'render' => 'file:./render.php',
+		'viewScript' => 'file:./view.js'
+	),
+	'b4sm-sermon-table' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'b4sm/b4sm-sermon-table',
+		'version' => '1.0.5',
+		'title' => 'Sermon Table for Sermon Manager',
+		'category' => 'sermon-manager-new-blocks',
+		'icon' => 'megaphone',
+		'description' => 'Display Sermons in a text table, each on a row',
+		'example' => array(
+			
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'center',
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'gradients' => true,
+				'link' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true
+			)
+		),
+		'attributes' => array(
+			'alt_row_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'header_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'header_text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
+			),
+			'display_table_header' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_title' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_passage' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_series' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_preacher' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_date' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_topics' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_service_type' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'disable_pagination' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'query_type' => array(
+				'type' => 'string',
+				'default' => 'default'
+			),
+			'order_by' => array(
+				'type' => 'string',
+				'default' => 'date_preached'
+			),
+			'order_direction' => array(
+				'type' => 'string',
+				'default' => 'DESC'
+			),
+			'sermons_per_page' => array(
+				'type' => 'integer',
+				'default' => '15'
+			),
+			'series_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'preacher_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'topic_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bible_book_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'service_type_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'year' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'month' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'after' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'before' => array(
+				'type' => 'string',
+				'default' => ''
+			)
+		),
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -913,7 +1211,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -976,7 +1274,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -1039,6 +1337,10 @@ return array(
 				'type' => 'integer',
 				'default' => 10
 			),
+			'disable_pagination' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
 			'hide_filters' => array(
 				'type' => 'boolean',
 				'default' => false
@@ -1064,10 +1366,6 @@ return array(
 				'default' => false
 			),
 			'hide_service_types' => array(
-				'type' => 'boolean',
-				'default' => false
-			),
-			'disable_pagination' => array(
 				'type' => 'boolean',
 				'default' => false
 			),
@@ -1134,7 +1432,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -1197,7 +1495,7 @@ return array(
 			'postType',
 			'postId'
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',
@@ -1211,7 +1509,7 @@ return array(
 		'$schema' => 'https://schemas.wp.org/trunk/block.json',
 		'apiVersion' => 3,
 		'name' => 'b4sm/b4sm-single-sermon',
-		'version' => '0.1.0',
+		'version' => '1.0.5',
 		'title' => 'Single Sermon for Sermon Manager',
 		'category' => 'sermon-manager-new-blocks',
 		'icon' => 'megaphone',
@@ -1243,7 +1541,27 @@ return array(
 			)
 		),
 		'attributes' => array(
-			'display_preacher' => array(
+			'sermon_background_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'sermon_text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
+			),
+			'meta_background_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'meta_text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
+			),
+			'display_title' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_passage' => array(
 				'type' => 'boolean',
 				'default' => true
 			),
@@ -1251,20 +1569,104 @@ return array(
 				'type' => 'boolean',
 				'default' => false
 			),
-			'display_files' => array(
+			'display_media' => array(
 				'type' => 'boolean',
 				'default' => false
 			),
-			'display_media' => array(
+			'display_files' => array(
 				'type' => 'boolean',
 				'default' => false
 			),
 			'display_details' => array(
 				'type' => 'boolean',
 				'default' => true
+			),
+			'display_series' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_preacher' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_date' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_topics' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_service_type' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'disable_pagination' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'query_type' => array(
+				'type' => 'string',
+				'default' => 'default'
+			),
+			'order_by' => array(
+				'type' => 'string',
+				'default' => 'date_preached'
+			),
+			'order_direction' => array(
+				'type' => 'string',
+				'default' => 'DESC'
+			),
+			'no_paging' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'sermons_per_page' => array(
+				'type' => 'integer',
+				'default' => '1'
+			),
+			'include' => array(
+				'type' => 'integer',
+				'default' => 0
+			),
+			'series_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'preacher_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'topic_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'bible_book_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'service_type_filter' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'year' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'month' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'after' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'before' => array(
+				'type' => 'string',
+				'default' => ''
 			)
 		),
-		'textdomain' => 'b4sm',
+		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
 		'editorStyle' => 'file:./index.css',
 		'style' => 'file:./style-index.css',

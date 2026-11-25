@@ -4,3 +4,7 @@
  * Replace them with your own styles or remove the file completely.
  */
 
+/* Don't hide empty date blocks in the editor */
+div.wp-block-b4sm-b4sm-sermon-date:not(:has(.b4sm-sermon-meta-date)) {
+	display: inherit;
+}

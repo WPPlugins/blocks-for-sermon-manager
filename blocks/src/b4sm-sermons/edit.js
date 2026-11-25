@@ -152,6 +152,16 @@ export default function Edit( { attributes, setAttributes } ) {
 							help={ __( "The number of sermons to show per page", "b4sm" ) }
 						/>
 					</PanelRow>
+					
+					<PanelRow>
+						<ToggleControl
+							label={ __( "Disable Pagination?", "b4sm" ) }
+							checked={ attributes.disable_pagination }
+							onChange={ ( new_disable_pagination ) => setAttributes( { disable_pagination : new_disable_pagination } ) }
+							value={ attributes.disable_pagination }
+							help={ attributes.disable_pagination ? __( "Don't show pagination bar", "b4sm" ) : __( "Show pagination bar", "b4sm" ) }
+						/>
+					</PanelRow>
 
 				</PanelBody>
 

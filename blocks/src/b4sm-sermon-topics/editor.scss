@@ -4,3 +4,11 @@
  * Replace them with your own styles or remove the file completely.
  */
 
+span.b4sm-sermon-meta-text span:not(:last-child):after {
+  content: ", ";
+}
+
+/* Don't hide empty sermon topic blocks in editor */
+div.wp-block-b4sm-b4sm-sermon-topics:not(:has(.b4sm-sermon-meta-topics)) {
+	display: inherit;
+}

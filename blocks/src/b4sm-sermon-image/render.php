@@ -5,45 +5,35 @@ namespace amb_dev\b4sm;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-require_once plugin_dir_path( __FILE__ ) . '../inc/common.php';
+require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-utilities.php';
+require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-sermon-image-view.php';
+require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-renderer.php';
+
+use amb_dev\b4sm\B4SM_Utilities as Utilities;
+use amb_dev\b4sm\B4SM_Sermon_Image_View as View;
+use amb_dev\b4sm\B4SM_Renderer as Renderer;
 
 
 /**
- * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
+ * Render the sermon image.
+ *
+ * @link       https://gitlab.com/AlwynBarry
+ * @since      0.0.4
+ *
+ * @package    b4sm
+ * @subpackage b4sm/inc
+ * @author     Alwyn Barry <alwyn_barry@yahoo.co.uk>
  */
 
-/* Fetch the block wrapper attributes for display at the start of the block */
-$b4sm_wrapper_attributes = get_block_wrapper_attributes();
-?>
-<div <?php echo( wp_kses_data( $b4sm_wrapper_attributes ) ); ?> >
 
-<?php
-/* Check if the plugin is active and issue a warning if not */
-if ( ! b4sm_not_found_warning() ) {
+/*
+ * Create the renderer with the view to render the Sermon Image.
+ * 
+ * We could do all this in a single statement:
+ *   ( ( new Renderer( $attributes )->render( new View( $attributes ) );
+ * but breaking it down makes it all clearer and allows for testing.
+ */
+$b4sm_renderer = new Renderer( $attributes );
+$b4sm_view = new View( $attributes );
+$b4sm_renderer->render( $b4sm_view );
 
-	/* Just to prompt the first check for posts - sometimes a first call returns false when posts do exist! */
-	$b4sm_have_posts = have_posts();
-
-	/* Output the sermon image for the current post, if a current post exists */
-	if ( have_posts() ) {
-?>
-	<div class="b4sm">
-		<?php b4sm_display_sermon_image(); ?>
-	</div>
-<?php
-	} else {
-?>
-	<span class="not-found">
-		<span class="entry-content">
-			<?php esc_html_e( 'No image available', 'blocks-for-sermon-manager' ); ?>
-		</span>
-	</span>
-<?php
-	}
-?>
-
-<?php
-}
-?>
-
-</div>

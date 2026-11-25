@@ -4,3 +4,7 @@
  * Replace them with your own styles or remove the file completely.
  */
 
+/* Do not hide empty bible book blocks in the editor */
+div.wp-block-b4sm-b4sm-sermon-bible-books:not(:has(.b4sm-sermon-meta-books)) {
+	display: inherit;
+}

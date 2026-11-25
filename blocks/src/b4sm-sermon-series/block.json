@@ -48,7 +48,7 @@
 		}
    	},
 	"usesContext": [ "postType", "postId" ],
-	"textdomain": "b4sm",
+	"textdomain": "blocks-for-sermon-manager",
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",

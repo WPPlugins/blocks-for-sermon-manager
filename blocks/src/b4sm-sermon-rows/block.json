@@ -1,0 +1,127 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "b4sm/b4sm-sermon-rows",
+	"version": "0.1.0",
+	"title": "Sermons Rows for Sermon Manager",
+	"category": "sermon-manager-new-blocks",
+	"icon": "megaphone",
+	"description": "Display a single column of Sermons, each in landscape form",
+	"example": {},
+	"supports": {
+		"html": false,
+		"align": [ "center", "wide", "full" ],
+		"color": {
+			"text": true,
+			"background": true,
+			"gradients": true,
+			"link" : true
+		},
+		"spacing": {
+			"padding": true,
+			"margin" : true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true
+		}
+	},
+   "attributes": {
+		"background_color": {
+			"type": "string",
+			"default": "transparent"
+		},
+		"text_color": {
+			"type": "string",
+			"default": "#303030"
+		},
+    	"display_preacher": {
+    		"type": "boolean",
+    		"default": true
+    	},
+    	"display_description": {
+    		"type": "boolean",
+    		"default": true
+    	},
+    	"display_files": {
+    		"type": "boolean",
+    		"default": false
+    	},
+    	"display_media": {
+    		"type": "boolean",
+    		"default": false
+    	},
+    	"display_meta": {
+    		"type": "boolean",
+    		"default": true
+    	},
+    	"disable_pagination": {
+			"type": "boolean",
+			"default": false
+		},
+		"query_type": {
+    		"type": "string",
+    		"default": "default"
+    	},
+		"order_by": {
+    		"type": "string",
+    		"default": "date_preached"
+    	},	
+		"order_direction": {
+    		"type": "string",
+    		"default": "DESC"
+    	},	
+ 		"order_by": {
+    		"type": "string",
+    		"default": "date"
+    	},	
+		"sermons_per_page": {
+    		"type": "integer",
+    		"default": "15"
+    	},
+   		"series_filter": {
+    		"type": "string",
+    		"default": ""
+    	},
+   		"preacher_filter": {
+    		"type": "string",
+    		"default": ""
+    	},
+   		"topic_filter": {
+    		"type": "string",
+    		"default": ""
+    	},
+   		"bible_book_filter": {
+    		"type": "string",
+    		"default": ""
+    	},
+   		"service_type_filter": {
+    		"type": "string",
+    		"default": ""
+    	},
+  		"year": {
+			"type": "string",
+			"default": ""
+		},
+		"month": {
+			"type": "string",
+			"default": ""
+		},
+		"after": {
+			"type": "string",
+			"default": ""
+		},
+		"before": {
+			"type": "string",
+			"default": ""
+		}
+   	},
+	"textdomain": "blocks-for-sermon-manager",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"script": [],
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

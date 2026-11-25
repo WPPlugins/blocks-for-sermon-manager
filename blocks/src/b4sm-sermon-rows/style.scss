@@ -1,0 +1,219 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use "../css/style";
+
+:root {
+  --background-color: transparent;
+  --text-color: #303030;
+}
+
+#b4sm-sermon-rows{
+
+	/* Make the Sermon Series display vertically */
+	#b4sm-sermons-container {
+		display: flex;
+		flex-flow: wrap;
+		flex-direction: row;
+		row-gap: 2rem;
+	}
+
+	.b4sm-sermon {
+		width: 100%;
+		margin: 0;
+	}
+
+	.b4sm-sermon > .b4sm-sermon-inner {
+		display: flex;
+		flex-direction: row;
+		justify-content: left;
+		background-color: var(--background-color);
+		color: var(--text-color);
+		border: none;
+	}
+
+	.b4sm-sermon-inner{
+
+		.b4sm-sermon-image {
+			max-width: 55%;
+			width: 55%;
+			height: 100%;
+			flex: none;
+		}	
+
+		img.b4sm-sermon-image-img {
+			width: 100%;
+			height: auto;
+			object-fit: cover;
+		}
+	
+	}
+
+	.b4sm-sermon-main {
+	
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin: 2rem 2rem;
+		padding: 0 0;
+		font-size: 100%;
+		width: 100%;
+
+		.b4sm-sermon-top,
+		.b4sm-sermon-description,
+		.b4sm-sermon-footer {
+			padding: 0 0;
+			margin: 0 0;
+			border: none;	
+		}
+
+		.b4sm-sermon-top {
+			margin: 0 0 0.5rem 0;
+			display: flex;
+			flex-direction: column;
+			justify-content: top;
+			row-gap: 0.3rem;
+		}
+
+		h3.b4sm-sermon-title {
+			margin: 0 0 0 0;
+			font-size: 130%;
+		}
+
+		.b4sm-sermon-top .b4sm-sermon-meta-passage {
+			font-size: 90%;
+		}
+
+		.b4sm-sermon-description {
+
+			margin: 0.5rem 0;
+		
+			.b4sm-sermon-description-text {
+				border-top: 1px solid #c0c0c0;
+				border-bottom: 1px solid #c0c0c0;
+				padding: 0.2rem 0;
+				line-height: 1;
+				font-size: 90%;
+				width: 100%;
+			}
+		
+			.b4sm-sermon-description-text p {
+				margin-top: 0.5rem;
+				margin-block-end: 0;
+				margin-bottom: 0.5rem;
+			}
+			
+		}
+
+		.b4sm-sermon-footer {
+			margin: 0.5rem 0 0 0;
+			font-size: 90%;
+		}
+
+		.b4sm-sermon-footer .b4sm-sermon-meta {
+		
+				display: flex;
+				flex-direction: row;
+				justify-content: left;		
+
+			.b4sm-sermon-meta-item:nth-child(n+2) {
+				border-left: 1px solid #c0c0c0;
+				margin-left: 0.5rem;
+				padding-left: 0.5rem;
+			}
+			
+		}
+
+	}
+
+
+	@media (max-width: 767px) {
+
+		#b4sm-sermons-container {
+			row-gap: 1.5rem;
+			padding: 0 1rem;
+		}
+
+		.b4sm-sermon > .b4sm-sermon-inner {
+			flex-direction: column;
+			justify-content: top;
+		}
+
+		.b4sm-sermon-inner {
+
+			.b4sm-sermon-image {
+				max-width: 100%;
+				width: 100%;
+				height: auto;
+			}
+			
+			.b4sm-sermon-main {
+				margin: 1rem 1rem;
+			}
+
+			.b4sm-sermon-image img.b4sm-sermon-image-img {
+				width: 100%;
+				height: auto;
+				object-fit: cover;
+			}
+		
+		}
+		
+	}
+
+}
+
+
+/* Pagination styling */
+.wpfc-pagination {
+	margin-top: 3rem;
+	margin-bottom: 2rem;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+}
+
+.pagination {
+	
+	a.page-numbers,
+	span.page-numbers,
+	a.previous,
+	a.next {
+		padding: 0.5rem 1rem;
+		border: 1px solid transparent;
+		border-radius: 5px;
+	}
+
+	a.page-numbers:hover {
+		background-color: #f5f5f5;
+		border: 1px solid #303030;
+		box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
+	}
+
+	a.prev,
+	a.next {
+		background-color: lightgrey;
+		color: white;
+	}
+
+	a.prev:hover,
+	a.next:hover {
+		background-color: grey;
+		box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
+	}
+
+	span.page-numbers.current {
+		background-color: #f5f5f5;
+		border: 1px solid #303030;
+	}
+
+	span.page-numbers.dots {
+		background-color: transparent;
+		border: none;
+	}
+
+}

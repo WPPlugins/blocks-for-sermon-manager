@@ -1,0 +1,143 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "b4sm/b4sm-sermon-table",
+  "version": "1.0.5",
+  "title": "Sermon Table for Sermon Manager",
+  "category": "sermon-manager-new-blocks",
+  "icon": "megaphone",
+  "description": "Display Sermons in a text table, each on a row",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "center",
+      "wide",
+      "full"
+    ],
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true,
+      "link": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true
+    }
+  },
+  "attributes": {
+    "alt_row_color": {
+      "type": "string",
+      "default": "transparent"
+    },
+    "header_color": {
+      "type": "string",
+      "default": "transparent"
+    },
+    "header_text_color": {
+      "type": "string",
+      "default": "#303030"
+    },
+    "display_table_header": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_title": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_passage": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_series": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_preacher": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_date": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_topics": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_service_type": {
+      "type": "boolean",
+      "default": true
+    },
+    "disable_pagination": {
+      "type": "boolean",
+      "default": false
+    },
+    "query_type": {
+      "type": "string",
+      "default": "default"
+    },
+    "order_by": {
+      "type": "string",
+      "default": "date_preached"
+    },
+    "order_direction": {
+      "type": "string",
+      "default": "DESC"
+    },
+    "sermons_per_page": {
+      "type": "integer",
+      "default": "15"
+    },
+    "series_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "preacher_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "topic_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "bible_book_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "service_type_filter": {
+      "type": "string",
+      "default": ""
+    },
+    "year": {
+      "type": "string",
+      "default": ""
+    },
+    "month": {
+      "type": "string",
+      "default": ""
+    },
+    "after": {
+      "type": "string",
+      "default": ""
+    },
+    "before": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "textdomain": "blocks-for-sermon-manager",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "script": [],
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

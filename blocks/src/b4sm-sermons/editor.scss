@@ -4,3 +4,71 @@
  * Replace them with your own styles or remove the file completely.
  */
 
+/* This formatting gets lost in the admin side for some reason, so restore it */
+.b4sm #wpfc-sermons-shortcode #wpfc-sermons-container .wpfc-sermon {
+	width: 100%;
+    margin: 0 0;
+    padding: 0 0;
+}
+
+.b4sm #wpfc-sermons-shortcode #wpfc-sermons-container .wpfc-sermon-inner {
+	display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #dddddd;
+    background: #ffffff;
+    color: #333333;
+}
+
+.b4sm #wpfc-sermons-shortcode #wpfc-sermons-container .wpfc-sermon-image {
+	flex: 0 30%;
+	background-color: #eeeeee;
+	overflow: hidden;
+}
+
+.b4sm #wpfc-sermons-shortcode #wpfc-sermons-container .wpfc-sermon-image div.wpfc-sermon-image-img {
+	background-size: cover;
+	background-position: center;
+	height: 100%;
+	width: auto;
+}
+
+.b4sm #wpfc-sermons-shortcode #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-inner .wpfc-sermon-main {
+	width: 100%;
+}
+
+/* Grid layout - most comes from the front styles, but these don't */
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-grid #wpfc-sermons-container .wpfc-sermon-inner {
+	flex-direction: column;
+}
+
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-grid #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-inner .wpfc-sermon-main {
+	width: auto;
+}
+
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-grid #wpfc-sermons-container .wpfc-sermon-image div.wpfc-sermon-image-img {
+	height: auto;
+	width: 100%;
+	padding-top: 56.25%;
+}
+
+/* Compact layout - most comes from the front styles, but these don't */
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-compact #wpfc-sermons-container .wpfc-sermon-image {
+	flex: 0 0 64px;
+}
+
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-compact #wpfc-sermons-container .wpfc-sermon-image div.wpfc-sermon-image-img {
+	//padding-top: 56.25%;
+	height: 64px;
+	width: 64px;
+}
+
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-compact #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-footer .wpfc-sermon-meta-item {
+	display: inline-block;
+	position: relative;
+}
+
+.b4sm #wpfc-sermons-shortcode.wpfc-sermon-layout-compact #wpfc-sermons-container .wpfc-sermon .wpfc-sermon-main .wpfc-sermon-description {
+	display: none;
+}

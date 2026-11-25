@@ -6,15 +6,27 @@
  */
 
 @use "../css/style";
-
-
-div.b4sm img.wpfc-sermon-image-img {
-  width: 100%;
-  background-size: cover;
-  background-position: center;
-}
+@use "../css/partials/player";
 
 /* Hide empty media blocks */
-div.wp-block-b4sm-b4sm-sermon-media:not(:has( :is(.wpfc-sermon-video, .wpfc-sermon-audio))) {
+div.wp-block-b4sm-b4sm-sermon-media:not(:has( :is(.b4sm-sermon-video, .b4sm-sermon-audio))) {
 	display: none;
+}
+
+div.wp-block-b4sm-b4sm-sermon-media {
+	width: 100%;
+}
+
+#b4sm-sermon-media-field {
+
+	.b4sm-sermon-media {
+		width: 100%;
+	}
+
+	.b4sm-sermon-audio,
+	.b4sm-sermon-player,
+	.b4sm-sermon-video {
+		width: 100%;
+	}
+
 }

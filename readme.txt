@@ -1,9 +1,9 @@
 === Blocks For Sermon Manager ===
 * Contributors: dramb
 * Tags: Sermons, Sermon Manager, Blocks
-* Requires at least: 6.7
+* Requires at least: 7.0
 * Tested up to: 7.1
-* Stable tag: 1.0.4
+* Stable tag: 1.0.5
 * License: GPLv2 or later
 
 Blocks For Sermon Manager displays sermons and sermon lists/grids from
@@ -58,13 +58,27 @@ This plugin provides three kinds of Blocks:
   These have give a predefined output that should be suitable for most uses.
   Currently we provide:
 
-	* **Sermon grid** ... where each sermon is displayed in a 'card'
+	* **Sermon Grid** ... where each sermon is displayed in a 'card'
 	  with the sermon image and details and a link to the fuller single
-	  sermon page.  It can be used with the sermon query returned within
-	  a page/post, or can be configured with a custorm sermon query.
+	  sermon page, as well as links to series, preacher etc.  It can be
+	  used with the sermon query returned within a page/post, or can be
+	  configured with a custom sermon query.
+	  
+	* **Sermon Table** ... where sermons are displayed in a table text-based
+	  table with one sermon per row.  This block has a full set of custom
+	  query and colour / formatting controls to enable display of large
+	  numbers of sermons on a single page in a way that is simple to read
+	  down and yet looks attractive.
+	  
+	* **Sermon Rows** ... where each sermon is displayed as a 'banner'
+	  with the sermon image in a vertical list, with details and links
+	  to the fuller single sermon page, as well as links to series,
+	  preacher etc.   It can be used with the sermon query returned
+	  within a page/post, or can be configured with a custom sermon query.
 
 	* **Single sermon** ... to display one sermon with the sermon image,
-	  all its details and a media player.
+	  all its details and a media player.  It can be used with the sermon
+	  query returned or can be configured with a custom sermon query.
 
   These blocks can also be put into Block Theme templates for Sermon
   Manager Sermons / Series / Book / Author / Service Type template pages
@@ -153,7 +167,8 @@ does not replace or change any of the functionality of these plugins.
      blocks can be changed via css style sheets.  If you want to only
      change the appearance for the output of the block and not the
      original shortcodes, then precede each css style with the class
-     `.b4sm`.  The same classes are used for styling as for the shortcodes.
+     `.b4sm`.  The same classes are used for styling as for the
+     original Sermon Manager shortcodes.
 
 === Using the new non-shortcode Sermon Display Blocks ===
 
@@ -162,17 +177,22 @@ does not replace or change any of the functionality of these plugins.
   will pick up the correct sermons in the front end, but in the back
   end it will say that it can't find any sermons.  This is because it is
   only a Template and does not have a sermon query for that page until
-  the Template is rendered on the front end.
+  the Template is rendered on the front end.  You can temporarily use
+  a custom query to get some idea what the output would look like.
 * Use the attributes to choose what to display of the available sermon
-  meta data.
+  fields and sermon meta data.
 * If you want to instead show a customised set of sermons, use the
-  custom query option, which will reveal many query options to 'drill down'
-  to the set of sermons you want to show.
+  custom query option, which will reveal many query options to 'drill
+  down' to the set of sermons you want to show.
 * The block output on the front-end can be styled using css style sheets.
-  The blocks use the same css classes as Sermon Manager for the various
-  elements of each Sermon. If you want to only change the appearance for
-  the output of the block and not other Sermon Manager output, then
-  precede each css style with the class`.b4sm`.
+  The blocks use similar css classes to Sermon Manager for the various
+  elements of each Sermon, but each style is preceded with .b4sm- instead
+  of the original .wpfc- - ie .wpfc-sermon is .b4sm-sermon if you wanted
+  to target the sermon wrapper.  Each block has a CSS ID with which you
+  can target the block - eg. #b4sm-sermon-grid .b4sm-sermon would target
+  only the sermon wrapper in the sermon grid block.  In this way we
+  ensure you are able to target styles across blocks or for particular
+  blocks, and all without interfering with existing Sermon Manager styles.
 
 === Using the Blocks for the Sermon Manager Fields to create custom output ===
 
@@ -199,13 +219,13 @@ an example - you can create whatever output look you want!
   class to `wpfc-sermon-main` if you want to pick up Sermon Manager styles
 * In this container add main sermon items like the title, the preacher,
   the description, the bible passage or the series.  If you are going to
-  not have the user click through to the sermon page to get the media,
+  not have the user click through to the sermon's page to get the media,
   add a sermon media block.  You do not need to set any classes - we
   automatically add the predefined Sermon Manager classes for styling.
-* If you want other sermon meta data, why not add another container to
+* If you want other sermon meta data, why not add a container block to
   group your less prominent meta data, and potentially use the container
   styling to give it a different background.
-* You can then also add meta data fields, like date, topic, bible book
+* You can then also add meta data fields, like date, topic, bible book.
 * You can use the prefix and suffix fields in each attribute to add in
   labels for the fields, if you wish. Click in the prefix or suffix text
   you add and use the floating menu to set to bold or italic or whatever.
@@ -214,16 +234,13 @@ an example - you can create whatever output look you want!
 
 Providing these blocks gives you infinite flexibility in the layout of the
 lists of sermons you want to produce - just lay it out yourself! The
-suggestion above for containers is only a helpful suggestion!
+suggestion above for containers is merely a helpful suggestion!
 
 We also provide a number of Block Patterns for commonly used sermon
 layouts - just drag and drop one in, change what details you want, and
 it gives you a great shortcut to produce bespoke sermon list layouts.
 
 The Query Loop container will automatically add pagination as needed.
-
-If you want to provide the sermon filter bar, just add the filter bar
-block before or after the container holding the query loop.
 
 
 == License ==
@@ -238,14 +255,19 @@ comment within the `blocks4sm.php` file.
 = I want to change how the output looks: =
 
   Some of the look and feel can be changed via editable block attributes
-  ... try these to see what effect they have.  We'll be adding more
-  configuration options in the future.
+  ... try these to see what effect they have.
 	
-  You can also use CSS to style all blocks - we seek to use all the 
-  Sermon Manager css classes and, by adding `.b4sm` as a preceding
-  class in your style sheets you can create styles for each part of
-  the output of each block using the Sermon Manager classes but without
-  impacting other non-block Sermon Manager output.
+  You can also use CSS to style all blocks. For the field and new blocks
+  we seek to mimic all the Sermon Manager css classes by changing
+  `.wpfc-` to `.b4sm-` as the start of each css class, but keep the
+  remaining Sermon Manager name - so, for example `.wpfc-meta-item`
+  becomes `.b4sm-meta-item`. In this way you can create styles for each
+  part of the output of each block classes similar to the Sermon Manager
+  classes but without impacting existing Sermon Manager output.  The 
+  shortcode blocks keep their Sermon Manager classes but have their own
+  div wrapper with class `.b4sm`, which you can use to target styling to
+  the shortcode block without impacting the Sermon Manager shortcodes
+  you already use.
 	
 = I have a Block Theme and there are no default templates for Sermon Manager =
 
@@ -276,9 +298,7 @@ comment within the `blocks4sm.php` file.
   so that the query that causes that template to be chosen will be
   used for the output.
 	
-  Using the shortcode blocks is possible, but don't use any of the
-  custom query attributes - they need to simply show the query data
-  that is intended to be output by the template.
+  Using the shortcode blocks is possible, but not yet tested.
 	
 
 == Screenshots ==
@@ -288,15 +308,40 @@ comment within the `blocks4sm.php` file.
 
 == Changelog ==
 
+= 1.0.5 =
+
+**2026-11-25**
+* Added a new non-shortcode block to display sermons as a text based table
+  with one sermon per row.  This block has a full set of custom query and
+  colour / formatting controls to enable display of large numbers of sermons
+  in a way that is simple to read down and yet looks attractive.
+* Added a new non-shortcode block to disply sermons as a vertical list of
+  banners, with image to the left and details to the right of each sermon.
+* Fixed error in rendering other blocks that left the block css id out,
+  which caused css confusion from the original Sermon Manager css.
+* Major refactoring of code into class hierarchies to use MVC to remove
+  duplication in similar blocks and reduce code complexity.
+* Changed the CSS classes of the non-shortcode blocks so that every class
+  now starts with `.b4sm-` instead of `.wpfc-`.  This means the class
+  names remain familiar, but the Sermon Manager styles no longer
+  adversely impact the block styles, and similarly any block style
+  changes will not impact any non-block Sermon Manager output.
+* Resolved the issues with sermon video display, which was due to css style
+  clashes and, for the Plyr video renderer, failure to add the Plyr
+  scripts when blocks needed them added.
+* Tested all the blocks on a variety of themes.
+  
+  
 = 1.0.4 =
+
 **2026-11-06**
 * Added the abiity to do a custom query in the `sermon_grid` block. The
   custom attributes you can configure reflect the custom attributes
   which would be available in a block `query loop`, but tailored to the
   sermon custom post type.
-  
 
 = 1.0.3 =
+
 **2026-10-20**
 * Added the List Sermon Podcasts block to call through to the [list_podcasts]
   shortcode. The parameters for the original shortcode are provided for.
@@ -307,6 +352,7 @@ comment within the `blocks4sm.php` file.
   Bump to 1.0.3 so that the changes are pushed out to all users.
 
 = 1.0.2 =
+
 **2026-10-19**
 * Added all the advanced query filtering to the sermons block that calls
   the [sermons] shortcode.  All the parameters for the original shortcode
@@ -314,6 +360,7 @@ comment within the `blocks4sm.php` file.
   Bump to 1.0.2 so that the changes are pushed out to all users.
 
 = 1.0.1 =
+
 **2026-09-30**
 * Fixed error thrown by double name-spacing the filter used to sanitize the
   output on the sermon-filters block.
