@@ -1,0 +1,103 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use "../css/partials/resets";
+@use "../css/partials/pagination";
+@use "../css/partials/comma-separated-field-lists";
+
+
+:root {
+  --profile-background-color: transparent;
+  --profile-text-color: #303030;
+  --count-background-color: transparent;
+  --count-text-color: #303030;
+}
+
+#b4sm-preachers-grid {
+
+	/* Make the Sermon Series display into tiles */
+	#b4sm-preachers-container {
+		display: flex;
+		flex-flow: wrap;
+		flex-direction: row;
+		justify-content: space-around;
+		column-gap: 2rem;
+		row-gap: 2rem;
+	}
+
+	.b4sm-preacher {
+		width: 350px;
+		margin: 0;
+		background-color: var(--profile-background-color);
+	}
+
+	.b4sm-preacher-inner {
+
+		background: none;
+		border: none;
+
+		.b4sm-preacher-image {
+			width: 100%;
+			height: auto;
+			padding: 0;
+			margin: 0;
+
+			img.b4sm-preacher-image-img {
+				width: 100%;
+				height: auto;
+				object-fit: cover;
+				aspect-ratio: 1/1;
+				padding: 0;
+				margin: 0;
+				border-radius: 15px;
+			}
+
+		}
+		
+	}
+
+	.b4sm-preacher-main {
+	
+		display: flex;
+		flex-direction: column;
+		row-gap: 1rem;
+		margin: 1rem 1rem;
+		padding: 0 0;
+		font-size: 100%;
+		color: var(--profile-text-color);
+
+		> div {
+			display: flex;
+			justify-content: center;
+		}
+
+		.b4sm-preacher-name h3 {
+			width: fit-content;
+			font-size: 120%;
+			text-align: center;
+		}	
+
+		.b4sm-preacher-description {
+			font-size: 90%;
+		}
+
+		.b4sm-preacher-footer {
+
+			.b4sm-preacher-count {
+				width: fit-content;
+				background-color: var(--count-background-color);
+				color: var(--count-text-color);
+				border-radius: 10px;
+				padding: 0.5rem 1rem;	
+				font-size: 90%;
+			}
+			
+		}
+	
+	}
+	
+}

@@ -1,12 +1,15 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
 // Exit if accessed directly.
 defined( 'ABSPATH' ) or die;
 
-require_once plugin_dir_path( __FILE__ ) . '../inc/class-query-args.php';
-use amb_dev\b4sm\Query_Args as Query_Args;
+
+require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-query-args.php';
+use amb_dev\b4sm\B4SM_Query_Args as B4SM_Query_Args;
 
 
 /**
@@ -21,7 +24,7 @@ use amb_dev\b4sm\Query_Args as Query_Args;
  * @subpackage b4sm/inc
  * @author     Alwyn Barry <alwyn_barry@yahoo.co.uk>
  */
-class Sermon_Query_Args extends Query_Args {
+class B4SM_Sermon_Query_Args extends B4SM_Query_Args {
 
 	/*
 	 * Valid values for the sermon order and the order direction.
@@ -81,10 +84,13 @@ class Sermon_Query_Args extends Query_Args {
 	 * @param	string	$order_direction	'ASC' or 'DESC'. If an illegal value is
 	 * 										given the default order 'DESC' is used.
 	 */
-	protected function add_sort_order( string $order_by = 'date_preached', string $order_direction = 'DESC' ) {
+	protected function add_sort_order( string $order_by = 'date_preached',
+									   string $order_direction = 'DESC',
+									   array $order_values = B4SM_Sermon_Query_Args::ORDER_VALUES,
+									   array $order_direction_values = B4SM_Query_Args::ORDER_DIRECTION_VALUES ): void {
 		/* Sanitize the order attributes */
-		$order_by = Query_Args::sanitize_order_by( $order_by, Sermon_Query_Args::ORDER_VALUES );
-		$order_direction = Query_Args::sanitize_order_direction( $order_direction, Query_Args::ORDER_DIRECTION_VALUES );
+		$order_by = B4SM_Query_Args::sanitize_order_by( $order_by, $order_values );
+		$order_direction = B4SM_Query_Args::sanitize_order_direction( $order_direction, $order_direction_values );
 
 		if ( $order_by === 'date_preached' ) {
 			/* Add the meta query array to the query arguments if not already there */
@@ -119,7 +125,7 @@ class Sermon_Query_Args extends Query_Args {
 	 * 										the array, and so the array may carry other information
 	 * 										(such as block attributes) which are ignored here.
 	 */
-	protected function add_taxonomy_filters( array $taxonomy_filters ) {
+	protected function add_taxonomy_filters( array $taxonomy_filters ): void {
 		
 		/* Iterate through the possible taxonomy filters and set a new
 		 * taxonomy filter for each one found.                         */
@@ -157,7 +163,7 @@ class Sermon_Query_Args extends Query_Args {
 	 * @param   int	$month	A month number (1-12), or 0 if no month filter
 	 * @param	int $year	A year number (1970 on), or 0 if no year filter
 	 */
-	protected function add_month_year_filters( int $month = 0, int $year = 0 ) {
+	protected function add_month_year_filters( int $month = 0, int $year = 0 ): void {
 
 		/* Ensure that the year and month values are valid. Set to 0 if not */
 		$month = ( ( $month >= 1 ) && ( $month <= 12 ) ) ? $month : 0;
@@ -231,10 +237,10 @@ class Sermon_Query_Args extends Query_Args {
 	 * @since	1.0.5
 	 * @param	string	$date	A Y-m-d format string giving a date
 	 * @param	bool	$start	True if the start of the day, false otherwise
-	 * @result	int				A unix timestamp of the date, or null
+	 * @result	string			A unix timestamp of the date, or null
 	 * 							if the date supplied was an invalid value
 	 */
-	protected function sanitize_date( string $date, bool $start = true ) {
+	protected function sanitize_date( string $date, bool $start = true ): ?string {
 		$result = null;
 		if ( isset( $date ) && ( $date !== '' ) ) {
 			/* Check that the date passed as a string is in the correct format and a valid date */
@@ -270,7 +276,7 @@ class Sermon_Query_Args extends Query_Args {
 	 * 							given in Y-m-d time format.  Invalid date strings
 	 * 							are ignored.
 	 */
-	protected function add_after_before_filters( string $after = '', string $before = '' ) {
+	protected function add_after_before_filters( string $after = '', string $before = '' ):void  {
 
 		$date_after = $this->sanitize_date( $after, true );
 		$date_before = $this->sanitize_date( $before, false );
@@ -328,7 +334,7 @@ class Sermon_Query_Args extends Query_Args {
 	 * @access   public
 	 * @param	 $attributes	The attribute array (see above for details)
 	 */
-	public function add_filters_from_attributes( array $attributes ) {
+	public function add_filters_from_attributes( array $attributes ): void {
 		$this->add_paging(
 			no_paging: isset( $attributes[ 'no_paging' ] ) ? $attributes[ 'no_paging' ] :
 							( isset( $attributes[ 'sermons_per_page' ] )
@@ -342,7 +348,7 @@ class Sermon_Query_Args extends Query_Args {
 			order_by: isset( $attributes[ 'order_by' ] ) ? $attributes[ 'order_by' ] : 'date_preached',
 			order_direction: isset( $attributes[ 'order_direction' ] ) ? $attributes[ 'order_direction' ] : 'DESC'
 		);
-		if ( isset( $attributes[ 'include' ] ) ) { $this->add_post_IDs( $attributes[ 'include' ] ); }
+		if ( isset( $attributes[ 'include' ] ) ) { $this->add_IDs( $attributes[ 'include' ] ); }
 		$this->add_taxonomy_filters( $attributes );
 		$this->add_month_year_filters(
 			month: isset( $attributes[ 'month' ] ) ? intval( $attributes[ 'month' ] ) : 0,

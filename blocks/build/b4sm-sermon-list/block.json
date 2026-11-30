@@ -42,7 +42,7 @@
   },
   "example": {
     "attributes": {
-      "display": "series: ",
+      "display": "series",
       "order": "ASC",
       "orderby": "name"
     }

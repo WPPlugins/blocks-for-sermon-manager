@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -33,12 +35,12 @@ use amb_dev\b4sm\B4SM_Utilities as Utilities;
  */
 class B4SM_Sermon_Media_View extends B4SM_Field_View {
 
-   public function __construct( $atts ) {
+   public function __construct( array $atts ) {
    		$this->block_class_id = 'b4sm-sermon-media-field';
         parent::__construct( $atts );
     }
 
-    public function render_item() {
+    public function render_item(): void {
 		Utilities::display_media();
 	}
 

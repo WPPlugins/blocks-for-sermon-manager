@@ -1,0 +1,103 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+@use "../css/partials/resets";
+@use "../css/partials/pagination";
+@use "../css/partials/comma-separated-field-lists";
+
+
+:root {
+  --series-background-color: transparent;
+  --series-text-color: #303030;
+  --count-background-color: transparent;
+  --count-text-color: #303030;
+}
+
+#b4sm-sermon-series-grid {
+
+	/* Make the Sermon Series display into tiles */
+	#b4sm-sermon-series-container {
+		display: flex;
+		flex-flow: wrap;
+		flex-direction: row;
+		justify-content: space-around;
+		column-gap: 2rem;
+		row-gap: 2rem;
+	}
+
+	.b4sm-sermon-series {
+		width: 350px;
+		margin: 0;
+		background-color: var(--series-background-color);
+	}
+
+	.b4sm-sermon-series-inner {
+
+		background: none;
+		border: none;
+
+		.b4sm-sermon-series-image {
+			width: 100%;
+			height: auto;
+			padding: 0;
+			margin: 0;
+
+			img.b4sm-sermon-series-image-img {
+				width: 100%;
+				height: auto;
+				object-fit: cover;
+				aspect-ratio: 16/9;
+				padding: 0;
+				margin: 0;
+			}
+
+		}
+		
+	}
+
+	.b4sm-sermon-series-main {
+	
+		display: flex;
+		flex-direction: column;
+		row-gap: 1rem;
+		margin: 1rem 1rem;
+		padding: 0.5rem 0;
+		font-size: 100%;
+		color: var(--profile-text-color);
+
+		> div {
+			display: flex;
+			justify-content: center;
+		}
+
+		.b4sm-sermon-series-name h3 {
+			width: fit-content;
+			margin: 0 0;
+			font-size: 120%;
+			text-align: center;
+		}	
+
+		.b4sm-sermon-series-description {
+			font-size: 90%;
+		}
+
+		.b4sm-sermon-series-footer {
+
+			.b4sm-sermon-series-count {
+				width: fit-content;
+				background-color: var(--count-background-color);
+				color: var(--count-text-color);
+				border-radius: 10px;
+				padding: 0.5rem 1rem;	
+				font-size: 90%;
+			}
+			
+		}
+	
+	}
+	
+}

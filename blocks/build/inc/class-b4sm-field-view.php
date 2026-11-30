@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -55,7 +57,7 @@ abstract class B4SM_Field_View extends B4SM_View  {
 	 * @param	array() $atts	The attributes passed in from the user
 	 * 							interaction with the block.
 	 */
-    public function __construct( $atts ) {
+    public function __construct( array $atts ) {
         parent::__construct( $atts );
     }
 
@@ -73,7 +75,7 @@ abstract class B4SM_Field_View extends B4SM_View  {
 	 * 
  	 * @since	1.0.5
 	 */
-    protected function sanitize_attributes( array $atts ) {
+    protected function sanitize_attributes( array $atts ): void {
         $this->string_attributes = Utilities::sanitize_string_attributes( $atts, self::STRING_ATTRIBUTE_KEYS );
         $this->boolean_attributes = Utilities::sanitize_boolean_attributes( $atts, self::BOOLEAN_ATTRIBUTE_KEYS );
     }
@@ -84,7 +86,7 @@ abstract class B4SM_Field_View extends B4SM_View  {
 	 * 
 	 * @since	1.0.5
 	 */
-	public function no_data_warning( ) {}
+	public function no_data_warning(): void {}
 
 }
 

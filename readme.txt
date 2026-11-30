@@ -3,7 +3,7 @@
 * Tags: Sermons, Sermon Manager, Blocks
 * Requires at least: 7.0
 * Tested up to: 7.1
-* Stable tag: 1.0.5
+* Stable tag: 1.0.6
 * License: GPLv2 or later
 
 Blocks For Sermon Manager displays sermons and sermon lists/grids from
@@ -18,7 +18,8 @@ your website without resorting to using the normal shortcodes.
 
 This plugin provides three kinds of Blocks:
 
-* Blocks that bring the existing shortcodes to the Block editor
+* **Shortcode Blocks** - Blocks that bring the existing shortcodes to
+  the Block editor.
 
   These blocks bring the shortcode attributes to the block so that you
   can edit the attributes in the block editor and see the effect immediately.
@@ -52,8 +53,8 @@ This plugin provides three kinds of Blocks:
 	  despite the name only lists the podcast sources, not the actual
 	  podcasts of the sermons.
 
-* Blocks that provide sermon grids and lists without dependence on the
-  existing shortcodes.
+* **Non-Shortcode Blocks** - Blocks that provide sermon, preacher and
+  series grids and lists without dependence on the existing shortcodes.
   
   These have give a predefined output that should be suitable for most uses.
   Currently we provide:
@@ -80,13 +81,24 @@ This plugin provides three kinds of Blocks:
 	  all its details and a media player.  It can be used with the sermon
 	  query returned or can be configured with a custom sermon query.
 
-  These blocks can also be put into Block Theme templates for Sermon
-  Manager Sermons / Series / Book / Author / Service Type template pages
+  * **Preacher Grid** ... displays a grid of preachers. The block provides
+    a Query selector so that you can choose which preachers to display or
+    exclude, and you can choose what to information about each preacher
+    that should be displayed.
 
-* Field blocks
+  * **Sermon Series Grid** ... displays a grid of sermon series. The
+    block provides a Query selector so that you can choose which of the
+    available series to display or exclude, and you can choose what to
+    information about each series that should be displayed.
+
+  The first four blocks can also be used within Block Theme templates
+  for Sermon Manager Sermons / Series / Book / Author / Service Type
+  template pages.
+
+* **Field blocks**
 
   These blocks allow each field of Sermon Manager data to be included
-  within a bespoke 'Query Loop' block so that you can create your own
+  within a** bespoke 'Query Loop' block so that you can create your own
   lists of sermons with bespoke look and feel from within the block
   editor without having to do any coding.
   
@@ -307,6 +319,29 @@ comment within the `blocks4sm.php` file.
 
 
 == Changelog ==
+
+= 1.0.6 =
+
+**2026-11-27**
+* Moved global css styles into SASS partials and removed global style.css
+* Updated all php language files and provided en_gb 'translation' as a base
+* Requested MattyTap video fixes.  Checked the video fixes. Updated css
+  so that videos were displayed full width of the container no matter what
+  size was hardcoded into the response from MattyTap sermons/Wordpress
+* Fixed errors in all field blocks - the old wpfc- classnames had been
+  left in the Javascript when the php was changed.  Changed all Javascript
+  to match the php class rendering.
+* Fixed sermon/series image display css so that we use aspect-ratio css
+  so that the styles now constrain the images by container size rather
+  than any pre-set width or height.
+* Fixed a default attribute value error in two shortcodes.
+* Changed the name of the View classes to add in the B4SM_ start to each
+  view class name, consistent with all the other classes in the plugin.
+* Added two new blocks: `b4sm-sermon-preachers-grid` to display selected
+  preachers with their photo, name and description, and
+  `b4sm-sermon-series-grid` to display selected (or all) sermon series
+  with their photo, name and description.
+
 
 = 1.0.5 =
 

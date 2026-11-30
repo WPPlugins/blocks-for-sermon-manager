@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -7,7 +9,6 @@ defined( 'ABSPATH' ) or die;
 
 
 require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-view.php';
-
 use amb_dev\b4sm\B4SM_View as View;
 
 
@@ -94,7 +95,7 @@ class B4SM_Renderer {
  	 * @access	public
 	 * @return	bool	True if a Sermon Manager compatible plugin is not available 
 	 */
-    public function plugin_not_found() {
+    public function plugin_not_found(): bool {
 		return $this->plugin_found === false;
 	}
 
@@ -103,10 +104,9 @@ class B4SM_Renderer {
 	 * has not been found.
 	 *
  	 * @since	1.0.5
- 	 * @access	private
-	 * @return	bool	True if a Sermon Manager compatible plugin is not available 
+ 	 * @access	protected
 	 */
-	protected static function render_plugin_not_found_warning() {
+	protected static function render_plugin_not_found_warning(): void {
 		?>
 		<section class='b4sm-not-found'>
 			<h2 class='b4sm-entry-title'><?php esc_html_e( 'Sermon Manager plugin not found', 'blocks-for-sermon-manager' ); ?></h2>
@@ -133,7 +133,7 @@ class B4SM_Renderer {
 	 * 
  	 * @since	1.0.5
 	 */
-	protected function sanitize_attributes( array $atts ) {
+	protected function sanitize_attributes( array $atts ): void {
 		$this->block_attributes = $atts;
 	}
 
@@ -151,7 +151,7 @@ class B4SM_Renderer {
 	 * of every block.
 	 *  
 	 */
-	protected function render_block_inner( View $view ) {
+	protected function render_block_inner( View $view ): void {
 	    if ( have_posts() ) {
             $view->open_surrounding_containers();
             $view->render_item();
@@ -174,7 +174,7 @@ class B4SM_Renderer {
   	 * @since	1.0.5
   	 * @param View  $view    The view to use to render the data
 	 */
-	public function render( View $view ) {
+	public function render( View $view ): void {
 		/* Fetch the block wrapper attributes for display at the start of the block */
 		$b4sm_wrapper_attributes = get_block_wrapper_attributes();
 		?>

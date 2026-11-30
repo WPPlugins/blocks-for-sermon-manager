@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -74,7 +76,13 @@ class B4SM_Sermon_Table_View extends B4SM_Sermon_Grid_View {
 	}
 
 
-	private function initialise_column_titles() {
+	/*
+	 * Set up the column titles to their values.  The $column_titles
+	 * variable is, in effect, a constant.  It is just provided as a variable
+	 * to that sub-classes can change the header values without having to
+	 * rewrite the constructor entirely.
+	 */
+	private function initialise_column_titles(): void {
 		$this->column_titles = array (
 			'display_title' => __( 'Title', 'blocks-for-sermon-manager' ),
 			'display_passage' => __( 'Passage', 'blocks-for-sermon-manager' ),
@@ -102,7 +110,7 @@ class B4SM_Sermon_Table_View extends B4SM_Sermon_Grid_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	protected function sanitize_attributes( array $atts ) {
+	protected function sanitize_attributes( array $atts ): void {
 		/* Sanitize the attributes from $attributes which we are going to be using */
 		$this->display_attributes = Utilities::sanitize_boolean_attributes( $atts, self::DISPLAY_ATTRIBUTE_KEYS );
 		/* Use the display attributes to set the required columns in the table */
@@ -123,7 +131,7 @@ class B4SM_Sermon_Table_View extends B4SM_Sermon_Grid_View {
 	 *
 	 * @since 1.0.5
 	 */
-	protected function create_column_titles() {
+	protected function create_column_titles(): void {
 		foreach ( $this->display_attributes as $column_attribute => $is_shown ) {
 			/* Exclude the table header attribute and any not to be shown */
 			if ( ( $column_attribute !== 'display_table_header' ) && $is_shown ) {
@@ -139,7 +147,7 @@ class B4SM_Sermon_Table_View extends B4SM_Sermon_Grid_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public function open_surrounding_containers() {
+	public function open_surrounding_containers(): void {
 		parent::open_surrounding_containers();
 
 		/* If the table header is required, output the table header */
@@ -161,7 +169,7 @@ class B4SM_Sermon_Table_View extends B4SM_Sermon_Grid_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public function render_item() {
+	public function render_item(): void {
 		?>
 		<div class='b4sm-sermons-table-row b4sm-sermon'>
 		<?php

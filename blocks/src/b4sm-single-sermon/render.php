@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -6,11 +8,11 @@ namespace amb_dev\b4sm;
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 
-require_once plugin_dir_path( __FILE__ ) . '../inc/class-sermon-query-args.php';
+require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-sermon-query-args.php';
 require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-query-renderer.php';
 require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-single-sermon-view.php';
 
-use amb_dev\b4sm\Sermon_Query_Args as Sermon_Query_Args;
+use amb_dev\b4sm\B4SM_Sermon_Query_Args as B4SM_Sermon_Query_Args;
 use amb_dev\b4sm\B4SM_Query_Renderer as Renderer;
 use amb_dev\b4sm\B4SM_Single_Sermon_View as View;
 
@@ -39,7 +41,7 @@ use amb_dev\b4sm\B4SM_Single_Sermon_View as View;
  *   ( ( new Renderer( $attributes, new Sermon_Query_Args() )->render( new Sermon_Table_View( $attributes );
  * but breaking it down makes it all clearer and allows for testing.
  */
-$b4sm_query_args = new Sermon_Query_Args();
+$b4sm_query_args = new B4SM_Sermon_Query_Args();
 $b4sm_renderer = new Renderer( $attributes, $b4sm_query_args );
 $b4sm_view = new View( $attributes );
 $b4sm_renderer->render( $b4sm_view );

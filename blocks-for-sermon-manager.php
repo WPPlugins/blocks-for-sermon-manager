@@ -3,7 +3,7 @@
  * Plugin Name:       Blocks For Sermon Manager
  * Plugin URI:        https://gitlab.com/AlwynBarry/blocks-for-sermon-manager
  * Description:       Gutenberg blocks to display Data for Sermons in Sermon Manager
- * Version:           1.0.5
+ * Version:           1.0.6
  * Requires at least: 7.0
  * Requires PHP:      8.0
  * Author:            dramb

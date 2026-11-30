@@ -1,0 +1,5 @@
+/* Put a comma between list item spans */
+span.b4sm-sermon-meta-text span:not(:last-child):after {
+  content: ", ";
+}
+

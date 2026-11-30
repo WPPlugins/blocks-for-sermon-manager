@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -42,7 +44,7 @@ class B4SM_Sermon_Image_View extends B4SM_Field_View {
 	protected const STRING_ATTRIBUTE_KEYS = array();
 
 
-    public function __construct( $atts ) {
+    public function __construct( array $atts ) {
    		$this->block_class_id = 'b4sm-sermon-image-field';
         parent::__construct( $atts );
     }
@@ -52,12 +54,12 @@ class B4SM_Sermon_Image_View extends B4SM_Field_View {
      * and so we are overriding this function so that we don't look for any
      * attributes despite the defaults.
      */
-    protected function sanitize_attributes( array $atts ) {
+    protected function sanitize_attributes( array $atts ): void {
         // $this->string_attributes = Utilities::sanitize_string_attributes( $atts, self::STRING_ATTRIBUTE_KEYS );
         // $this->boolean_attributes = Utilities::sanitize_boolean_attributes( $atts, self::BOOLEAN_ATTRIBUTE_KEYS );
     }
     
-    public function render_item() {
+    public function render_item(): void {
 		Utilities::display_sermon_image();
 	}
 

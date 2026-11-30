@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -7,12 +9,12 @@ defined( 'ABSPATH' ) or die;
 
 
 require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-utilities.php';
-require_once plugin_dir_path( __FILE__ ) . 'class-sermon-query-args.php';
+require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-sermon-query-args.php';
 require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-view.php';
 require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-renderer.php';
 
 use amb_dev\b4sm\B4SM_Utilities as Utilities;
-use amb_dev\b4sm\Sermon_Query_Args as Sermon_Query_Args;
+use amb_dev\b4sm\B4SM_Sermon_Query_Args as B4SM_Sermon_Query_Args;
 use amb_dev\b4sm\B4SM_View as View;
 use amb_dev\b4sm\B4SM_Renderer as Renderer;
 
@@ -73,7 +75,7 @@ class B4SM_Query_Renderer extends B4SM_Renderer  {
 	 * @var      Query_Args	$query_args	The constructed query arguments array
 	 * @var      WP_Query	$query		The result of the page query
 	 */
-	protected Query_Args $the_query_args;
+	protected B4SM_Sermon_Query_Args $the_query_args;
 	protected \WP_Query $query;
 	
 	
@@ -97,7 +99,7 @@ class B4SM_Query_Renderer extends B4SM_Renderer  {
 	 * 							instance is needed to provide the functions
 	 * 							that this class will call. If null, them no
 	 */
-	public function __construct( array $atts, Query_Args $args = null ) {
+	public function __construct( array $atts, B4SM_Sermon_Query_Args $args = null ) {
 		parent::__construct( $atts );
 		if ( $this->plugin_found && ( isset( $atts[ 'query_type' ] ) && ( $atts[ 'query_type' ] === 'custom' ) ) ) {
 			$this->the_query_args = $args;
@@ -116,7 +118,7 @@ class B4SM_Query_Renderer extends B4SM_Renderer  {
 	 *
  	 * @since	1.0.5
  	 */
-	protected function create_query() {
+	protected function create_query(): void {
 		if ( isset( $this->the_query_args ) ) {
 			$this->create_custom_query();
 		} else {
@@ -134,7 +136,7 @@ class B4SM_Query_Renderer extends B4SM_Renderer  {
 	 * This function is only used internally - called from the constructor
  	 * @since	1.0.5
 	 */
-	private function create_custom_query() {
+	private function create_custom_query(): void {
 		// Add the filters we need from the attributes
 		$this->the_query_args->add_filters_from_attributes( $this->block_attributes );
 		// Add the filters from the Sermon Manager Filter bar - overrides other filters
@@ -155,13 +157,13 @@ class B4SM_Query_Renderer extends B4SM_Renderer  {
 	 * 
 	 * @since	0.0.5
 	 */
-	protected function render_pagination() {
+	protected function render_pagination(): void {
         $display_pagination = ( isset ( $this->block_attributes[ 'disable_pagination' ] ) && Utilities::is_true( $this->block_attributes[ 'disable_pagination' ] ) ) === false;
  		if ( $display_pagination ) {
 			$max_pages = $this->query->max_num_pages ?: 1;
 			if ( $max_pages > 1 ) {
 				?>
-				<section class="wpfc-pagination">
+				<div id="b4sm-pagination">
 					<?php
 					if ( isset( $this->the_query_args ) ) {
 					/* Pagination for the custom query */
@@ -170,7 +172,7 @@ class B4SM_Query_Renderer extends B4SM_Renderer  {
 						<?php
 							/* Set up custom pagination to cope with the custom query */
 							$paged = ( get_query_var( 'paged' ) ? get_query_var( 'paged' ) : ( get_query_var( 'page' ) ? get_query_var( 'page') : 1 ) );
-							$big = 999999999; // need an unlikely integer
+							$big = '999999999'; // need an unlikely large integer
 							echo wp_kses_post( paginate_links( array(
 												'total' => $max_pages,
 												'base' => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big) ) ),
@@ -184,7 +186,7 @@ class B4SM_Query_Renderer extends B4SM_Renderer  {
 						sm_pagination();
 					}
 					?>
-				</section>
+				</div>
 			<?php
 			}
 		}
@@ -203,7 +205,7 @@ class B4SM_Query_Renderer extends B4SM_Renderer  {
 	 * of every block, which is provided in the main render() function.
 	 *  
 	 */
-	protected function render_block_inner( View $view ) {
+	protected function render_block_inner( View $view ): void {
 		/* This is unnecesary, in theory. But needed to get the have_posts()
 		 * test to actually work in the if statement that follows!           */
 		$kicker = $this->query->have_posts();

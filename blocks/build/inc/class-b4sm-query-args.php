@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -18,7 +20,7 @@ defined( 'ABSPATH' ) or die;
  * @subpackage b4sm/inc
  * @author     Alwyn Barry <alwyn_barry@yahoo.co.uk>
  */
-class Query_Args {
+class B4SM_Query_Args {
 
 	/*
 	 * A mapping between potential sermon manager user filter values which
@@ -82,14 +84,14 @@ class Query_Args {
 	 * @access	public
 	 * @return	array	A clone of the current query array.
 	 */
-	public function get_query_args() {
+	public function get_query_args(): array {
 		/* array_slice() returns a copy of the array */
 		return array_slice( $this->query_args, 0 );
 	}
 
 
 	/**
-	 * Query Args modifier which adds post IDs identified in the comma
+	 * Query Args modifier which adds IDs identified in the comma
 	 * separated string of integer values to the query to limit the
 	 * query to posts which have ids in that list.  Any invalid id values
 	 * are discarded (i.e. non integers or integers less than 1).
@@ -98,18 +100,26 @@ class Query_Args {
 	 * @access  public
 	 * @param   bool	$id_string	A string of comma separated integer post IDs
 	 */
-	protected function add_post_IDs( string $id_string = '' ) {
-		/* Sanitize the string values to an array of integers */
-		$id_string_array = explode( ',', $id_string );
+	protected function add_IDs( int|string $IDs = '', string $args_key = 'post__in' ): void {
 		$id_array = array();
-		foreach ( $id_string_array as $id_value ) {
-			if ( intval( $id_value ) > 0 ) {
-				$id_array[] = intval( $id_value );
+		if ( is_string( $IDs ) ) {
+			/* Sanitize the string values to an array of integers */
+			$id_string_array = explode( ',', $IDs );
+			foreach ( $id_string_array as $id_value ) {
+				if ( intval( $id_value ) > 0 ) {
+					$id_array[] = intval( $id_value );
+				}
+			}
+		}
+		else {
+			/* We have an int value, so change it to a string */
+			if ( $IDs > 0 ) {
+				$id_array = strval( $IDs );
 			}
 		}
 		/* Modify the query to include only those posts with the valid ids */
 		if ( sizeof( $id_array ) > 0 ) {
-			$this->query_args[ 'post__in' ] = $id_array;
+			$this->query_args[ $args_key ] = $id_array;
 		}
 	}
 
@@ -125,7 +135,7 @@ class Query_Args {
 	 * 										page is found, it will use that, or else it will set it to 1.
 	 * 										Otherwise it will set the current page to the value given.
 	 */
-	protected function add_paging( bool $no_paging = false, int $per_page = 15, int $paged = -1 ) {
+	protected function add_paging( bool $no_paging = false, int $per_page = 15, int $paged = -1 ): void {
 		$this->query_args[ 'nopaging' ] = $no_paging;
 		$this->query_args[ 'posts_per_page' ]  = ( $per_page > 0 ) ? $per_page : get_option( 'posts_per_page' );
 		if ( $paged < 0 ) {
@@ -154,7 +164,7 @@ class Query_Args {
 	 * 									the $order_by value, or is the default
 	 * 									order value if the value is illegal.
 	 */
-	protected static function sanitize_order_by( string $order_by, array $order_values = B4SM_Utilities::ORDER_DIRECTION_VALUES ) {
+	protected static function sanitize_order_by( string $order_by, array $order_values = B4SM_Query_Args::ORDER_DIRECTION_VALUES ): string {
 		$order_default = array_first( $order_values ) ?: 'date_published';
 		$order_by = isset( $order_by ) ? trim( strtolower( $order_by ) ) : $order_default;
 		$order_by = in_array( $order_by, $order_values ) ? $order_by : 'date_published';
@@ -178,12 +188,13 @@ class Query_Args {
 	 * 										the $direction value, or is the default
 	 * 										order value if the value is illegal.
 	 */
-	 protected static function sanitize_order_direction( string $direction, array $direction_values = B4SM_Utilities::ORDER_DIRECTION_VALUES ) {
+	 protected static function sanitize_order_direction( string $direction, array $direction_values = B4SM_Query_Args::ORDER_DIRECTION_VALUES ): string {
 		$direction_default = array_first( $direction_values ) ?: 'DESC';
 		$direction = isset( $direction ) ? trim( strtoupper( $direction ) ) : $direction_default;
 		$direction = in_array( $direction, $direction_values ) ? $direction : 'DESC';
 		return $direction;
 	}
+
 
 	/**
 	 * Query Args modifier which uses the sort order parameters provided to
@@ -192,18 +203,27 @@ class Query_Args {
 	 *
 	 * @since   1.0.4
 	 * @access  public
-	 * @param   string	$order_by			A string whose value should be one of the
-	 * 										values in const ORDER_VALUES.  If
-	 * 										the value passed in is not one of these,
-	 * 										the default value 'date_published' is used.
-	 * @param	string	$order_direction	'ASC' or 'DESC'. If an illegal value is
-	 * 										given the default order 'DESC' is used.
+	 * @param   string	$order_by						A string whose value should be one of the
+	 * 													values in string array $order_values.  If
+	 * 													the value passed in is not one of these,
+	 * 													the default value 'date_published' is used.
+	 * @param	string	$order_direction				'ASC' or 'DESC'. If an illegal value is
+	 * 													given the default order 'DESC' is used.
+	 * @param	array(string) $order_values				The legal values of attribute keys for ordering.
+	 * @param	array(string) $order_direction_values	The legal values of attribute keys for the
+	 * 													direction of the sort order ('ASC' and 'DESC')
 	 */
-	protected function add_sort_order( string $order_by = 'date_published', string $order_direction = 'DESC' ) {
+	protected function add_sort_order( string $order_by = 'id',
+									   string $order_direction = 'DESC',
+									   array $order_values = B4SM_Query_Args::ORDER_VALUES,
+									   array $order_direction_values = B4SM_Query_Args::ORDER_DIRECTION_VALUES ): void {
 		/* Sanitize the order attributes */
-		$order_by = Query_Args::sanitize_order_by( $order_by, Query_Args::ORDER_VALUES );
-		$order_direction = Query_Args::sanitize_order_direction( $order_direction, Query_Args::ORDER_DIRECTION_VALUES );
+		$order_by = B4SM_Query_Args::sanitize_order_by( $order_by, $order_values );
+		$order_direction = B4SM_Query_Args::sanitize_order_direction( $order_direction, $order_direction_values );
 		/* Set the order in the query arguments */
+		/* If 'date_published' used, change to 'date'.  We have both
+		 * 'date_preached' and 'date_published' as possibilities but
+		 * 'date_published' is the normal 'date' query.              */
 		$this->query_args[ 'orderby' ] = ( $order_by === 'date_published' ) ? 'date' : $order_by;
 		$this->query_args[ 'order' ] = $order_direction;
 	}
@@ -224,7 +244,7 @@ class Query_Args {
 	 * 										taxonomy names which you want to
 	 * 										filter against
 	 */
-	protected function add_taxonomy_filters( array $taxonomy_filters ) {
+	protected function add_taxonomy_filters( array $taxonomy_filters ): void {
 		/* Does nothing at the moment - just provided so that subclasses can add this */
 	}
 
@@ -239,7 +259,7 @@ class Query_Args {
 	 * @param   int	$month	A month number (1-12), or 0 if no month filter
 	 * @param	int $year	A year number (1970 on), or 0 if no year filter
 	 */
-	protected function add_month_year_filters( int $month = 0, int $year = 0 ) {
+	protected function add_month_year_filters( int $month = 0, int $year = 0 ): void {
 
 		/* Ensure that the year and month values are valid. Set to 0 if not */
 		$month = ( ( $month >= 1 ) && ( $month <= 12 ) ) ? $month : 0;
@@ -266,7 +286,7 @@ class Query_Args {
 	 * @result	string			A valid Y-m-d date value, or null
 	 * 							if the date supplied was an invalid value
 	 */
-	protected function sanitize_date( string $date, bool $start = true ) {
+	protected function sanitize_date( string $date, bool $start = true ): ?string {
 		$result = null;
 		if ( isset( $date ) && ( $date !== '' ) ) {
 			/* Check that the date passed as a string is in the correct format and a valid date */
@@ -298,7 +318,7 @@ class Query_Args {
 	 * 							given in Y-m-d time format.  Invalid date strings
 	 * 							are ignored.
 	 */
-	protected function add_after_before_filters( string $after = '', string $before = '' ) {
+	protected function add_after_before_filters( string $after = '', string $before = '' ): void {
 		$date_after = $this->sanitize_date( $after );
 		$date_before = $this->sanitize_date( $before );
 
@@ -333,7 +353,7 @@ class Query_Args {
 	 * @access   public
 	 * @param	 $attributes	The attribute array (see above for details)
 	 */
-	public function add_filters_from_attributes( array $attributes ) {
+	public function add_filters_from_attributes( array $attributes ): void {
 		$this->add_paging(
 			no_paging: isset( $attributes[ 'no_paging' ] ) ? $attributes[ 'no_paging' ] :
 							( isset( $attributes[ 'per_page' ] )
@@ -347,7 +367,7 @@ class Query_Args {
 			order_by: isset( $attributes[ 'order_by' ] ) ? $attributes[ 'order_by' ] : 'date_published',
 			order_direction: isset( $attributes[ 'order_direction' ] ) ? $attributes[ 'order_direction' ] : 'DESC'
 		);
-		if ( isset( $attributes[ 'include' ] ) ) { $this->add_post_IDs( $attributes[ 'include' ] ); }
+		if ( isset( $attributes[ 'include' ] ) ) { $this->add_IDs( $attributes[ 'include' ], 'post__in' ); }
 		$this->add_taxonomy_filters( $attributes );
 		$this->add_month_year_filters(
 			month: isset( $attributes[ 'month' ] ) ? intval( $attributes[ 'month' ] ) : 0,
@@ -371,11 +391,11 @@ class Query_Args {
 	 * 							 taxonomy filters.  If set to true, existing
 	 * 							 filters will be retained.
 	 */
-	public function add_user_filters( bool $retain_filters = false ) {
+	public function add_user_filters( bool $retain_filters = false ): void {
 
 		$category = null;
 		/* Only one of the possible filters will be set. Iterate to find which one */
-		foreach ( Sermon_Query_Args::URL_WPFC_TAXONOMY_MAP as $key => $value) {
+		foreach ( B4SM_Query_Args::URL_WPFC_TAXONOMY_MAP as $key => $value) {
 			if (! empty( $_GET[ $value ] ) ) {
 				$category = $value;
 				$category_term = sanitize_text_field( wp_unslash( $_GET[ $value ] ) );

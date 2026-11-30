@@ -5,8 +5,16 @@
  * Replace them with your own styles or remove the file completely.
  */
 
-@use "../css/style";
+@use "../css/partials/resets";
 
+// Include pagination within the title, since every sermon should have
+// a title.  Not included for use by the title, but for the styling
+// of the pagination of the surrounding query block
+@use "../css/partials/pagination";
+
+
+// Remove the margin of the h3 so that the margin of the block as a
+// whole can be controlled from the block.
 #b4sm-title-field h3.b4sm-sermon-title {
 	margin: 0px 0px;
 }

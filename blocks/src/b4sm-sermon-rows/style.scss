@@ -5,7 +5,10 @@
  * Replace them with your own styles or remove the file completely.
  */
 
-@use "../css/style";
+@use "../css/partials/resets";
+@use "../css/partials/pagination";
+@use "../css/partials/comma-separated-field-lists";
+
 
 :root {
   --background-color: transparent;
@@ -71,7 +74,7 @@
 			border: none;	
 		}
 
-		.b4sm-sermon-top {
+		.b4sm-sermon-header {
 			margin: 0 0 0.5rem 0;
 			display: flex;
 			flex-direction: column;
@@ -80,11 +83,11 @@
 		}
 
 		h3.b4sm-sermon-title {
-			margin: 0 0 0 0;
+			margin: 0 0;
 			font-size: 130%;
 		}
 
-		.b4sm-sermon-top .b4sm-sermon-meta-passage {
+		.b4sm-sermon-header .b4sm-sermon-meta-passage {
 			font-size: 90%;
 		}
 
@@ -96,7 +99,7 @@
 				border-top: 1px solid #c0c0c0;
 				border-bottom: 1px solid #c0c0c0;
 				padding: 0.2rem 0;
-				line-height: 1;
+				line-height: 1.15;
 				font-size: 90%;
 				width: 100%;
 			}
@@ -167,53 +170,3 @@
 
 }
 
-
-/* Pagination styling */
-.wpfc-pagination {
-	margin-top: 3rem;
-	margin-bottom: 2rem;
-	display: flex;
-	flex-direction: row;
-	justify-content: center;
-}
-
-.pagination {
-	
-	a.page-numbers,
-	span.page-numbers,
-	a.previous,
-	a.next {
-		padding: 0.5rem 1rem;
-		border: 1px solid transparent;
-		border-radius: 5px;
-	}
-
-	a.page-numbers:hover {
-		background-color: #f5f5f5;
-		border: 1px solid #303030;
-		box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
-	}
-
-	a.prev,
-	a.next {
-		background-color: lightgrey;
-		color: white;
-	}
-
-	a.prev:hover,
-	a.next:hover {
-		background-color: grey;
-		box-shadow: 6px 6px 9px rgba(0, 0, 0, 0.2);
-	}
-
-	span.page-numbers.current {
-		background-color: #f5f5f5;
-		border: 1px solid #303030;
-	}
-
-	span.page-numbers.dots {
-		background-color: transparent;
-		border: none;
-	}
-
-}

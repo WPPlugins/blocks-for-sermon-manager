@@ -5,7 +5,10 @@
  * Replace them with your own styles or remove the file completely.
  */
 
-@use "../css/style";
+@use "../css/partials/resets";
+@use "../css/partials/pagination";
+
+
 .b4sm #wpfc-sermons-shortcode #wpfc-sermons-container {
 
 	// Make the Sermon Series display in rows by default

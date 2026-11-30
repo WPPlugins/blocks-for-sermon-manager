@@ -91,21 +91,21 @@ export default function Edit( { attributes, setAttributes, context } ) {
 
 
 			<div { ...useBlockProps() }>
-				<span className="b4sm">
-					<span className="wpfc-sermon-meta-item wpfc-sermon-meta-date">
+				<span id="b4sm-date-field">
+					<span className="b4sm-sermon-meta-item b4sm-sermon-meta-date">
 						<RichText
 							tagName="span"
-							className="wpfc-prefix wpfc-sermon-meta-prefix"
+							className="b4sm-prefix b4sm-sermon-meta-prefix"
 							value={ attributes.prefix }
 							allowedFormats={ [ 'core/italic', 'core/bold', 'core/underline', 'core/text-color' ] }
 							onChange={ ( newPrefix ) => setAttributes( { prefix : newPrefix } ) }
 							placeholder={ __( "Prefix...", 'blocks-for-sermon-manager') }
 							help={ __( 'Text prior to the date', 'blocks-for-sermon-manager' ) }
 							/>
-						<span className="wpfc-sermon-meta-text"><DateDisplay id={ context.postId } /></span>
+						<span className="b4sm-sermon-meta-text"><DateDisplay id={ context.postId } /></span>
 						<RichText
 							tagName="span"
-							className="wpfc-suffix wpfc-sermon-meta-suffix"
+							className="b4sm-suffix b4sm-sermon-meta-suffix"
 							value={ attributes.suffix }
 							allowedFormats={ [ 'core/italic', 'core/bold', 'core/underline', 'core/text-color' ] }
 							onChange={ ( newSuffix ) => setAttributes( { suffix : newSuffix } ) }

@@ -1,184 +1,1572 @@
-# Copyright (C) 2025 Blocks For Sermon Manager
-# This file is distributed under the GPL-2.0-or-later license.
+# Copyright (C) 2026 dramb
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Blocks For Sermon Manager 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugins/blocks4sm\n"
+"Project-Id-Version: Blocks For Sermon Manager 1.0.5\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/blocks-for-sermon-manager\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=iso-8859-1\n"
-"Plural-Forms: nplurals=2; plural=(n!=1);\n"
-"POT-Creation-Date: 2025-10-17T22:22:16.921Z\n"
-"PO-Revision-Date: 2025-MO-DA HO:MI+ZONE\n"
-"Last-Translator: dramb <ab_email@post.com>\n"
-"Language-Team: dramb <ab_email@post.com>\n"
-"X-Generator: @wp-blocks/make-pot 1.6.3\n"
-"Language: en\n"
-"X-Domain: b4sm\n"
+"POT-Creation-Date: 2026-11-26T00:26:02+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: blocks-for-sermon-manager\n"
 
-#: blocks4sm.php
-#. Name of the plugin
+#. Plugin Name of the plugin
+#: blocks-for-sermon-manager.php
 msgid "Blocks For Sermon Manager"
 msgstr ""
 
-#: blocks4sm.php
-#. Url of the plugin
-msgid "https://github.com/AlwynBarry/blocks4sm"
+#. Plugin URI of the plugin
+#: blocks-for-sermon-manager.php
+msgid "https://gitlab.com/AlwynBarry/blocks-for-sermon-manager"
 msgstr ""
 
-#: blocks4sm.php
 #. Description of the plugin
+#: blocks-for-sermon-manager.php
 msgid "Gutenberg blocks to display Data for Sermons in Sermon Manager"
 msgstr ""
 
-#: blocks4sm.php
 #. Author of the plugin
+#: blocks-for-sermon-manager.php
 msgid "dramb"
 msgstr ""
 
-#: blocks4sm.php
-#. Author URI of the plugin
-msgid ""
+#: blocks-for-sermon-manager.php:79
+msgid "Sermon Patterns"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/render.php:10
-msgid "Sermon Manager plugin not found"
+#: blocks-for-sermon-manager.php:91
+msgid "Sermon query loop grid pattern"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/render.php:12
-msgid "You need to install and/or activate Sermon Manager to use this block"
+#: blocks-for-sermon-manager.php:92
+msgctxt "Block pattern description"
+msgid "A query loop over sermons which outputs sermons in a grid"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/render.php:56
-msgid "speaking as part of our"
+#: blocks/build/b4sm-sermon-rows/class-b4sm-sermon-rows-view.php:120
+#: blocks/build/b4sm-single-sermon/class-b4sm-single-sermon-view.php:132
+#: blocks/build/inc/class-b4sm-sermon-grid-view.php:147
+#: blocks/src/b4sm-sermon-rows/class-b4sm-sermon-rows-view.php:120
+#: blocks/src/b4sm-single-sermon/class-b4sm-single-sermon-view.php:132
+#: blocks/src/inc/class-b4sm-sermon-grid-view.php:147
+msgid "Sermon Notes / Files"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/render.php:56
-msgid "series"
+#: blocks/build/b4sm-sermon-table/class-b4sm-sermon-table-view.php:79
+#: blocks/src/b4sm-sermon-table/class-b4sm-sermon-table-view.php:79
+msgid "Title"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/render.php:63
-msgid "Preached on"
+#: blocks/build/b4sm-sermon-table/class-b4sm-sermon-table-view.php:80
+#: blocks/src/b4sm-sermon-table/class-b4sm-sermon-table-view.php:80
+msgid "Passage"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/render.php:64
-msgid "Service type"
-msgstr ""
-
-#: blocks/src/b4sm-sermon-grid/render.php:65
-msgid "Bible Text"
-msgstr ""
-
-#: blocks/src/b4sm-sermon-grid/render.php:77
-msgid "Not Found"
-msgstr ""
-
-#: blocks/src/b4sm-sermon-grid/render.php:79
-msgid "There are currently no sermons to display"
-msgstr ""
-
-#: blocks/src/b4sm-sermon-grid/edit.js:51
-msgid "Sermon Block Configuration"
-msgstr ""
-
-#: blocks/src/b4sm-sermon-grid/edit.js:56
-msgid "Taxonomy"
-msgstr ""
-
-#: blocks/src/b4sm-sermon-grid/edit.js:58
-msgid "All Sermons"
-msgstr ""
-
-#: blocks/src/b4sm-sermon-grid/edit.js:59
-msgid "Book"
-msgstr ""
-
-#: blocks/src/b4sm-sermon-grid/edit.js:60
-msgid "Preacher"
-msgstr ""
-
-#: blocks/src/b4sm-sermon-grid/edit.js:61
+#: blocks/build/b4sm-sermon-table/class-b4sm-sermon-table-view.php:81
+#: blocks/src/b4sm-sermon-table/class-b4sm-sermon-table-view.php:81
 msgid "Series"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:62
-msgid "Service Type"
+#: blocks/build/b4sm-sermon-table/class-b4sm-sermon-table-view.php:82
+#: blocks/src/b4sm-sermon-table/class-b4sm-sermon-table-view.php:82
+msgid "Preacher"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:63
+#: blocks/build/b4sm-sermon-table/class-b4sm-sermon-table-view.php:83
+#: blocks/src/b4sm-sermon-table/class-b4sm-sermon-table-view.php:83
+msgid "Date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/class-b4sm-sermon-table-view.php:84
+#: blocks/src/b4sm-sermon-table/class-b4sm-sermon-table-view.php:84
 msgid "Topics"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:67
-msgid "Which taxonomy is this page providing sermons from?"
+#: blocks/build/b4sm-sermon-table/class-b4sm-sermon-table-view.php:85
+#: blocks/src/b4sm-sermon-table/class-b4sm-sermon-table-view.php:85
+msgid "Service"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:72
+#: blocks/build/b4sm-single-sermon/class-b4sm-single-sermon-view.php:123
+#: blocks/build/inc/class-b4sm-sermon-grid-view.php:133
+#: blocks/src/b4sm-single-sermon/class-b4sm-single-sermon-view.php:123
+#: blocks/src/inc/class-b4sm-sermon-grid-view.php:133
+msgid "Passage: "
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/class-b4sm-single-sermon-view.php:126
+#: blocks/build/inc/class-b4sm-sermon-grid-view.php:137
+#: blocks/src/b4sm-single-sermon/class-b4sm-single-sermon-view.php:126
+#: blocks/src/inc/class-b4sm-sermon-grid-view.php:137
+msgid "Description: "
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/class-b4sm-single-sermon-view.php:140
+#: blocks/build/inc/class-b4sm-sermon-grid-view.php:162
+#: blocks/src/b4sm-single-sermon/class-b4sm-single-sermon-view.php:140
+#: blocks/src/inc/class-b4sm-sermon-grid-view.php:162
+msgid "Series: "
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/class-b4sm-single-sermon-view.php:143
+#: blocks/build/inc/class-b4sm-sermon-grid-view.php:157
+#: blocks/src/b4sm-single-sermon/class-b4sm-single-sermon-view.php:143
+#: blocks/src/inc/class-b4sm-sermon-grid-view.php:157
+msgid "Preacher: "
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/class-b4sm-single-sermon-view.php:146
+#: blocks/build/inc/class-b4sm-sermon-grid-view.php:166
+#: blocks/src/b4sm-single-sermon/class-b4sm-single-sermon-view.php:146
+#: blocks/src/inc/class-b4sm-sermon-grid-view.php:166
+msgid "Preached on: "
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/class-b4sm-single-sermon-view.php:149
+#: blocks/src/b4sm-single-sermon/class-b4sm-single-sermon-view.php:149
+msgid "Topics: "
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/class-b4sm-single-sermon-view.php:152
+#: blocks/build/inc/class-b4sm-sermon-grid-view.php:170
+#: blocks/src/b4sm-single-sermon/class-b4sm-single-sermon-view.php:152
+#: blocks/src/inc/class-b4sm-sermon-grid-view.php:170
+msgid "Service Type: "
+msgstr ""
+
+#: blocks/build/inc/class-b4sm-renderer.php:112
+#: blocks/src/inc/class-b4sm-renderer.php:112
+msgid "Sermon Manager plugin not found"
+msgstr ""
+
+#: blocks/build/inc/class-b4sm-renderer.php:114
+#: blocks/src/inc/class-b4sm-renderer.php:114
+msgid "You need to install and/or activate Sermon Manager or Mattytap Sermons to use this block"
+msgstr ""
+
+#: blocks/build/inc/class-b4sm-utilities.php:354
+#: blocks/build/inc/class-b4sm-utilities.php:391
+#: blocks/src/inc/class-b4sm-utilities.php:354
+#: blocks/src/inc/class-b4sm-utilities.php:391
+msgid "Permalink to"
+msgstr ""
+
+#: blocks/build/inc/class-b4sm-view.php:137
+#: blocks/src/inc/class-b4sm-view.php:137
+msgid "Not Found"
+msgstr ""
+
+#: blocks/build/inc/class-b4sm-view.php:140
+#: blocks/src/inc/class-b4sm-view.php:140
+msgid "No"
+msgstr ""
+
+#: blocks/build/inc/class-b4sm-view.php:140
+#: blocks/src/inc/class-b4sm-view.php:140
+msgid "to display"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-bible-books/index.js:1
+#: blocks/build/b4sm-sermon-date/index.js:1
+#: blocks/build/b4sm-sermon-description/index.js:1
+#: blocks/build/b4sm-sermon-passage/index.js:1
+#: blocks/build/b4sm-sermon-preacher/index.js:1
+#: blocks/build/b4sm-sermon-series/index.js:1
+#: blocks/build/b4sm-sermon-title/index.js:1
+#: blocks/build/b4sm-sermon-topics/index.js:1
+#: blocks/build/b4sm-service-type/index.js:1
+#: blocks/src/b4sm-sermon-bible-books/edit.js:119
+#: blocks/src/b4sm-sermon-date/edit.js:102
+#: blocks/src/b4sm-sermon-description/edit.js:102
+#: blocks/src/b4sm-sermon-passage/edit.js:97
+#: blocks/src/b4sm-sermon-preacher/edit.js:119
+#: blocks/src/b4sm-sermon-series/edit.js:119
+#: blocks/src/b4sm-sermon-title/edit.js:88
+#: blocks/src/b4sm-sermon-topics/edit.js:119
+#: blocks/src/b4sm-service-type/edit.js:119
+msgid "Prefix..."
+msgstr ""
+
+#: blocks/build/b4sm-sermon-bible-books/index.js:1
+#: blocks/src/b4sm-sermon-bible-books/edit.js:120
+msgid "Text preceding the list of bible books"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-bible-books/index.js:1
+#: blocks/build/b4sm-sermon-date/index.js:1
+#: blocks/build/b4sm-sermon-description/index.js:1
+#: blocks/build/b4sm-sermon-passage/index.js:1
+#: blocks/build/b4sm-sermon-preacher/index.js:1
+#: blocks/build/b4sm-sermon-series/index.js:1
+#: blocks/build/b4sm-sermon-title/index.js:1
+#: blocks/build/b4sm-sermon-topics/index.js:1
+#: blocks/build/b4sm-service-type/index.js:1
+#: blocks/src/b4sm-sermon-bible-books/edit.js:129
+#: blocks/src/b4sm-sermon-date/edit.js:112
+#: blocks/src/b4sm-sermon-description/edit.js:112
+#: blocks/src/b4sm-sermon-passage/edit.js:107
+#: blocks/src/b4sm-sermon-preacher/edit.js:129
+#: blocks/src/b4sm-sermon-series/edit.js:129
+#: blocks/src/b4sm-sermon-title/edit.js:98
+#: blocks/src/b4sm-sermon-topics/edit.js:129
+#: blocks/src/b4sm-service-type/edit.js:129
+msgid "...Suffix"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-bible-books/index.js:1
+#: blocks/src/b4sm-sermon-bible-books/edit.js:130
+msgid "Text following the list of bible books"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-date/index.js:1
+#: blocks/src/b4sm-sermon-date/edit.js:103
+msgid "Text prior to the date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-date/index.js:1
+#: blocks/src/b4sm-sermon-date/edit.js:113
+msgid "Text following the date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-description/index.js:1
+#: blocks/src/b4sm-sermon-description/edit.js:103
+msgid "Text before the description"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-description/index.js:1
+#: blocks/src/b4sm-sermon-description/edit.js:113
+msgid "Text following the description"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:63
+#: blocks/src/b4sm-sermon-filters/edit.js:67
+msgid "Hide preachers filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:67
+msgid "Show preachers filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:72
+#: blocks/src/b4sm-sermon-filters/edit.js:76
+msgid "Hide series filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:76
+msgid "Show series filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:81
+#: blocks/src/b4sm-sermon-filters/edit.js:85
+msgid "Hide topics filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:85
+msgid "Show topics filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:90
+#: blocks/src/b4sm-sermon-filters/edit.js:94
+msgid "Hide books filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:94
+msgid "Show books filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:99
+msgid "Hide service types filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:103
+msgid "Hide service type filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:103
+msgid "Show service type filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:108
+#: blocks/src/b4sm-sermon-filters/edit.js:112
+msgid "Hide month filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/index.js:1
+#: blocks/src/b4sm-sermon-filters/edit.js:112
+msgid "Show month filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:143
+#: blocks/src/b4sm-single-sermon/edit.js:145
+msgid "Sermon Panel Colors"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:146
+#: blocks/src/b4sm-single-sermon/edit.js:148
+msgid "Sermon background colour"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:151
+#: blocks/src/b4sm-single-sermon/edit.js:153
+msgid "Sermon text colour"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:156
+#: blocks/src/b4sm-single-sermon/edit.js:158
+msgid "Meta background colour"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:161
+#: blocks/src/b4sm-single-sermon/edit.js:163
+msgid "Meta text colour"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:173
+#: blocks/src/b4sm-sermon-rows/edit.js:164
+msgid "Sermon Grid Block Configuration"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:178
+#: blocks/src/b4sm-sermon-rows/edit.js:169
+#: blocks/src/b4sm-sermon-table/edit.js:212
 msgid "Display Preacher?"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:76
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:182
+#: blocks/src/b4sm-sermon-rows/edit.js:173
 msgid "Display preacher and series"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:76
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:182
+#: blocks/src/b4sm-sermon-rows/edit.js:173
 msgid "Don't display preacher or series"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:81
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:187
+#: blocks/src/b4sm-sermon-rows/edit.js:178
 msgid "Display Description?"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:85
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:191
+#: blocks/src/b4sm-sermon-rows/edit.js:182
 msgid "Display description (if any)"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:85
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:191
+#: blocks/src/b4sm-sermon-rows/edit.js:182
 msgid "Don't display description"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:90
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:196
+#: blocks/src/b4sm-sermon-rows/edit.js:187
 msgid "Display Files?"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:94
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:200
+#: blocks/src/b4sm-sermon-rows/edit.js:191
 msgid "Display attached files (if any)"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:94
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:200
+#: blocks/src/b4sm-sermon-rows/edit.js:191
 msgid "Don't display attached files"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:99
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:205
+#: blocks/src/b4sm-sermon-rows/edit.js:196
 msgid "Display Media?"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:103
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:209
+#: blocks/src/b4sm-sermon-rows/edit.js:200
 msgid "Display Video or Audio player"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:103
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:209
+#: blocks/src/b4sm-sermon-rows/edit.js:200
 msgid "Don't display media player"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:108
-msgid "Display Details?"
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:214
+#: blocks/src/b4sm-sermon-rows/edit.js:205
+msgid "Display Meta?"
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:112
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:218
+#: blocks/src/b4sm-sermon-rows/edit.js:209
 msgid "Display sermon meta data (date, service type, passage) "
 msgstr ""
 
-#: blocks/src/b4sm-sermon-grid/edit.js:112
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:218
+#: blocks/src/b4sm-sermon-rows/edit.js:209
 msgid "Don't sermon meta data"
 msgstr ""
 
-#: block.json
-#. block title
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:223
+#: blocks/src/b4sm-sermon-rows/edit.js:214
+#: blocks/src/b4sm-sermon-table/edit.js:248
+msgid "Display Pagination?"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:227
+#: blocks/src/b4sm-sermon-rows/edit.js:218
+#: blocks/src/b4sm-sermon-table/edit.js:252
+msgid "Don't display sermon pagination"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:227
+#: blocks/src/b4sm-sermon-rows/edit.js:218
+#: blocks/src/b4sm-sermon-table/edit.js:252
+msgid "Display sermon pagination"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:233
+#: blocks/src/b4sm-sermon-rows/edit.js:224
+#: blocks/src/b4sm-sermon-table/edit.js:259
+#: blocks/src/b4sm-single-sermon/edit.js:281
+msgid "Sermon Grid Query Settings"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:238
+#: blocks/src/b4sm-sermon-rows/edit.js:229
+#: blocks/src/b4sm-sermon-table/edit.js:264
+#: blocks/src/b4sm-single-sermon/edit.js:286
+msgid "Query Type"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:240
+#: blocks/src/b4sm-sermon-rows/edit.js:231
+#: blocks/src/b4sm-sermon-table/edit.js:266
+#: blocks/src/b4sm-single-sermon/edit.js:288
+msgid "Default"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:241
+#: blocks/src/b4sm-sermon-rows/edit.js:232
+#: blocks/src/b4sm-sermon-table/edit.js:267
+#: blocks/src/b4sm-single-sermon/edit.js:289
+msgid "Custom"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:245
+#: blocks/src/b4sm-sermon-rows/edit.js:236
+#: blocks/src/b4sm-sermon-table/edit.js:271
+#: blocks/src/b4sm-single-sermon/edit.js:293
+msgid "Use the default page/post query"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:245
+#: blocks/src/b4sm-sermon-rows/edit.js:236
+#: blocks/src/b4sm-sermon-table/edit.js:271
+#: blocks/src/b4sm-single-sermon/edit.js:293
+msgid "Use a custom sermon query"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:253
+#: blocks/src/b4sm-sermon-rows/edit.js:244
+#: blocks/src/b4sm-sermon-table/edit.js:279
+msgid "Order By"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:255
+#: blocks/src/b4sm-sermon-rows/edit.js:246
+#: blocks/src/b4sm-sermon-table/edit.js:281
+msgid "Date Preached"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:256
+#: blocks/src/b4sm-sermon-rows/edit.js:247
+#: blocks/src/b4sm-sermon-table/edit.js:282
+msgid "Date Published"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:257
+#: blocks/src/b4sm-sermon-rows/edit.js:248
+#: blocks/src/b4sm-sermon-table/edit.js:283
+msgid "ID"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:258
+#: blocks/src/b4sm-sermon-rows/edit.js:249
+#: blocks/src/b4sm-sermon-table/edit.js:284
+msgid "Random"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:259
+#: blocks/src/b4sm-sermon-rows/edit.js:250
+#: blocks/src/b4sm-sermon-table/edit.js:285
+msgid "Sermon title"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:263
+#: blocks/src/b4sm-sermon-rows/edit.js:254
+#: blocks/src/b4sm-sermon-table/edit.js:289
+msgid "Choose what to use to order the sermons"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:268
+#: blocks/src/b4sm-sermon-rows/edit.js:259
+#: blocks/src/b4sm-sermon-table/edit.js:294
+msgid "Order Direction"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:270
+#: blocks/src/b4sm-sermon-rows/edit.js:261
+#: blocks/src/b4sm-sermon-table/edit.js:296
+msgid "Ascending"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:271
+#: blocks/src/b4sm-sermon-rows/edit.js:262
+#: blocks/src/b4sm-sermon-table/edit.js:297
+msgid "Descending"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:275
+#: blocks/src/b4sm-sermon-rows/edit.js:266
+#: blocks/src/b4sm-sermon-table/edit.js:301
+msgid "Choose the direction of the order of the sermons"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:280
+#: blocks/src/b4sm-sermon-rows/edit.js:271
+#: blocks/src/b4sm-sermon-table/edit.js:306
+msgid "Sermons per page"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:285
+#: blocks/src/b4sm-sermon-rows/edit.js:276
+#: blocks/src/b4sm-sermon-table/edit.js:311
+msgid "Sermons to display per page (0 - use the global per page setting)"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:291
+#: blocks/src/b4sm-sermon-rows/edit.js:282
+#: blocks/src/b4sm-sermon-table/edit.js:317
+#: blocks/src/b4sm-single-sermon/edit.js:311
+msgid "Series Filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:295
+#: blocks/src/b4sm-sermon-rows/edit.js:286
+#: blocks/src/b4sm-sermon-table/edit.js:321
+#: blocks/src/b4sm-single-sermon/edit.js:315
+msgid "Limit sermon list to sermons in this series"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:301
+#: blocks/src/b4sm-sermon-rows/edit.js:292
+#: blocks/src/b4sm-sermon-table/edit.js:327
+#: blocks/src/b4sm-single-sermon/edit.js:321
+msgid "Preacher Filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:305
+#: blocks/src/b4sm-sermon-rows/edit.js:296
+#: blocks/src/b4sm-sermon-table/edit.js:331
+#: blocks/src/b4sm-single-sermon/edit.js:325
+msgid "Limit sermon list to sermons by this preacher"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:311
+#: blocks/src/b4sm-sermon-rows/edit.js:302
+#: blocks/src/b4sm-sermon-table/edit.js:337
+#: blocks/src/b4sm-single-sermon/edit.js:331
+msgid "Topic Filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:315
+#: blocks/src/b4sm-sermon-rows/edit.js:306
+#: blocks/src/b4sm-sermon-table/edit.js:341
+#: blocks/src/b4sm-single-sermon/edit.js:335
+msgid "Limit sermon list to sermons by this sermon topic"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:321
+#: blocks/src/b4sm-sermon-rows/edit.js:312
+#: blocks/src/b4sm-sermon-table/edit.js:347
+#: blocks/src/b4sm-single-sermon/edit.js:341
+msgid "Bible Book Filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:325
+#: blocks/src/b4sm-sermon-rows/edit.js:316
+#: blocks/src/b4sm-sermon-table/edit.js:351
+#: blocks/src/b4sm-single-sermon/edit.js:345
+msgid "Limit sermon list to sermons by this Bible book"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:331
+#: blocks/src/b4sm-sermon-rows/edit.js:322
+#: blocks/src/b4sm-sermon-table/edit.js:357
+#: blocks/src/b4sm-single-sermon/edit.js:351
+msgid "Service Type Filter"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:335
+#: blocks/src/b4sm-sermon-rows/edit.js:326
+#: blocks/src/b4sm-sermon-table/edit.js:361
+#: blocks/src/b4sm-single-sermon/edit.js:355
+msgid "Limit sermon list to sermons by this service type"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:341
+#: blocks/src/b4sm-sermon-rows/edit.js:332
+#: blocks/src/b4sm-sermon-table/edit.js:367
+#: blocks/src/b4sm-single-sermon/edit.js:361
+msgid "Year"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:345
+#: blocks/src/b4sm-sermon-rows/edit.js:336
+#: blocks/src/b4sm-sermon-table/edit.js:371
+#: blocks/src/b4sm-single-sermon/edit.js:365
+msgid "Limit sermon list to sermons in this year"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:351
+#: blocks/src/b4sm-sermon-rows/edit.js:342
+#: blocks/src/b4sm-sermon-table/edit.js:377
+#: blocks/src/b4sm-single-sermon/edit.js:371
+msgid "Month"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:353
+#: blocks/src/b4sm-sermon-rows/edit.js:344
+#: blocks/src/b4sm-sermon-table/edit.js:379
+#: blocks/src/b4sm-single-sermon/edit.js:373
+msgid "--"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:354
+#: blocks/src/b4sm-sermon-rows/edit.js:345
+#: blocks/src/b4sm-sermon-table/edit.js:380
+#: blocks/src/b4sm-single-sermon/edit.js:374
+msgid "January"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:355
+#: blocks/src/b4sm-sermon-rows/edit.js:346
+#: blocks/src/b4sm-sermon-table/edit.js:381
+#: blocks/src/b4sm-single-sermon/edit.js:375
+msgid "February"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:356
+#: blocks/src/b4sm-sermon-rows/edit.js:347
+#: blocks/src/b4sm-sermon-table/edit.js:382
+#: blocks/src/b4sm-single-sermon/edit.js:376
+msgid "March"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:357
+#: blocks/src/b4sm-sermon-rows/edit.js:348
+#: blocks/src/b4sm-sermon-table/edit.js:383
+#: blocks/src/b4sm-single-sermon/edit.js:377
+msgid "April"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:358
+#: blocks/src/b4sm-sermon-rows/edit.js:349
+#: blocks/src/b4sm-sermon-table/edit.js:384
+#: blocks/src/b4sm-single-sermon/edit.js:378
+msgid "May"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:359
+#: blocks/src/b4sm-sermon-rows/edit.js:350
+#: blocks/src/b4sm-sermon-table/edit.js:385
+#: blocks/src/b4sm-single-sermon/edit.js:379
+msgid "June"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:360
+#: blocks/src/b4sm-sermon-rows/edit.js:351
+#: blocks/src/b4sm-sermon-table/edit.js:386
+#: blocks/src/b4sm-single-sermon/edit.js:380
+msgid "July"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:361
+#: blocks/src/b4sm-sermon-rows/edit.js:352
+#: blocks/src/b4sm-sermon-table/edit.js:387
+#: blocks/src/b4sm-single-sermon/edit.js:381
+msgid "August"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:362
+#: blocks/src/b4sm-sermon-rows/edit.js:353
+#: blocks/src/b4sm-sermon-table/edit.js:388
+#: blocks/src/b4sm-single-sermon/edit.js:382
+msgid "September"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:363
+#: blocks/src/b4sm-sermon-rows/edit.js:354
+#: blocks/src/b4sm-sermon-table/edit.js:389
+#: blocks/src/b4sm-single-sermon/edit.js:383
+msgid "October"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:364
+#: blocks/src/b4sm-sermon-rows/edit.js:355
+#: blocks/src/b4sm-sermon-table/edit.js:390
+#: blocks/src/b4sm-single-sermon/edit.js:384
+msgid "November"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:365
+#: blocks/src/b4sm-sermon-rows/edit.js:356
+#: blocks/src/b4sm-sermon-table/edit.js:391
+#: blocks/src/b4sm-single-sermon/edit.js:385
+msgid "December"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:369
+#: blocks/src/b4sm-sermon-rows/edit.js:360
+#: blocks/src/b4sm-sermon-table/edit.js:395
+#: blocks/src/b4sm-single-sermon/edit.js:389
+msgid "Limit sermon list to sermons in this month"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:374
+#: blocks/src/b4sm-sermon-rows/edit.js:365
+#: blocks/src/b4sm-sermon-table/edit.js:400
+#: blocks/src/b4sm-single-sermon/edit.js:394
+msgid "DATE AFTER"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:380
+#: blocks/src/b4sm-sermon-grid/edit.js:423
+#: blocks/src/b4sm-sermon-rows/edit.js:371
+#: blocks/src/b4sm-sermon-rows/edit.js:414
+#: blocks/src/b4sm-sermon-table/edit.js:406
+#: blocks/src/b4sm-sermon-table/edit.js:449
+#: blocks/src/b4sm-single-sermon/edit.js:400
+#: blocks/src/b4sm-single-sermon/edit.js:443
+msgid "Set date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:394
+#: blocks/src/b4sm-sermon-rows/edit.js:385
+#: blocks/src/b4sm-sermon-table/edit.js:420
+#: blocks/src/b4sm-single-sermon/edit.js:414
+msgid "Limit sermon list to sermons after this date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:402
+#: blocks/src/b4sm-sermon-grid/edit.js:445
+#: blocks/src/b4sm-sermon-rows/edit.js:393
+#: blocks/src/b4sm-sermon-rows/edit.js:436
+#: blocks/src/b4sm-sermon-table/edit.js:428
+#: blocks/src/b4sm-sermon-table/edit.js:471
+#: blocks/src/b4sm-single-sermon/edit.js:422
+#: blocks/src/b4sm-single-sermon/edit.js:465
+msgid "Close"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:409
+#: blocks/src/b4sm-sermon-rows/edit.js:400
+#: blocks/src/b4sm-sermon-table/edit.js:435
+#: blocks/src/b4sm-single-sermon/edit.js:429
+msgid "Clear After date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:417
+#: blocks/src/b4sm-sermon-rows/edit.js:408
+#: blocks/src/b4sm-sermon-table/edit.js:443
+#: blocks/src/b4sm-single-sermon/edit.js:437
+msgid "DATE BEFORE"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:437
+#: blocks/src/b4sm-sermon-rows/edit.js:428
+#: blocks/src/b4sm-sermon-table/edit.js:463
+#: blocks/src/b4sm-single-sermon/edit.js:457
+msgid "Limit sermon list to sermons before this date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/index.js:1
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-grid/edit.js:452
+#: blocks/src/b4sm-sermon-rows/edit.js:443
+#: blocks/src/b4sm-sermon-table/edit.js:478
+#: blocks/src/b4sm-single-sermon/edit.js:472
+msgid "Clear Before date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-media/index.js:1
+#: blocks/src/b4sm-sermon-media/edit.js:100
+msgid "Sermon Media Configuration"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-passage/index.js:1
+#: blocks/src/b4sm-sermon-passage/edit.js:69
+msgid "Bible Passage block configuration"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-passage/index.js:1
+#: blocks/src/b4sm-sermon-passage/edit.js:98
+msgid "Text preceding the passage"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-passage/index.js:1
+#: blocks/src/b4sm-sermon-passage/edit.js:108
+msgid "Text following the passage"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-preacher/index.js:1
+#: blocks/src/b4sm-sermon-preacher/edit.js:120
+msgid "Text prior to the preacher name"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-preacher/index.js:1
+#: blocks/src/b4sm-sermon-preacher/edit.js:130
+msgid "Text following the preacher name"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-rows/edit.js:145
+msgid "Sermon Details Panel Color"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-rows/edit.js:147
+msgid "Background colour"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-rows/index.js:1
+#: blocks/src/b4sm-sermon-rows/edit.js:152
+msgid "Text colour"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-series/index.js:1
+#: blocks/src/b4sm-sermon-series/edit.js:120
+msgid "Text prior to the series list"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-series/index.js:1
+#: blocks/src/b4sm-sermon-series/edit.js:130
+msgid "Text following the series list"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:147
+msgid "Table Color Settings"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:149
+msgid "Header colour"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:154
+msgid "Header text colour"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:159
+msgid "Alt row colour"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:171
+msgid "Sermon Table Configuration"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:176
+msgid "Display Table Header?"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:180
+msgid "Display table header"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:180
+msgid "Don't display table header"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:185
+#: blocks/src/b4sm-single-sermon/edit.js:180
+msgid "Display Title?"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:189
+#: blocks/src/b4sm-single-sermon/edit.js:184
+msgid "Display sermon title"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:189
+#: blocks/src/b4sm-single-sermon/edit.js:184
+msgid "Don't display sermon title"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:194
+#: blocks/src/b4sm-single-sermon/edit.js:189
+msgid "Display Passage?"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:198
+#: blocks/src/b4sm-single-sermon/edit.js:193
+msgid "Display sermon passage"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:198
+#: blocks/src/b4sm-single-sermon/edit.js:193
+msgid "Don't display passage"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:203
+#: blocks/src/b4sm-single-sermon/edit.js:234
+msgid "Display Series?"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:207
+#: blocks/src/b4sm-single-sermon/edit.js:238
+msgid "Display series title"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:207
+#: blocks/src/b4sm-single-sermon/edit.js:238
+msgid "Don't display series title"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:216
+msgid "Display preacher"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:216
+msgid "Don't display preacher"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:221
+#: blocks/src/b4sm-single-sermon/edit.js:252
+msgid "Display Sermon Date?"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:225
+#: blocks/src/b4sm-single-sermon/edit.js:256
+msgid "Display sermon date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:225
+#: blocks/src/b4sm-single-sermon/edit.js:256
+msgid "Don't display sermon date"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:230
+msgid "Display Topic?"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:234
+#: blocks/src/b4sm-single-sermon/edit.js:265
+msgid "Display sermon topics"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:234
+#: blocks/src/b4sm-single-sermon/edit.js:265
+msgid "Don't display sermon topics"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:239
+#: blocks/src/b4sm-single-sermon/edit.js:270
+msgid "Display Service Type?"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:243
+#: blocks/src/b4sm-single-sermon/edit.js:274
+msgid "Display service type"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/index.js:1
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-sermon-table/edit.js:243
+#: blocks/src/b4sm-single-sermon/edit.js:274
+msgid "Don't display service type"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-title/index.js:1
+#: blocks/src/b4sm-sermon-title/edit.js:89
+msgid "Text before the sermon title"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-title/index.js:1
+#: blocks/src/b4sm-sermon-title/edit.js:99
+msgid "Text following the sermon title"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-topics/index.js:1
+#: blocks/src/b4sm-sermon-topics/edit.js:120
+msgid "Text preceding the topic list"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-topics/index.js:1
+#: blocks/src/b4sm-sermon-topics/edit.js:130
+msgid "Text following the topic list"
+msgstr ""
+
+#: blocks/build/b4sm-service-type/index.js:1
+#: blocks/src/b4sm-service-type/edit.js:120
+msgid "Text prior to the service type(s)"
+msgstr ""
+
+#: blocks/build/b4sm-service-type/index.js:1
+#: blocks/src/b4sm-service-type/edit.js:130
+msgid "Text following the service type(s)"
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-single-sermon/edit.js:261
+msgid "Display Topics?"
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-single-sermon/edit.js:301
+msgid "Sermon ID"
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-single-sermon/edit.js:305
+msgid "Display sermon with this ID"
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/index.js:1
+#: blocks/src/b4sm-single-sermon/edit.js:305
+msgid "Display first sermon from the query"
+msgstr ""
+
+#: blocks/build/b4sm-list-sermon-podcasts/block.json
+#: blocks/src/b4sm-list-sermon-podcasts/block.json
+msgctxt "block title"
+msgid "List Sermon Podcast sources"
+msgstr ""
+
+#: blocks/build/b4sm-list-sermon-podcasts/block.json
+#: blocks/src/b4sm-list-sermon-podcasts/block.json
+msgctxt "block description"
+msgid "Display a list of Podcast sources"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-bible-books/block.json
+#: blocks/src/b4sm-sermon-bible-books/block.json
+msgctxt "block title"
+msgid "Sermon Bible Books field for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-bible-books/block.json
+#: blocks/src/b4sm-sermon-bible-books/block.json
+msgctxt "block description"
+msgid "The sermon Bible Book(s) related to a sermon"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-date/block.json
+#: blocks/src/b4sm-sermon-date/block.json
+msgctxt "block title"
+msgid "Date sermon preached field for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-date/block.json
+#: blocks/src/b4sm-sermon-date/block.json
+msgctxt "block description"
+msgid "The date the sermon was preached"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-description/block.json
+#: blocks/src/b4sm-sermon-description/block.json
+msgctxt "block title"
+msgid "Sermon description field for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-description/block.json
+#: blocks/src/b4sm-sermon-description/block.json
+msgctxt "block description"
+msgid "The description for the sermon"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/block.json
+#: blocks/src/b4sm-sermon-filters/block.json
+msgctxt "block title"
+msgid "Sermon Filter Block for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-filters/block.json
+#: blocks/src/b4sm-sermon-filters/block.json
+msgctxt "block description"
+msgid "Sermon Filter Block"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-grid/block.json
+#: blocks/src/b4sm-sermon-grid/block.json
+msgctxt "block title"
 msgid "Sermon Grid for Sermon Manager"
 msgstr ""
 
-#: block.json
-#. block description
+#: blocks/build/b4sm-sermon-grid/block.json
+#: blocks/src/b4sm-sermon-grid/block.json
+msgctxt "block description"
 msgid "Display a grid of Sermons, each in Card form"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-image/block.json
+#: blocks/src/b4sm-sermon-image/block.json
+msgctxt "block title"
+msgid "Image Block for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-image/block.json
+#: blocks/src/b4sm-sermon-image/block.json
+msgctxt "block description"
+msgid "Sermon Image Block"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-list/block.json
+#: blocks/src/b4sm-sermon-list/block.json
+msgctxt "block title"
+msgid "List Sermon terms from Series, Preachers, Topics or Books"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-list/block.json
+#: blocks/src/b4sm-sermon-list/block.json
+msgctxt "block description"
+msgid "Display an unordered list of terms from Series, Preachers, Topics or Books."
+msgstr ""
+
+#: blocks/build/b4sm-sermon-media/block.json
+#: blocks/src/b4sm-sermon-media/block.json
+msgctxt "block title"
+msgid "Media Block for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-media/block.json
+#: blocks/src/b4sm-sermon-media/block.json
+msgctxt "block description"
+msgid "Sermon Media Block"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-passage/block.json
+#: blocks/src/b4sm-sermon-passage/block.json
+msgctxt "block title"
+msgid "Passage field for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-passage/block.json
+#: blocks/src/b4sm-sermon-passage/block.json
+msgctxt "block description"
+msgid "The bible passage(s) of a sermon"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-preacher/block.json
+#: blocks/src/b4sm-sermon-preacher/block.json
+msgctxt "block title"
+msgid "Preacher field for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-preacher/block.json
+#: blocks/src/b4sm-sermon-preacher/block.json
+msgctxt "block description"
+msgid "The name(s) of the preacher(s) of a sermon"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-rows/block.json
+#: blocks/src/b4sm-sermon-rows/block.json
+msgctxt "block title"
+msgid "Sermons Rows for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-rows/block.json
+#: blocks/src/b4sm-sermon-rows/block.json
+msgctxt "block description"
+msgid "Display a single column of Sermons, each in landscape form"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-series/block.json
+#: blocks/src/b4sm-sermon-series/block.json
+msgctxt "block title"
+msgid "Series title field for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-series/block.json
+#: blocks/src/b4sm-sermon-series/block.json
+msgctxt "block description"
+msgid "The title of the series that a sermon belongs to"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/block.json
+#: blocks/src/b4sm-sermon-table/block.json
+msgctxt "block title"
+msgid "Sermon Table for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-table/block.json
+#: blocks/src/b4sm-sermon-table/block.json
+msgctxt "block description"
+msgid "Display Sermons in a text table, each on a row"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-title/block.json
+#: blocks/src/b4sm-sermon-title/block.json
+msgctxt "block title"
+msgid "Sermon title field for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-title/block.json
+#: blocks/src/b4sm-sermon-title/block.json
+msgctxt "block description"
+msgid "The title of the sermon"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-topics/block.json
+#: blocks/src/b4sm-sermon-topics/block.json
+msgctxt "block title"
+msgid "Sermon Topics field for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-sermon-topics/block.json
+#: blocks/src/b4sm-sermon-topics/block.json
+msgctxt "block description"
+msgid "The sermon topics related to a sermon"
+msgstr ""
+
+#: blocks/build/b4sm-sermons/block.json
+#: blocks/src/b4sm-sermons/block.json
+msgctxt "block title"
+msgid "Display Sermons"
+msgstr ""
+
+#: blocks/build/b4sm-sermons/block.json
+#: blocks/src/b4sm-sermons/block.json
+msgctxt "block description"
+msgid "Display Sermons in a list or grid"
+msgstr ""
+
+#: blocks/build/b4sm-service-type/block.json
+#: blocks/src/b4sm-service-type/block.json
+msgctxt "block title"
+msgid "Service Type field for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-service-type/block.json
+#: blocks/src/b4sm-service-type/block.json
+msgctxt "block description"
+msgid "The service types in which a sermon was preached"
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/block.json
+#: blocks/src/b4sm-single-sermon/block.json
+msgctxt "block title"
+msgid "Single Sermon for Sermon Manager"
+msgstr ""
+
+#: blocks/build/b4sm-single-sermon/block.json
+#: blocks/src/b4sm-single-sermon/block.json
+msgctxt "block description"
+msgid "Display a single sermon"
 msgstr ""

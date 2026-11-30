@@ -61,7 +61,7 @@ return array(
 		),
 		'example' => array(
 			'attributes' => array(
-				'display' => 'series: ',
+				'display' => 'series',
 				'order' => 'ASC',
 				'orderby' => 'name',
 				'size' => 'medium',
@@ -631,7 +631,7 @@ return array(
 		),
 		'example' => array(
 			'attributes' => array(
-				'display' => 'series: ',
+				'display' => 'series',
 				'order' => 'ASC',
 				'orderby' => 'name'
 			)
@@ -810,6 +810,121 @@ return array(
 		'usesContext' => array(
 			'postType',
 			'postId'
+		),
+		'textdomain' => 'blocks-for-sermon-manager',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'script' => array(
+			
+		),
+		'render' => 'file:./render.php',
+		'viewScript' => 'file:./view.js'
+	),
+	'b4sm-sermon-preachers-grid' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'b4sm/b4sm-sermon-preachers-grid',
+		'version' => '0.1.0',
+		'title' => 'Sermon Preachers Grid for Sermon Manager',
+		'category' => 'sermon-manager-new-blocks',
+		'icon' => 'megaphone',
+		'description' => 'Display a grid of preacher profiles, each in Card form',
+		'example' => array(
+			
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'center',
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'gradients' => true,
+				'link' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true
+			)
+		),
+		'attributes' => array(
+			'profile_background_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'profile_text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
+			),
+			'count_background_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'count_text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
+			),
+			'display_photo' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'image_size' => array(
+				'type' => 'string',
+				'default' => 'full'
+			),
+			'display_name' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_description' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_count' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'disable_pagination' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'taxonomy' => array(
+				'type' => 'string',
+				'default' => 'wpfc_preacher'
+			),
+			'order_by' => array(
+				'type' => 'string',
+				'default' => 'date'
+			),
+			'order_direction' => array(
+				'type' => 'string',
+				'default' => 'DESC'
+			),
+			'no_paging' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'number' => array(
+				'type' => 'integer',
+				'default' => '0'
+			),
+			'include' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'exclude' => array(
+				'type' => 'string',
+				'default' => ''
+			)
 		),
 		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',
@@ -1004,6 +1119,121 @@ return array(
 		'usesContext' => array(
 			'postType',
 			'postId'
+		),
+		'textdomain' => 'blocks-for-sermon-manager',
+		'editorScript' => 'file:./index.js',
+		'editorStyle' => 'file:./index.css',
+		'style' => 'file:./style-index.css',
+		'script' => array(
+			
+		),
+		'render' => 'file:./render.php',
+		'viewScript' => 'file:./view.js'
+	),
+	'b4sm-sermon-series-grid' => array(
+		'$schema' => 'https://schemas.wp.org/trunk/block.json',
+		'apiVersion' => 3,
+		'name' => 'b4sm/b4sm-sermon-series-grid',
+		'version' => '0.1.0',
+		'title' => 'Sermon Series Grid for Sermon Manager',
+		'category' => 'sermon-manager-new-blocks',
+		'icon' => 'megaphone',
+		'description' => 'Display a grid of sermon series details, each in Card form',
+		'example' => array(
+			
+		),
+		'supports' => array(
+			'html' => false,
+			'align' => array(
+				'center',
+				'wide',
+				'full'
+			),
+			'color' => array(
+				'text' => true,
+				'background' => true,
+				'gradients' => true,
+				'link' => true
+			),
+			'spacing' => array(
+				'padding' => true,
+				'margin' => true
+			),
+			'typography' => array(
+				'fontSize' => true,
+				'lineHeight' => true,
+				'textAlign' => true
+			)
+		),
+		'attributes' => array(
+			'series_background_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'series_text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
+			),
+			'count_background_color' => array(
+				'type' => 'string',
+				'default' => 'transparent'
+			),
+			'count_text_color' => array(
+				'type' => 'string',
+				'default' => '#303030'
+			),
+			'display_photo' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'image_size' => array(
+				'type' => 'string',
+				'default' => 'full'
+			),
+			'display_name' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_description' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'display_count' => array(
+				'type' => 'boolean',
+				'default' => true
+			),
+			'disable_pagination' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'taxonomy' => array(
+				'type' => 'string',
+				'default' => 'wpfc_sermon_series'
+			),
+			'order_by' => array(
+				'type' => 'string',
+				'default' => 'date'
+			),
+			'order_direction' => array(
+				'type' => 'string',
+				'default' => 'DESC'
+			),
+			'no_paging' => array(
+				'type' => 'boolean',
+				'default' => false
+			),
+			'number' => array(
+				'type' => 'integer',
+				'default' => '0'
+			),
+			'include' => array(
+				'type' => 'string',
+				'default' => ''
+			),
+			'exclude' => array(
+				'type' => 'string',
+				'default' => ''
+			)
 		),
 		'textdomain' => 'blocks-for-sermon-manager',
 		'editorScript' => 'file:./index.js',

@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -72,7 +74,7 @@ class B4SM_Utilities {
 	 * @param	string	any string value
 	 * @return	string	the supplied string sanitized to a-zA-Z and then transformed to lowercase
 	 */
-	public static function views_allowed_html() {
+	public static function views_allowed_html(): string {
 		$allowed = wp_kses_allowed_html( 'post' );
 
 		if ( ! isset( $allowed['select'] ) || ! is_array( $allowed['select'] ) ) {
@@ -172,7 +174,7 @@ class B4SM_Utilities {
 	 * @param	mixed	$value	The value to be tested
 	 * @return	bool			True if the value is in the array of true values
 	 */
-	public static function is_true( $value ) {
+	public static function is_true( $value ): bool {
 		return in_array( trim( strtolower( strval( $value ) ) ), SELF::TRUE_VALUES );
 	}
 
@@ -193,7 +195,7 @@ class B4SM_Utilities {
 	 * @return	array 					For each key supplied the result array will contain
 	 * 									a key mapping to a boolean true or false value.
 	 */
-	public static function sanitize_boolean_attributes( array $the_attributes, array $the_keys ) {
+	public static function sanitize_boolean_attributes( array $the_attributes, array $the_keys ): array {
 		$result = array();
 		foreach ( $the_keys as $key ) {
 			$result[ $key ] = isset( $the_attributes[ $key ] ) ? SELF::is_true( $the_attributes[ $key ] ) : false;
@@ -217,7 +219,7 @@ class B4SM_Utilities {
      * @return	array 					For each key supplied the result array will contain
      * 									a key mapping to a boolean true or false value.
      */
-    public static function sanitize_string_attributes( array $the_attributes, array $the_keys, string $regexp = '' ) {
+    public static function sanitize_string_attributes( array $the_attributes, array $the_keys, string $regexp = '' ): array {
         $result = array();
         foreach ( $the_keys as $key ) {
             $result[ $key ] = '';
@@ -250,7 +252,7 @@ class B4SM_Utilities {
 	 * @return	array 					For each key supplied the result array will contain
 	 * 									a key mapping to a boolean true or false value.
 	 */
-	public static function sanitize_colour_attributes( array $the_attributes, array $the_keys ) {
+	public static function sanitize_colour_attributes( array $the_attributes, array $the_keys ): array {
 		$result = array();
 		foreach ( $the_keys as $key ) {
 			if ( preg_match( '/([a-zA-Z][a-zA-Z0-9_]*)/', $key ) &&
@@ -284,7 +286,7 @@ class B4SM_Utilities {
 	 * @return	array 					For each key supplied the result array will contain
 	 * 									a key mapping to a boolean true or false value.
 	 */
-	public static function sanitize_int_attributes( array $the_attributes, array $the_keys, int $min = 0, int $max = PHP_INT_MAX ) {
+	public static function sanitize_int_attributes( array $the_attributes, array $the_keys, int $min = 0, int $max = PHP_INT_MAX ): array {
 		$result = array();
 		foreach ( $the_keys as $key ) {
 			if ( isset( $the_attributes[ $key ] ) && is_int( $the_attributes[ $key ] ) &&
@@ -318,9 +320,9 @@ class B4SM_Utilities {
 	 * Output						Outputs a div or span containing the prefix or suffix
 	 * 								with the correct sermon manager css classes added.
 	 */
-	private static function display_prefix_suffix( string $text, bool $prefix = self::PREFIX, bool $metadata = self::META, string $container = 'span' ) {
-		if ( ( isset( $text ) && ( strlen( trim( $text ) > 0 ) ) ) &&
-			( ( $container === 'span' ) || ( $container === 'div' ) ) ) {
+	private static function display_prefix_suffix( string $text = '', bool $prefix = self::PREFIX, bool $metadata = self::META, string $container = 'span' ): void {
+		if ( ( isset( $text ) && ( strlen( trim( $text ) ) > 0 ) ) &&
+			( ( 'span' === $container ) || ( 'div' === $container ) ) ) {
 			$classes = ( $prefix ? 'b4sm-prefix' : 'b4sm-suffix' );
 			$classes .= ( $metadata ? ' b4sm-sermon-meta-' . ( $prefix ? 'prefix' : 'suffix' ) : '' );
 			$result = '<' . $container . ' class="' . $classes . '">' . PHP_EOL
@@ -345,7 +347,7 @@ class B4SM_Utilities {
 	 * 								Defaults to true.
 	 * @return	string	the supplied string sanitized to a-zA-Z and then transformed to lowercase
 	 */
-	public static function display_sermon_image( bool $show_empty = self::SHOW_IF_EMPTY ) {
+	public static function display_sermon_image( bool $show_empty = self::SHOW_IF_EMPTY ): void {
 		$image_available = get_sermon_image_url();
 		if ( $show_empty || ( ( ! $show_empty ) && $image_available ) ) {
 		?>
@@ -381,21 +383,17 @@ class B4SM_Utilities {
 	 * 					the prefix (if one is supplied), then an h3 with the title hyperlinked
 	 * 					to the single sermon page, and finally a div with the suffix (if supplied)
 	 */
-	public static function display_sermon_title( string $prefix = "", string $suffix = "" ) {
-	?>
-		<div class="b4sm-sermon-header">
-			<div class="b4sm-sermon-header-main">
-				<?php self::display_prefix_suffix( $prefix, self::PREFIX, self::NOT_META, 'div' ); ?>
-				<h3 class="b4sm-sermon-title">
-					<a href="<?php echo esc_url( get_permalink() ); ?>" 
-						title="<?php echo esc_attr__( 'Permalink to', 'blocks-for-sermon-manager' ) . ' ' . esc_attr( get_the_title() ); ?>" 
-						rel="bookmark">
-						<?php echo esc_attr( get_the_title() ); ?></a>
-				</h3>
-				<?php self::display_prefix_suffix( $suffix, self::SUFFIX, self::NOT_META, 'div' ); ?>
-			</div>
-		</div>
-	<?php
+	public static function display_sermon_title( string $prefix = "", string $suffix = "" ): void {
+		self::display_prefix_suffix( $prefix, self::PREFIX, self::NOT_META, 'div' );
+		?>
+		<h3 class="b4sm-sermon-title">
+			<a href="<?php echo esc_url( get_permalink() ); ?>" 
+				title="<?php echo esc_attr__( 'Permalink to', 'blocks-for-sermon-manager' ) . ' ' . esc_attr( get_the_title() ); ?>" 
+				rel="bookmark">
+				<?php echo esc_attr( get_the_title() ); ?></a>
+		</h3>
+		<?php
+		self::display_prefix_suffix( $suffix, self::SUFFIX, self::NOT_META, 'div' );
 	}
 
 
@@ -415,7 +413,7 @@ class B4SM_Utilities {
 	 * Output				Outputs a surrounding div, a span containing the prefix (if one is supplied),
 	 * 						a span containing the passage text, and finally a span with the suffix (if supplied)
 	 */
-	public static function display_sermon_passage( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ) {
+	public static function display_sermon_passage( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ): void {
 		if ( $show_empty || ( ( ! $show_empty ) && get_post_meta( get_the_ID(), 'bible_passage', true ) ) ) {
 		?>
 			<div class="b4sm-sermon-meta-item b4sm-sermon-meta-passage">
@@ -448,7 +446,7 @@ class B4SM_Utilities {
 	 * Output				Outputs a surrounding div, a div containing the prefix (if one is supplied),
 	 * 						a div containing the description text, and a div with the suffix (if supplied)
 	 */
-	public static function display_sermon_description( string $prefix = "", string $suffix = "", bool $show_empty = self::HIDE_IF_EMPTY ) {
+	public static function display_sermon_description( string $prefix = "", string $suffix = "", bool $show_empty = self::HIDE_IF_EMPTY ): void {
 		$description = trim( wpfc_sermon_description( '', '', true ) );
 		if ( $show_empty || ( ( ! $show_empty ) && ( strlen( $description ) > 0 ) ) ) {
 		?>
@@ -474,13 +472,12 @@ class B4SM_Utilities {
 	 * Output				Outputs a surrounding div and nested divs for video or audio if
 	 * 						either is available.
 	 */
-	public static function display_media() {
+	public static function display_media(): void {
 	?>
 		<div class="b4sm-sermon-media">
 			<?php if ( get_wpfc_sermon_meta( 'sermon_video_link' ) ) { ?>
 			<div class="b4sm-sermon-video">
 				<?php
-				/**/
 				$video_render = wpfc_render_video( get_wpfc_sermon_meta( 'sermon_video_link' ) ); 
 				// sm_template_allowed_html() is only available in Mattytap Sermons, and so we use it
 				// if we can, or revert to a local version of the allowed html filter.
@@ -488,22 +485,6 @@ class B4SM_Utilities {
 					? wp_kses( $video_render, sm_template_allowed_html() ) 
 					: wp_kses( $video_render, ambdev\b4sm\b4sm_views_allowed_html() );
 				echo PHP_EOL;
-				/**/
-				?>
-				<?php
-				/*
-				$youtube_video_url = get_wpfc_sermon_meta( 'sermon_video_link' );
-				$youtube_embed_block = '<!-- wp:embed {"url":"'.$youtube_video_url.'","type":"video","providerNameSlug":"youtube","responsive":true,"className":"wp-embed-aspect-16-9 wp-has-aspect-ratio"} --><figure class="wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio"><div class="wp-block-embed__wrapper">'.$youtube_video_url.'</div></figure><!-- /wp:embed -->';
-
-				$parsed_blocks = parse_blocks( $youtube_embed_block );
-
-				if ( $parsed_blocks ) {
-					echo '<p>here</p>';
-					foreach ( $parsed_blocks as $block ) {
-						echo apply_filters( 'the_content', render_block( $block ) );
-					}
-				}
-				*/
 				?>
 			</div>
 			<?php } ?>
@@ -551,7 +532,7 @@ class B4SM_Utilities {
 	 * @param	$show_empty	Nothing will be output if there are no files. Set this parameter to
 	 * 						true to still render the div and prefix/suffix when there are no files
 	 */
-	public static function display_sermon_files( string $prefix = "", string $suffix = "", bool $show_empty = self::HIDE_IF_EMPTY ) {
+	public static function display_sermon_files( string $prefix = "", string $suffix = "", bool $show_empty = self::HIDE_IF_EMPTY ): void {
 		if ( $show_empty || ( ( ! $show_empty ) && ( get_wpfc_sermon_meta( 'sermon_notes' ) || get_wpfc_sermon_meta( 'sermon_bulletin' ) ) ) ) {
 		?>
 			<div class="b4sm-sermon-meta-item b4sm-sermon-files">
@@ -586,7 +567,7 @@ class B4SM_Utilities {
 	 * 						supplied), a span containing the preachers, each in their own span,
 	 * 						and finally a span with the suffix (if supplied)
 	 */
-	public static function display_sermon_preachers( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ) {
+	public static function display_sermon_preachers( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ): void {
 		if ( $show_empty || ( ( ! $show_empty ) && has_term( '', 'wpfc_preacher', get_the_ID() ) ) ) {
 		?>
 			<div class="b4sm-sermon-meta-item b4sm-sermon-preacher">
@@ -625,7 +606,7 @@ class B4SM_Utilities {
 	 * 						supplied), a span containing the series titles, each in their own span,
 	 * 						and finally a span with the suffix (if supplied)
 	 */
-	public static function display_sermon_series( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ) {
+	public static function display_sermon_series( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ): void {
 		if ( $show_empty || ( ( ! $show_empty ) && has_term( '', 'wpfc_sermon_series', get_the_ID() ) ) ) {
 		?>
 			<div class="b4sm-sermon-meta-item b4sm-sermon-meta-series">
@@ -662,7 +643,7 @@ class B4SM_Utilities {
 	 * 						supplied), a span containing the date, and finally a span with the
 	 * 						suffix (if supplied)
 	 */
-	public static function display_sermon_date( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ) {
+	public static function display_sermon_date( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ): void {
 		$formatted_date = sm_get_the_date( 'j F, Y' );
 		if ( $show_empty || ( ( ! $show_empty ) && ( strlen( $formatted_date ) > 0 ) ) ) {
 		?>
@@ -698,7 +679,7 @@ class B4SM_Utilities {
 	 * 						supplied), a span containing the service types, each in their own span,
 	 * 						and finally a span with the suffix (if supplied)
 	 */
-	public static function display_service_types( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ) {
+	public static function display_service_types( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ): void {
 		if ( $show_empty || ( ( ! $show_empty ) && has_term( '', 'wpfc_service_type', get_the_ID() ) ) ) {
 		?>
 			<div class="b4sm-sermon-meta-item b4sm-sermon-meta-service">
@@ -736,7 +717,7 @@ class B4SM_Utilities {
 	 * 						supplied), a span containing the sermon topics, each in their own span,
 	 * 						and finally a span with the suffix (if supplied)
 	 */
-	 public static function display_sermon_topics( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ) {
+	 public static function display_sermon_topics( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ): void {
 		if ( $show_empty || ( ( ! $show_empty ) && has_term( '', 'wpfc_sermon_topics', get_the_ID() ) ) ) {
 		?>
 			<div class="b4sm-sermon-meta-item b4sm-sermon-meta-topics">
@@ -775,7 +756,7 @@ class B4SM_Utilities {
 	 * 						supplied), a span containing the bible books, each in their own span,
 	 * 						and finally a span with the suffix (if supplied)
 	 */
-	public static function display_bible_books( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ) {
+	public static function display_bible_books( string $prefix = "", string $suffix = "", bool $show_empty = self::SHOW_IF_EMPTY ): void {
 		if ( $show_empty || ( ( ! $show_empty ) && has_term( '', 'wpfc_bible_book', get_the_ID() ) ) ) {
 		?>
 			<div class="b4sm-sermon-meta-item b4sm-sermon-meta-books">
@@ -791,6 +772,148 @@ class B4SM_Utilities {
 		<?php
 		}
 	}
+	
+
+	/*
+	 * Translate a sermon manager taxonomy name to a class name.
+	 * If the string passed does not start with wpfc_ or is not a valid name
+	 * for a taxonomy then the result will be ''
+	 * 
+	 * @since 1.0.6
+	 * @param string	$taxonomy	The name of the taxonomy
+	 * @return string				The taxonomy name in lower case, with the
+	 * 								underscores now hyphens and the leading
+	 * 								'wpfc_' replace with 'b4sm-', or we return
+	 * 								'' if the taxonomy name supplied is illegal.
+	 */
+	private static function class_name_from_taxonomy( string $taxonomy ): string {
+		$result = '';
+		if ( ( 'wpfc_' === substr( $taxonomy, 0, 5 ) ) && preg_match( '/^[a-zA-Z_\x7f-\xff][a-zA-Z0-9_]*$/', $taxonomy ) ) {
+			/* We have a valid Sermon Manager taxonomy name, so change _ for - and add leading 'b4sm-' */
+			$result = 'b4sm-' . strtolower( preg_replace( '#_#', '-', substr( $taxonomy, 5 ) ) );
+		}
+		return $result;
+	}
+
+
+	/*
+	 * Fetch the taxonomy image whose ID is found in the taxonomy object
+	 * and render it within the taxonomy image containers.  If the image
+	 * url can't be fetched, nothing is output.  The function creates the
+	 * css classnames from the name of the taxonomy - i.e. a taxonomy called
+	 * wpfc_preacher would create the class name b4sm-preacher-image
+	 * 
+	 * @since 1.0.6
+	 * @param	Object	$taxonomy_term	A Preachers taxonomy object
+	 * $param	string	$image_size		A valid image size value (e.g. 'thumbnail'
+	 * 									'medium', 'large', 'full')
+	 */
+	public static function display_taxonomy_image( Object $taxonomy_term, string $image_size = 'full' ): void {
+		if ( isset( $taxonomy_term?->term_id ) ) {
+			$meta = get_term_meta( $taxonomy_term->term_id );
+			if ( isset( $meta ) && isset( $meta['sm_term_image_id'] ) && isset( $meta['sm_term_image_id'][0] ) ) {
+				$image_ID = $meta[ 'sm_term_image_id' ][0];
+				if ( ! empty( $image_ID ) ) {
+					$image_url = wp_get_attachment_image_url( $image_ID, $image_size );
+					if ( ! empty( $image_url ) ) {
+						$class_start = self::class_name_from_taxonomy( $taxonomy_term->taxonomy );
+						?>
+						<div class="<?php echo $class_start; ?>-image">
+							<img class="<?php echo $class_start; ?>-image-img" src="<?php echo esc_url( $image_url ) ?>" />
+						</div>
+						<?php
+					}
+				}
+			}
+		}
+	}
+
+
+	/*
+	 * Fetch the preacher name from the taxonomy object and render it
+	 * within the preacher name container.  If the name can't be found
+	 * nothing is output. The function creates the css classnames from
+	 * the name of the taxonomy - i.e. a taxonomy called wpfc_preacher
+	 * would create the class name b4sm-preacher-name
+	 * 
+	 * @since 1.0.6
+	 * @param	Object	$taxonomy_term	A Preachers taxonomy object
+	 */
+	public static function display_taxonomy_name( Object $taxonomy_term ): void {
+		if ( isset( $taxonomy_term?->name ) ) {
+			$name = $taxonomy_term->name;
+			if ( ! empty( $name ) ) {
+				$class_start = self::class_name_from_taxonomy( $taxonomy_term->taxonomy );
+				?>
+				<div class="<?php echo $class_start; ?>-item <?php echo $class_start; ?>-name">
+					<h3 class="<?php echo $class_start; ?>-item-text">
+						<?php echo wp_kses_post( $name ); ?>
+					</h3>
+				</div>
+				<?php
+			}
+		}	
+	}
+
+
+	/*
+	 * Fetch the taxonomy description from the taxonomy object and render
+	 * it within the taxonomy description container.  If the description
+	 * can't be found nothing is output. The function creates the css
+	 * classnames from the name of the taxonomy - i.e. a taxonomy called
+	 * wpfc_preacher would create the class name b4sm-preacher-description
+	 * 
+	 * @since 1.0.6
+	 * @param	Object	$taxonomy_term	A Preachers taxonomy object
+	 */
+	public static function display_taxonomy_description( Object $taxonomy_term ): void {
+		if ( isset( $taxonomy_term?->description ) ) {
+			$description = $taxonomy_term->description;
+			if ( ! empty( $description ) ) {
+				$class_start = self::class_name_from_taxonomy( $taxonomy_term->taxonomy );
+				?>
+				<div class="<?php echo $class_start; ?>-item <?php echo $class_start; ?>-description">
+					<div class="<?php echo $class_start; ?>-item-text">
+						<?php echo wp_kses_post( $description ); ?>
+					</div>
+				</div>
+				<?php
+			}
+		}	
+	}
+
+
+	/*
+	 * Fetch the taxonomy count (i.e the count of the number of times
+	 * this taxonomy term is used in the wpfc_sermons entries) from the
+	 * taxonomy object and render it within the count container,
+	 * optionally with a preceding prefix and/or following suffix.
+	 * If the count can't be found nothing is output. The function
+	 * creates the css classnames from the name of the taxonomy - i.e.
+	 * a taxonomy called wpfc_preacher would create the class name
+	 * b4sm-preacher-count
+	 * 
+	 * @since 1.0.6
+	 * @param	Object	$taxonomy_term	A Preachers taxonomy object
+	 */
+	public static function display_taxonomy_count( Object $taxonomy_term, string $prefix = '', string $suffix = '' ): void {
+		if ( isset( $taxonomy_term?->count ) ) {
+			$count = intval( $taxonomy_term->count );
+			if ( ! empty( $count ) ) {
+				$class_start = self::class_name_from_taxonomy( $taxonomy_term->taxonomy );
+				?>
+				<div class="<?php echo $class_start; ?>-item <?php echo $class_start; ?>-count">
+					<?php self::display_prefix_suffix( $prefix, metadata: self::NOT_META ); ?>
+					<span class="<?php echo $class_start; ?>-item-text">
+					<?php echo wp_kses_post( strval( $count ) ); ?>
+					</span>
+					<?php self::display_prefix_suffix( $suffix, self::SUFFIX, self::NOT_META ); ?>
+				</div>
+				<?php
+			}
+		}
+	}
+	
 	
 }
 

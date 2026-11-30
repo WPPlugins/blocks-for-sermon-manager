@@ -91,7 +91,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 		 	record.wpfc_sermon_series.includes( series.id ) );
 
 		if ( record._featured_url && ( typeof record._featured_url === "string" ) && ( record._featured_url.length > 0 ) ) {
-			return <a title={ "Permalink to " + record.title.rendered } rel="bookmark" href={ record.link } > <img className="wpfc-sermon-image-img" src={ record._featured_url } /></a>;
+			return <a title={ "Permalink to " + record.title.rendered } rel="bookmark" href={ record.link } > <img className="b4sm-sermon-image-img" src={ record._featured_url } /></a>;
 		}
 		else {
 			/* Add code to return the first series image, if one is available */
@@ -114,8 +114,8 @@ export default function Edit( { attributes, setAttributes, context } ) {
 
 
 			<div { ...useBlockProps() }>
-				<div className="b4sm">
-					<div className="wpfc-sermon-image">
+				<div id="b4sm-sermon-image-field">
+					<div className="b4sm-sermon-image">
 						<ImageDisplay postId={ context.postId } />
 					</div>
 				</div>

@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -78,7 +80,7 @@ class B4SM_Sermon_Grid_View extends B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	protected function sanitize_attributes( array $atts ) {
+	protected function sanitize_attributes( array $atts ): void {
 		/* Sanitize the attributes from $attributes which we are going to be using */
 		$this->display_attributes = Utilities::sanitize_boolean_attributes( $atts, self::DISPLAY_ATTRIBUTE_KEYS );
 		/* Sanitize the color attributes */
@@ -91,7 +93,7 @@ class B4SM_Sermon_Grid_View extends B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public function open_surrounding_containers() {
+	public function open_surrounding_containers(): void {
 		/* Output any preceding divs */
 		$this->open_block_container();
 
@@ -112,7 +114,7 @@ class B4SM_Sermon_Grid_View extends B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public function render_item() {
+	public function render_item(): void {
 		?>
 		<div class="b4sm-sermon">
 
@@ -188,7 +190,7 @@ class B4SM_Sermon_Grid_View extends B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public function close_surrounding_containers() {
+	public function close_surrounding_containers(): void {
 		/* Output the end of the div for the ID wpfc-sermons-container */
 		echo '</div>' . PHP_EOL;
 		

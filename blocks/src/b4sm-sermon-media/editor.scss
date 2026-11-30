@@ -4,7 +4,19 @@
  * Replace them with your own styles or remove the file completely.
  */
 
-/* Don't hide empty media blocks in the editor */
+// Don't hide empty media blocks in the editor
 div.wp-block-b4sm-b4sm-sermon-media:not(:has( :is(.b4sm-sermon-video, .b4sm-sermon-audio))) {
 	display: inherit;
+}
+
+// Style the video component.  Unlike the front-end, the editor uses
+// the wordpress renderer no matter what is identified by Sermon Manager
+#b4sm-sermon-media-field {
+	width: 100%;
+}
+
+#b4sm-sermon-media-field .wpfc-sermon-video > iframe {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16/9;
 }

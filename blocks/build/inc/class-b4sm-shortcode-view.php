@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -95,7 +97,7 @@ class B4SM_Shortcode_View extends B4SM_View  {
 	 * 
  	 * @since	1.0.5
 	 */
-    protected function sanitize_attributes( array $atts ) {
+    protected function sanitize_attributes( array $atts ): void {
 		$this->shortcode_arguments = '';
 		foreach ( $this->valid_attributes as $key => $default ) {
 			if ( isset( $atts[ $key ] ) &&
@@ -111,7 +113,7 @@ class B4SM_Shortcode_View extends B4SM_View  {
 	 * 
 	 * @since	1.0.5
 	 */
-	public function no_data_warning( ) {}
+	public function no_data_warning(): void {}
 
 
 	/*
@@ -121,10 +123,11 @@ class B4SM_Shortcode_View extends B4SM_View  {
 	 * 
  	 * @since	1.0.5
 	 */
-    public function render_item() {
+    public function render_item(): void {
         /* We don't need to run wp_kses on output - the shortcode sanitizes the output */
         echo do_shortcode( '[' . $this->shortcode_name . $this->shortcode_arguments . ']' );
-       // DEBUG: echo '<p>' . $this->shortcode_arguments . '</p>';
+		// DEBUG:
+		// echo '<p>' . $this->shortcode_arguments . '</p>';
  	}
 
 }

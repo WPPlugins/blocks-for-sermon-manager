@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -90,7 +92,7 @@ abstract class B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	protected abstract function sanitize_attributes( array $atts );
+	protected abstract function sanitize_attributes( array $atts ): void;
 
 
 	/*
@@ -110,7 +112,7 @@ abstract class B4SM_View {
 	 * 										colours or 'transparent'	
  	 * @since	1.0.5
 	 */
-	protected function colour_styles( array $colour_attributes ) {
+	protected function colour_styles( array $colour_attributes ): string {
 		$result = '';
 		if ( sizeof( $colour_attributes ) > 0 ) {
 			$result .= ' style="';
@@ -129,7 +131,7 @@ abstract class B4SM_View {
 	 * 
 	 * @since	1.0.5
 	 */
-	public function no_data_warning( ) {
+	public function no_data_warning(): void {
 		if ( isset( $this->data_descriptor ) ) {
             ?>
             <div class="b4sm-not-found">
@@ -152,7 +154,7 @@ abstract class B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	protected function open_block_container() {
+	protected function open_block_container(): void {
 	    $output = '<div';
 	    if ( isset( $this->block_class_id ) ) {
 	        $output .= " id='" . $this->block_class_id . "'";
@@ -172,7 +174,7 @@ abstract class B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public function open_surrounding_containers() {
+	public function open_surrounding_containers(): void {
 	    $this->open_block_container();
 	}
 
@@ -185,7 +187,7 @@ abstract class B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public abstract function render_item();
+	public abstract function render_item(): void;
 
 
 	/*
@@ -198,7 +200,7 @@ abstract class B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public function close_surrounding_containers() {
+	public function close_surrounding_containers(): void {
 		$this->close_block_container();
 	}
 
@@ -210,7 +212,7 @@ abstract class B4SM_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	protected function close_block_container() {
+	protected function close_block_container(): void {
 	    echo '</div>';
 	}
 

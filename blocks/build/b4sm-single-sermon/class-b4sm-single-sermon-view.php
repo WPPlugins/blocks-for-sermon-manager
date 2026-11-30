@@ -1,6 +1,9 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
+
 
 // Exit if accessed directly.
 defined( 'ABSPATH' ) or die;
@@ -70,7 +73,7 @@ class B4SM_Single_Sermon_View extends B4SM_Sermon_Grid_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	protected function sanitize_attributes( array $atts ) {
+	protected function sanitize_attributes( array $atts ): void {
 		/* Sanitize the attributes from $attributes which we are going to be using */
 		$this->display_attributes = Utilities::sanitize_boolean_attributes( $atts, self::DISPLAY_ATTRIBUTE_KEYS );
 		/* No colour attributes at the present */
@@ -83,7 +86,7 @@ class B4SM_Single_Sermon_View extends B4SM_Sermon_Grid_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public function open_surrounding_containers() {
+	public function open_surrounding_containers(): void {
 		/* Main block div */
 		$this->open_block_container();
 
@@ -104,7 +107,7 @@ class B4SM_Single_Sermon_View extends B4SM_Sermon_Grid_View {
 	 * 
  	 * @since	1.0.5
 	 */
-	public function render_item() {
+	public function render_item(): void {
         if ( ! post_password_required( get_post() ) ) {
         ?>
             <article class="b4sm-sermon">

@@ -5,8 +5,10 @@
  * Replace them with your own styles or remove the file completely.
  */
 
-@use "../css/style";
+@use "../css/partials/resets";
 @use "../css/partials/player";
+@use "../css/partials/comma-separated-field-lists";
+
 
 :root {
   --sermon-background-color: transparent;
@@ -51,28 +53,28 @@
 		margin: 1rem 1rem;
 		color: var(--sermon-text-color);
 	}
-
+	
 	.b4sm-sermon-meta-prefix,
 	.b4sm-prefix {
 		font-weight: bold;
 	}
 
-	.b4sm-sermon-title {
-		font-size: var(--wp--preset--font-size--huge);
+	h3.b4sm-sermon-title {
+		font-size: 2.5rem;
+		margin: 1.5rem 0;
+	}
+
+	.b4sm-sermon-main .b4sm-sermon-description-text p {
+		margin: 0.25rem 0;
+	}
+
+	.b4sm-sermon-main .b4sm-sermon-meta-passage {
+		margin: 1rem 0;
 	}
 
 	.b4sm-sermon-media {
-		margin-top: 2rem;
-		margin-bottom: 2rem;
-		width: 100%;
+		margin: 2rem 1rem;
 	}
-
-	.b4sm-sermon-audio,
-	.b4sm-sermon-player,
-	.b4sm-sermon-video {
-		width: 100%;
-	}
-
 
 	/* Add a box for the meta data display area */
 	.b4sm-sermon-footer {

@@ -1,1 +1,1 @@
-div.wp-block-b4sm-b4sm-sermon-media:not(:has(:is(.b4sm-sermon-video,.b4sm-sermon-audio))){display:inherit}
+div.wp-block-b4sm-b4sm-sermon-media:not(:has(:is(.b4sm-sermon-video,.b4sm-sermon-audio))){display:inherit}#b4sm-sermon-media-field{width:100%}#b4sm-sermon-media-field .wpfc-sermon-video>iframe{aspect-ratio:16/9;height:auto;width:100%}

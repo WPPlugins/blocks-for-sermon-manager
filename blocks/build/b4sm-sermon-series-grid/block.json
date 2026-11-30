@@ -1,0 +1,111 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "b4sm/b4sm-sermon-series-grid",
+  "version": "0.1.0",
+  "title": "Sermon Series Grid for Sermon Manager",
+  "category": "sermon-manager-new-blocks",
+  "icon": "megaphone",
+  "description": "Display a grid of sermon series details, each in Card form",
+  "example": {},
+  "supports": {
+    "html": false,
+    "align": [
+      "center",
+      "wide",
+      "full"
+    ],
+    "color": {
+      "text": true,
+      "background": true,
+      "gradients": true,
+      "link": true
+    },
+    "spacing": {
+      "padding": true,
+      "margin": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true
+    }
+  },
+  "attributes": {
+    "series_background_color": {
+      "type": "string",
+      "default": "transparent"
+    },
+    "series_text_color": {
+      "type": "string",
+      "default": "#303030"
+    },
+    "count_background_color": {
+      "type": "string",
+      "default": "transparent"
+    },
+    "count_text_color": {
+      "type": "string",
+      "default": "#303030"
+    },
+    "display_photo": {
+      "type": "boolean",
+      "default": true
+    },
+    "image_size": {
+      "type": "string",
+      "default": "full"
+    },
+    "display_name": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_description": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_count": {
+      "type": "boolean",
+      "default": true
+    },
+    "disable_pagination": {
+      "type": "boolean",
+      "default": false
+    },
+    "taxonomy": {
+      "type": "string",
+      "default": "wpfc_sermon_series"
+    },
+    "order_by": {
+      "type": "string",
+      "default": "date"
+    },
+    "order_direction": {
+      "type": "string",
+      "default": "DESC"
+    },
+    "no_paging": {
+      "type": "boolean",
+      "default": false
+    },
+    "number": {
+      "type": "integer",
+      "default": "0"
+    },
+    "include": {
+      "type": "string",
+      "default": ""
+    },
+    "exclude": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "textdomain": "blocks-for-sermon-manager",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "script": [],
+  "render": "file:./render.php",
+  "viewScript": "file:./view.js"
+}

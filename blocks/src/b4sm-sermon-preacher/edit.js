@@ -71,9 +71,9 @@ export default function Edit( { attributes, setAttributes, context } ) {
 
 
 		return (
-			<span className="wpfc-sermon-meta-text">
+			<span className="b4sm-sermon-meta-text">
 			{ preachersToDisplay.map( ( preacher ) =>
-				<span key={ preacher.id } className="wpfc-sermon-meta-preacher">
+				<span key={ preacher.id } className="b4sm-sermon-meta-preacher">
 					<a href={ preacher.link }>{ preacher.name }</a>
 				</span>
 				) }
@@ -108,11 +108,11 @@ export default function Edit( { attributes, setAttributes, context } ) {
 
 
 			<div { ...useBlockProps() }>
-				<div className="b4sm">
-					<span className="wpfc-sermon-meta-item wpfc-sermon-preacher">
+				<div id="b4sm-preacher-field">
+					<span className="b4sm-sermon-meta-item b4sm-sermon-preacher">
 						<RichText
 							tagName="span"
-							className="wpfc-prefix wpfc-sermon-meta-prefix"
+							className="b4sm-prefix b4sm-sermon-meta-prefix"
 							value={ attributes.prefix }
 							allowedFormats={ [ 'core/italic', 'core/bold', 'core/underline', 'core/text-color' ] }
 							onChange={ ( newPrefix ) => setAttributes( { prefix : newPrefix } ) }
@@ -122,7 +122,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 						<PreacherDisplay postId={ context.postId } />
 						<RichText
 							tagName="span"
-							className="wpfc-suffix wpfc-sermon-meta-suffix"
+							className="b4sm-suffix b4sm-sermon-meta-suffix"
 							value={ attributes.suffix }
 							allowedFormats={ [ 'core/italic', 'core/bold', 'core/underline', 'core/text-color' ] }
 							onChange={ ( newSuffix ) => setAttributes( { suffix : newSuffix } ) }

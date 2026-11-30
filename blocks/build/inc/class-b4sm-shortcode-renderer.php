@@ -1,4 +1,6 @@
 <?php
+declare( strict_types = 1 );
+
 
 namespace amb_dev\b4sm;
 
@@ -9,7 +11,6 @@ defined( 'ABSPATH' ) or die;
 require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-view.php';
 require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-renderer.php';
 
-use amb_dev\b4sm\Sermon_Query_Args as Sermon_Query_Args;
 use amb_dev\b4sm\B4SM_View as View;
 use amb_dev\b4sm\B4SM_Renderer as Renderer;
 
@@ -85,7 +86,7 @@ class B4SM_Shortcode_Renderer extends B4SM_Renderer  {
 	 * of every block.
 	 *  
 	 */
-	protected function render_block_inner( View $view ) {
+	protected function render_block_inner( View $view ): void {
 	    ?>
 	    <div class="b4sm">
             <?php

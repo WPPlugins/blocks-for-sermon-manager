@@ -107,7 +107,7 @@ export default function Edit( { attributes, setAttributes, context } ) {
 
 
 			<div { ...useBlockProps() }>
-				<div className="b4sm wpfc-sermon-media">
+				<div id="b4sm-sermon-media-field">
 					<MediaDisplay postId={ context.postId } />
 				</div>
 			</div>
