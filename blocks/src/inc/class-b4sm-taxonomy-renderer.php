@@ -162,7 +162,8 @@ class B4SM_Taxonomy_Renderer extends B4SM_Renderer  {
         if ( $this->query !== [] ) {
             $view->open_surrounding_containers();
 			foreach ( $this->query as $term ) {
-				$view->render_item( $term );
+				$view->set_term( $term );
+				$view->render_item();
 			}
             $view->close_surrounding_containers();
         } else {

@@ -3,7 +3,7 @@
 * Tags: Sermons, Sermon Manager, Blocks
 * Requires at least: 7.0
 * Tested up to: 7.1
-* Stable tag: 1.0.6
+* Stable tag: 1.0.7
 * License: GPLv2 or later
 
 Blocks For Sermon Manager displays sermons and sermon lists/grids from
@@ -196,6 +196,14 @@ does not replace or change any of the functionality of these plugins.
 * If you want to instead show a customised set of sermons, use the
   custom query option, which will reveal many query options to 'drill
   down' to the set of sermons you want to show.
+* If you are using a preachers_grid or series_grid block, then you should
+  use the attributes to show only those you wish to show - there are many
+  options to explore to 'drill down' to the information you want.
+* For all blocks the styles tab of the block editor will allow you to
+  change fonts and font sizes, padding and margins and more.  Some of the
+  new blocks also have additional style attributes to change colours or
+  borders within each item output.  Field blocks have custom styling
+  on each field for the prefix and suffix elements, if you are using them.
 * The block output on the front-end can be styled using css style sheets.
   The blocks use similar css classes to Sermon Manager for the various
   elements of each Sermon, but each style is preceded with .b4sm- instead
@@ -212,8 +220,9 @@ The following allows you to re-create a sermon grid layout. This is just
 an example - you can create whatever output look you want!
 
 * Add an outer container (such as a Group or similar) to contain the output
-  In the advanced block attributes, set the class to `wpfc-sermons-container`
-  if you want the internals to pick up Sermon Manager styles.
+  In the advanced block attributes, set the ID to `b4sm-sermons-container`
+  and class to 'b4sm-sermons-content' if you want the internals to pick
+  up our block styles.
 * Within this outer container add a `Query Loop Block`.
 * In the attributes pane of the Query Loop block, choose to do a Custom
   Query
@@ -221,14 +230,14 @@ an example - you can create whatever output look you want!
   want.  You can also use the other taxonomies to 'drill down' to only
   display the particular sermons you want on that page.
 * In the Query add a container block (such as a Group).  If you want to pick
-  up the predefined Sermon Manager styles, in the 'Advanced' attributes
-  section add a class `wpfc-sermon` (if it is a sermon you are rendering.
+  up our predefined styles, in the 'Advanced' attributes
+  section add a class `b4sm-sermon` (if it is a sermon you are rendering.
 * Optionally, if you want to separately style an outer and inner block,
   add a container block within the previous block and set it's class
-  to `wpfc-sermon-inner`.
+  to `b4sm-sermon-inner` in the 'Advanced' attributes.
 * In the container block add a Sermon Image block (if wanted)
 * If you are adding sermon details, add a container block and set it's
-  class to `wpfc-sermon-main` if you want to pick up Sermon Manager styles
+  class to `b4sm-sermon-main` if you want to pick up our block styles.
 * In this container add main sermon items like the title, the preacher,
   the description, the bible passage or the series.  If you are going to
   not have the user click through to the sermon's page to get the media,
@@ -236,7 +245,8 @@ an example - you can create whatever output look you want!
   automatically add the predefined Sermon Manager classes for styling.
 * If you want other sermon meta data, why not add a container block to
   group your less prominent meta data, and potentially use the container
-  styling to give it a different background.
+  styling to give it a different background, or add B4SM-footer class
+  in the Advanced attribute settings.
 * You can then also add meta data fields, like date, topic, bible book.
 * You can use the prefix and suffix fields in each attribute to add in
   labels for the fields, if you wish. Click in the prefix or suffix text
@@ -275,11 +285,7 @@ comment within the `blocks4sm.php` file.
   remaining Sermon Manager name - so, for example `.wpfc-meta-item`
   becomes `.b4sm-meta-item`. In this way you can create styles for each
   part of the output of each block classes similar to the Sermon Manager
-  classes but without impacting existing Sermon Manager output.  The 
-  shortcode blocks keep their Sermon Manager classes but have their own
-  div wrapper with class `.b4sm`, which you can use to target styling to
-  the shortcode block without impacting the Sermon Manager shortcodes
-  you already use.
+  classes but without impacting existing Sermon Manager output.
 	
 = I have a Block Theme and there are no default templates for Sermon Manager =
 
@@ -319,6 +325,16 @@ comment within the `blocks4sm.php` file.
 
 
 == Changelog ==
+
+= 1.0.7 =
+
+**2026-12-01**
+* Updated the b4sm_sermon_preachers_grid and b4sm_sermon_series_grid blocks
+  to use the default Sermon Manager image if an image for the preacher or
+  series (respectively) is not available.
+* Fixes to code to remove a PHP deprecation warning in taxonomy processing.
+* Further tightening on strong typing in code - should be complete now.
+
 
 = 1.0.6 =
 

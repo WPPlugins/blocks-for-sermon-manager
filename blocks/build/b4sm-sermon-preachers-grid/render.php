@@ -10,11 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-taxonomy-query-args.php';
 require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-taxonomy-renderer.php';
-require_once plugin_dir_path( __FILE__ ) . 'class-b4sm-preachers-grid-view.php';
+require_once plugin_dir_path( __FILE__ ) . '../inc/class-b4sm-taxonomy-view.php';
 
 use amb_dev\b4sm\B4SM_Taxonomy_Query_Args as Taxonomy_Query_Args;
 use amb_dev\b4sm\B4SM_Taxonomy_Renderer as Renderer;
-use amb_dev\b4sm\B4SM_Preachers_Grid_View as View;
+use amb_dev\b4sm\B4SM_Taxonomy_View as View;
 
 
 /**
@@ -44,5 +44,5 @@ use amb_dev\b4sm\B4SM_Preachers_Grid_View as View;
 
 $b4sm_query_args = new Taxonomy_Query_Args();
 $b4sm_renderer = new Renderer( $attributes, $b4sm_query_args );
-$b4sm_view = new View( $attributes );
+$b4sm_view = new View( $attributes, 'b4sm-preachers-grid', 'b4sm-preacher', 'preacher' );
 $b4sm_renderer->render( $b4sm_view );

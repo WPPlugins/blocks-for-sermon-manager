@@ -42,9 +42,9 @@ use amb_dev\b4sm\B4SM_Utilities as Utilities;
 abstract class B4SM_View {	
 
 	/*
-	 * The class name that identifies this block for css to target.
-	 * This is output in a surrounding div within the .b4sm div so that
-	 * we can target the css with (for example): .b4sm #wpfc-sermons
+	 * The id name that identifies this block for css to target. This is
+	 * output as the id of the surrounding div so that we can target the
+	 * css with (for example): #b4sm-sermons
 	 * 
 	 * If this value is not set, this is a flag to say that no block id should
 	 * be written out.  This will impact the ability of CSS to target the block.

@@ -75,7 +75,7 @@ class B4SM_Shortcode_View extends B4SM_View  {
 	 * 							interaction with the block.
 	 */
     public function __construct( array $atts, string $block_class_id, string $shortcode_name, array $valid_attributes ) {
-		$this->block_class_id = $block_class_id;
+		$this->block_class_id = sanitize_html_class( $block_class_id );
         $this->shortcode_name = $shortcode_name;
 		$this->valid_attributes = $valid_attributes;
         parent::__construct( $atts );

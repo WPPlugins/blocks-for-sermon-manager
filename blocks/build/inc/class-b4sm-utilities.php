@@ -775,28 +775,6 @@ class B4SM_Utilities {
 	
 
 	/*
-	 * Translate a sermon manager taxonomy name to a class name.
-	 * If the string passed does not start with wpfc_ or is not a valid name
-	 * for a taxonomy then the result will be ''
-	 * 
-	 * @since 1.0.6
-	 * @param string	$taxonomy	The name of the taxonomy
-	 * @return string				The taxonomy name in lower case, with the
-	 * 								underscores now hyphens and the leading
-	 * 								'wpfc_' replace with 'b4sm-', or we return
-	 * 								'' if the taxonomy name supplied is illegal.
-	 */
-	private static function class_name_from_taxonomy( string $taxonomy ): string {
-		$result = '';
-		if ( ( 'wpfc_' === substr( $taxonomy, 0, 5 ) ) && preg_match( '/^[a-zA-Z_\x7f-\xff][a-zA-Z0-9_]*$/', $taxonomy ) ) {
-			/* We have a valid Sermon Manager taxonomy name, so change _ for - and add leading 'b4sm-' */
-			$result = 'b4sm-' . strtolower( preg_replace( '#_#', '-', substr( $taxonomy, 5 ) ) );
-		}
-		return $result;
-	}
-
-
-	/*
 	 * Fetch the taxonomy image whose ID is found in the taxonomy object
 	 * and render it within the taxonomy image containers.  If the image
 	 * url can't be fetched, nothing is output.  The function creates the
@@ -804,26 +782,27 @@ class B4SM_Utilities {
 	 * wpfc_preacher would create the class name b4sm-preacher-image
 	 * 
 	 * @since 1.0.6
-	 * @param	Object	$taxonomy_term	A Preachers taxonomy object
+	 * @param	WP_Term	$taxonomy_term	A Preachers taxonomy object
 	 * $param	string	$image_size		A valid image size value (e.g. 'thumbnail'
 	 * 									'medium', 'large', 'full')
 	 */
-	public static function display_taxonomy_image( Object $taxonomy_term, string $image_size = 'full' ): void {
+	public static function display_taxonomy_image( \WP_Term $taxonomy_term, string $class_base, string $image_size = 'full' ): void {
 		if ( isset( $taxonomy_term?->term_id ) ) {
+			/* Get the series image, or else the sermon manager default sermon image */
 			$meta = get_term_meta( $taxonomy_term->term_id );
-			if ( isset( $meta ) && isset( $meta['sm_term_image_id'] ) && isset( $meta['sm_term_image_id'][0] ) ) {
-				$image_ID = $meta[ 'sm_term_image_id' ][0];
-				if ( ! empty( $image_ID ) ) {
-					$image_url = wp_get_attachment_image_url( $image_ID, $image_size );
-					if ( ! empty( $image_url ) ) {
-						$class_start = self::class_name_from_taxonomy( $taxonomy_term->taxonomy );
-						?>
-						<div class="<?php echo $class_start; ?>-image">
-							<img class="<?php echo $class_start; ?>-image-img" src="<?php echo esc_url( $image_url ) ?>" />
-						</div>
-						<?php
-					}
-				}
+			$image_ID = ( isset( $meta['sm_term_image_id'] ) && isset( $meta['sm_term_image_id'][0] ) )
+							? $meta[ 'sm_term_image_id' ][0] : '';
+			$image_url = ( empty( $image_ID )
+							? \SermonManager::getOption( 'default_image' )
+							: wp_get_attachment_image_url( $image_ID, $image_size ) );
+			/* Output the image if we have a string that could be a URL */
+			if ( ! empty( $image_url ) ) {
+				$class_base = sanitize_html_class( $class_base );
+				?>
+				<div class="<?php echo $class_base; ?>-image">
+					<img class="<?php echo $class_base; ?>-image-img" src="<?php echo esc_url( $image_url ) ?>" />
+				</div>
+				<?php
 			}
 		}
 	}
@@ -837,16 +816,16 @@ class B4SM_Utilities {
 	 * would create the class name b4sm-preacher-name
 	 * 
 	 * @since 1.0.6
-	 * @param	Object	$taxonomy_term	A Preachers taxonomy object
+	 * @param	WP_Term	$taxonomy_term	A Preachers taxonomy object
 	 */
-	public static function display_taxonomy_name( Object $taxonomy_term ): void {
+	public static function display_taxonomy_name( \WP_Term $taxonomy_term, string $class_base ): void {
 		if ( isset( $taxonomy_term?->name ) ) {
 			$name = $taxonomy_term->name;
 			if ( ! empty( $name ) ) {
-				$class_start = self::class_name_from_taxonomy( $taxonomy_term->taxonomy );
+				$class_base = sanitize_html_class( $class_base );
 				?>
-				<div class="<?php echo $class_start; ?>-item <?php echo $class_start; ?>-name">
-					<h3 class="<?php echo $class_start; ?>-item-text">
+				<div class="<?php echo $class_base; ?>-item <?php echo $class_base; ?>-name">
+					<h3 class="<?php echo $class_base; ?>-item-text">
 						<?php echo wp_kses_post( $name ); ?>
 					</h3>
 				</div>
@@ -864,16 +843,16 @@ class B4SM_Utilities {
 	 * wpfc_preacher would create the class name b4sm-preacher-description
 	 * 
 	 * @since 1.0.6
-	 * @param	Object	$taxonomy_term	A Preachers taxonomy object
+	 * @param	WP_Term	$taxonomy_term	A Preachers taxonomy object
 	 */
-	public static function display_taxonomy_description( Object $taxonomy_term ): void {
+	public static function display_taxonomy_description( \WP_Term $taxonomy_term, string $class_base ): void {
 		if ( isset( $taxonomy_term?->description ) ) {
 			$description = $taxonomy_term->description;
 			if ( ! empty( $description ) ) {
-				$class_start = self::class_name_from_taxonomy( $taxonomy_term->taxonomy );
+				$class_base = sanitize_html_class( $class_base );
 				?>
-				<div class="<?php echo $class_start; ?>-item <?php echo $class_start; ?>-description">
-					<div class="<?php echo $class_start; ?>-item-text">
+				<div class="<?php echo $class_base; ?>-item <?php echo $class_base; ?>-description">
+					<div class="<?php echo $class_base; ?>-item-text">
 						<?php echo wp_kses_post( $description ); ?>
 					</div>
 				</div>
@@ -894,17 +873,17 @@ class B4SM_Utilities {
 	 * b4sm-preacher-count
 	 * 
 	 * @since 1.0.6
-	 * @param	Object	$taxonomy_term	A Preachers taxonomy object
+	 * @param	WP_Term	$taxonomy_term	A Preachers taxonomy object
 	 */
-	public static function display_taxonomy_count( Object $taxonomy_term, string $prefix = '', string $suffix = '' ): void {
+	public static function display_taxonomy_count( \WP_Term $taxonomy_term, string $class_base, string $prefix = '', string $suffix = '' ): void {
 		if ( isset( $taxonomy_term?->count ) ) {
 			$count = intval( $taxonomy_term->count );
 			if ( ! empty( $count ) ) {
-				$class_start = self::class_name_from_taxonomy( $taxonomy_term->taxonomy );
+				$class_base = sanitize_html_class( $class_base );
 				?>
-				<div class="<?php echo $class_start; ?>-item <?php echo $class_start; ?>-count">
+				<div class="<?php echo $class_base; ?>-item <?php echo $class_base; ?>-count">
 					<?php self::display_prefix_suffix( $prefix, metadata: self::NOT_META ); ?>
-					<span class="<?php echo $class_start; ?>-item-text">
+					<span class="<?php echo $class_base; ?>-item-text">
 					<?php echo wp_kses_post( strval( $count ) ); ?>
 					</span>
 					<?php self::display_prefix_suffix( $suffix, self::SUFFIX, self::NOT_META ); ?>
